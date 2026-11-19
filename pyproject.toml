@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mekki"
+version = "0.1.0"
+authors = [
+  { name="Yoshiyuki Wakinotani", email="wakinotani@gmail.com" },
+]
+description = "A simple Sphinx HTML theme with minimal dependency on other pages."
+readme = "README.rst"
+requires-python = ">=3.8"
+classifiers = [
+  "Framework :: Sphinx",
+  "Framework :: Sphinx :: Theme",
+  "Development Status :: 4 - Beta",
+  "License :: OSI Approved :: MIT License",
+  "Environment :: Web Environment",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Topic :: Documentation :: Sphinx",
+  "Topic :: Software Development :: Documentation",
+]
+dependencies = [
+  "sphinx",
+]
+
+[project.urls]
+Homepage = "https://github.com/wakinotani/mekki"
+Issues = "https://github.com/wakinotani/mekki/issues"
+
+[project.entry-points]
+"sphinx.html_themes" = { mekki = "mekki" }
+
+[tool.hatch.build.targets.wheel]
+packages = ["mekki"]
+
+[tool.black]
+line-length = 119
+target-version = ['py38']
+include = '\.pyi?$'
+extend-exclude = ''
