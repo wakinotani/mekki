@@ -1,11 +1,13 @@
 """mekki: a simple Sphinx HTML theme."""
 
 from __future__ import annotations
+
 import os
+from importlib.metadata import version
 from typing import Any
+
 from docutils.nodes import Node
 from sphinx.application import Sphinx
-from importlib.metadata import version
 
 __version__ = version("mekki")
 

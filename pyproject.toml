@@ -37,8 +37,10 @@ Issues = "https://github.com/wakinotani/mekki/issues"
 [tool.hatch.build.targets.wheel]
 packages = ["mekki"]
 
-[tool.black]
+[tool.ruff]
+# used for both linting and formatting; target-version is taken from requires-python
 line-length = 119
-target-version = ['py38']
-include = '\.pyi?$'
-extend-exclude = ''
+
+[tool.ruff.lint]
+# pycodestyle, pyflakes, isort, bugbear, pyupgrade
+select = ["E", "W", "F", "I", "B", "UP"]
