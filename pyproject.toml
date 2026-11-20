@@ -10,7 +10,7 @@ authors = [
 ]
 description = "A simple Sphinx HTML theme with minimal dependency on other pages."
 readme = "README.rst"
-requires-python = ">=3.8"
+requires-python = ">=3.11"
 classifiers = [
   "Framework :: Sphinx",
   "Framework :: Sphinx :: Theme",
