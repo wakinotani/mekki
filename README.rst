@@ -24,14 +24,35 @@ Set ``html_theme`` to ``mekki`` in your ``conf.py``. No entry in ``extensions`` 
 
    html_theme = "mekki"
 
+Layout
+========================================================================
+
+``mekki`` is built on Sphinx's ``basic`` theme and keeps its templates, so
+pages get basic's search, index and accessibility markup.
+
+- The sidebar is on the left, takes the full height of the window and
+  scrolls separately from the body. It holds the logo and project title,
+  the global table of contents, the previous/next links, "Show Source" and
+  the search box. It is hidden on screens narrower than 900px and when
+  printing.
+- The body takes the rest of the width, and the footer is placed at the
+  bottom of the body column.
+- There are no related (navigation) bars at the top and bottom of the page.
+
 Theme options
 ========================================================================
+
+Besides the options inherited from the ``basic`` theme, ``mekki`` sets these
+defaults:
 
 .. code-block:: python
 
    html_theme_options = {
-       "nosidebar": "false",   # hide the sidebar if "true"
-       "sidebarwidth": "240",  # sidebar width in pixels
+       "nosidebar": "false",      # hide the sidebar if "true"
+       "sidebarwidth": "240",     # sidebar width in pixels
+       "body_max_width": "none",  # maximum body width ("none": no limit)
    }
+
+The sidebar contents can be changed with ``html_sidebars`` in ``conf.py``.
 
 Enjoy writing docs!

@@ -100,39 +100,54 @@ div.sitetitle {
 	font-size: 1.5em;
 }
 
-.clear {
-	clear: both;
-}
-
+/*
+ * Two-column layout: div.document is a horizontal flexbox with the sidebar
+ * and the body column. The sidebar comes after the body column in the HTML,
+ * so order: -1 moves it to the left. The footer is rendered inside the body
+ * column (see layout.html), so the sidebar takes the full height of the
+ * window from top to bottom.
+ *
+ * The body column is a vertical flexbox at least as tall as the window:
+ * div.body, then the footer. div.body grows to take the spare height, so the
+ * footer sits at the bottom of the window on short pages and right after the
+ * body on long ones.
+ * div.bodywrapper is only rendered when there is a sidebar, so both wrappers
+ * are set up this way.
+ */
 div.documentwrapper {
-	width: 100%;
-	clear: both;
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
 }
 
 div.bodywrapper {
 	margin: 0;
 	border: 0;
 	padding: 0;
+	flex: 1;
+	display: flex;
+	flex-direction: column;
 }
 
 hr {
 	border: 1px solid var(--mkc-doc-hdr-hr);
 }
 
+/* keep overflow visible here: the sticky sidebar sticks to the nearest scrolling ancestor */
 div.document {
-	display: block;
-	overflow-x: hidden;
-	overflow-y: auto;
-	margin-left: {% if not theme_nosidebar|tobool %}{{ theme_sidebarwidth|todim }}{% else %}0{% endif %};
+	display: flex;
 }
 
+/* the maximum width comes from the body_max_width theme option ("none" in theme.toml) */
 div.body {
 	margin: 0;
 	border: 0;
 	padding: 0 20px 20px 20px;
 	font-size: 1.0em;
-	max-width: initial;
 	overflow: auto;
+	flex: 1 0 auto;
 }
 
 div.footer {
@@ -151,12 +166,14 @@ div.footer a {
 }
 
 div.sphinxsidebar {
-	display: block;
-	position: fixed;
-	top: 0px;
-	left: 0px;
-	width: {% if not theme_nosidebar|tobool %}{{ theme_sidebarwidth|todim }}{% else %}0{% endif %};
-	height: 100vh;
+	order: -1;
+	flex: 0 0 {{ theme_sidebarwidth|todim }};
+	float: none;
+	/* keep the sidebar on screen and scroll it separately from the body */
+	position: sticky;
+	top: 0;
+	align-self: flex-start; /* do not stretch to the body's height, or sticky has no room to work */
+	height: 100vh; /* always the full window height, even when its contents are short */
 	overflow-x: hidden;
 	overflow-y: auto;
 	background-color: var(--mkc-sb-bg);
@@ -470,21 +487,14 @@ table span.caption-number {
 }
 
 
+/* hide the sidebar on narrow screens; the body column then takes the full width */
 @media (max-width: 899px) {
-	div.document {
-		margin: 0 !important;
-		width: 100%;
-	}
 	div.sphinxsidebar {
 		display: none;
 	}
 }
 
 @media print {
-	div.document {
-		margin: 0 !important;
-		width: 100%;
-	}
 	div.footer {
 		display: block;
 	}

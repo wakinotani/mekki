@@ -1,0 +1,17 @@
+[theme]
+inherit = "basic"
+stylesheets = [
+    "mekki.css",
+]
+sidebars = [
+    "globaltoc.html",
+    "relations.html",
+    "sourcelink.html",
+    "searchbox.html",
+]
+pygments_style = { default = "tango" }
+
+[options]
+sidebarwidth = "240"
+# let div.body fill the whole body column (basic's default is 800px)
+body_max_width = "none"
