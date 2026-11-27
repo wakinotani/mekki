@@ -15,3 +15,6 @@ pygments_style = { default = "tango" }
 sidebarwidth = "240"
 # let div.body fill the whole body column (basic's default is 800px)
 body_max_width = "none"
+# "true": show the related (navigation) bars above and below the body and drop
+# relations.html (previous/next links) from the sidebar
+relbar = "false"

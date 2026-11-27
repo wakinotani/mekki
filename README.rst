@@ -37,7 +37,10 @@ pages get basic's search, index and accessibility markup.
   printing.
 - The body takes the rest of the width, and the footer is placed at the
   bottom of the body column.
-- There are no related (navigation) bars at the top and bottom of the page.
+- By default there are no related (navigation) bars at the top and bottom
+  of the page. With the ``relbar`` option they are shown above and below the
+  body, inside the body column, and the previous/next links are removed from
+  the sidebar.
 
 Theme options
 ========================================================================
@@ -51,8 +54,12 @@ defaults:
        "nosidebar": "false",      # hide the sidebar if "true"
        "sidebarwidth": "240",     # sidebar width in pixels
        "body_max_width": "none",  # maximum body width ("none": no limit)
+       "relbar": "false",         # show the related bars if "true"
    }
 
 The sidebar contents can be changed with ``html_sidebars`` in ``conf.py``.
+When ``relbar`` is ``"true"``, ``relations.html`` is removed from the sidebar
+contents, including one given in ``html_sidebars``. When it is ``"false"``,
+the sidebar contents are used as they are.
 
 Enjoy writing docs!

@@ -64,6 +64,11 @@
 	--mkc-sb-fg: var(--mkc-glay75);
 	--mkc-sb-anchor: var(--mkc-sb-fg);
 
+	/* div.related */
+	--mkc-rb-bg: var(--mkc-glay05);
+	--mkc-rb-fg: var(--mkc-glay75);
+	--mkc-rb-border: var(--mkc-glay20);
+
 	/* div.footer */
 	--mkc-ft-fg: var(--mkc-glay60);
 }
@@ -148,6 +153,32 @@ div.body {
 	font-size: 1.0em;
 	overflow: auto;
 	flex: 1 0 auto;
+}
+
+/* related (navigation) bars above and below div.body (relbar option);
+   basic.css lays out the items */
+div.related {
+	margin: 0;
+	border: 0;
+	padding: 6px 10px;
+	box-sizing: border-box;
+	font-size: 0.8em;
+	line-height: 1.7em;
+	background-color: var(--mkc-rb-bg);
+	color: var(--mkc-rb-fg);
+}
+
+div.related:first-child {
+	margin-bottom: 20px;
+	border-bottom: 1px solid var(--mkc-rb-border);
+}
+
+div.body + div.related {
+	border-top: 1px solid var(--mkc-rb-border);
+}
+
+div.related a {
+	color: var(--mkc-rb-fg);
 }
 
 div.footer {

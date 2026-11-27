@@ -1,22 +1,31 @@
 {#- mekki layout: built on basic/layout.html, overriding only the blocks that differ. #}
 {%- extends "basic/layout.html" %}
 
-{#- no related bars at the top and bottom of the page; the sidebar has the
-    previous/next links (relations.html) #}
+{#- with the related bars (relbar option), the previous/next links are not
+    needed in the sidebar; a top-level set runs before basic/layout.html renders #}
+{%- if theme_relbar|tobool %}
+  {%- set sidebars = sidebars|reject("equalto", "relations.html")|list %}
+{%- endif %}
+
+{#- basic renders the related bars outside div.document, across the sidebar;
+    mekki renders them inside the body column instead (see the document block) #}
 {%- block relbar1 %}{% endblock %}
 {%- block relbar2 %}{% endblock %}
 
-{#- same as basic, plus the footer after div.body inside the body column,
-    so that the sidebar can use the full height of the page #}
+{#- same as basic, plus the related bars above and below div.body and the
+    footer after them, all inside the body column, so that the sidebar can use
+    the full height of the page #}
 {%- block document %}
       <div class="documentwrapper">
       {%- if render_sidebar %}
         <div class="bodywrapper">
       {%- endif %}
+          {%- block relbar_top %}{% if theme_relbar|tobool %}{{ relbar() }}{% endif %}{% endblock %}
           <div class="body" role="main">
             {% block body %} {% endblock %}
             <div class="clearer"></div>
           </div>
+          {%- block relbar_bottom %}{% if theme_relbar|tobool %}{{ relbar() }}{% endif %}{% endblock %}
           <div class="footer" role="contentinfo">
           {#- same as basic's copyright_block() macro, which is defined later in
               basic/layout.html than this block and so cannot be called here #}
