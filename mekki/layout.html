@@ -27,6 +27,20 @@
           </div>
           {%- block relbar_bottom %}{% if theme_relbar|tobool %}{{ relbar() }}{% endif %}{% endblock %}
           <div class="footer" role="contentinfo">
+          {#- the footer is split into small blocks, so that a project can
+              change one part with a short _templates/layout.html that does
+              {% extends "!layout.html" %} and overrides that block #}
+          {%- block footer_project %}
+          {#- project name and version, as "project version" (show_project /
+              show_version options) #}
+          {%- if theme_show_project|tobool %}
+            {{ project|e }}
+          {%- endif %}
+          {%- if theme_show_version|tobool and version %}
+            {{ version|e }}
+          {%- endif %}
+          {%- endblock %}
+          {%- block footer_copyright %}
           {#- same as basic's copyright_block() macro, which is defined later in
               basic/layout.html than this block and so cannot be called here #}
           {%- if show_copyright %}
@@ -48,12 +62,17 @@
               {% endtrans %}
             {%- endif %}
           {%- endif %}
+          {%- endblock %}
+          {%- block footer_last_updated %}
           {%- if last_updated %}
             {% trans last_updated=last_updated|e %}Last updated on {{ last_updated }}.{% endtrans %}
           {%- endif %}
+          {%- endblock %}
+          {%- block footer_sphinx %}
           {%- if show_sphinx %}
             {% trans sphinx_version=sphinx_version|e %}Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> {{ sphinx_version }}.{% endtrans %}
           {%- endif %}
+          {%- endblock %}
           </div>
       {%- if render_sidebar %}
         </div>
