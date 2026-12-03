@@ -21,3 +21,8 @@ relbar = "false"
 # "true": show the project name / the version at the start of the footer
 show_project = "false"
 show_version = "false"
+# where the logo and the project title in the sidebar link to: "root" (the root
+# document), "top" (the top of the current page) or "none" (no link)
+logo_link = "root"
+# "false": hide the project title under the logo in the sidebar
+show_sidebar_title = "true"

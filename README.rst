@@ -57,6 +57,8 @@ defaults:
        "relbar": "false",         # show the related bars if "true"
        "show_project": "false",   # show the project name in the footer if "true"
        "show_version": "false",   # show the version in the footer if "true"
+       "logo_link": "root",       # where the logo and the title link to
+       "show_sidebar_title": "true",  # hide the title under the logo if "false"
    }
 
 The sidebar contents can be changed with ``html_sidebars`` in ``conf.py``.
@@ -69,6 +71,12 @@ the sidebar contents are used as they are.
 "project version", "project" or "version". An empty ``version`` is not
 shown. The rest of the footer is controlled by Sphinx's
 ``html_show_copyright``, ``html_last_updated_fmt`` and ``html_show_sphinx``.
+
+``logo_link`` says where the logo and the project title at the top of the
+sidebar link to: ``"root"`` (the root document), ``"top"`` (the top of the
+current page) or ``"none"`` (no link). ``show_sidebar_title = "false"`` shows
+only the logo there, without the project title. Both are shown only when
+``html_logo`` is set.
 
 Footer
 ========================================================================

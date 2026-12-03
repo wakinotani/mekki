@@ -83,14 +83,32 @@
 {#- the footer is rendered inside the document block above #}
 {%- block footer %}{% endblock %}
 
-{#- logo and site title at the top of the sidebar #}
+{#- logo and site title at the top of the sidebar (the title can be hidden with
+    the show_sidebar_title option); the logo_link option says
+    where they link to: "root" (the root document), "top" (the top of the
+    current page) or "none" (no link) #}
 {%- block sidebarlogo %}
 {%- if logo_url %}
+{%- if theme_logo_link == "top" %}
+  {%- set logo_href = "#" %}
+{%- elif theme_logo_link == "none" %}
+  {%- set logo_href = "" %}
+{%- else %}
+  {%- set logo_href = pathto(root_doc) %}
+{%- endif %}
 <div class="siteheader">
   <div class="sitelogo">
-    <p class="logo"><a href="{{ pathto(root_doc)|e }}"><img class="logo" src="{{ logo_url|e }}" alt="{{ logo_alt|e }}"/></a></p>
+    <p class="logo">
+    {%- if logo_href %}<a href="{{ logo_href|e }}">{% endif -%}
+    <img class="logo" src="{{ logo_url|e }}" alt="{{ logo_alt|e }}"/>
+    {%- if logo_href %}</a>{% endif -%}
+    </p>
   </div>
-  <div class="sitetitle"><a href="{{ pathto(root_doc)|e }}">{{ shorttitle|e }}</a></div>
+  {%- if theme_show_sidebar_title|tobool %}
+  <div class="sitetitle">
+    {%- if logo_href %}<a href="{{ logo_href|e }}">{{ shorttitle|e }}</a>{% else %}{{ shorttitle|e }}{% endif -%}
+  </div>
+  {%- endif %}
 </div>
 {%- endif %}
 {%- endblock %}
