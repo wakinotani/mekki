@@ -37,6 +37,9 @@ Issues = "https://github.com/wakinotani/mekki/issues"
 [tool.hatch.build.targets.wheel]
 packages = ["mekki"]
 
+[tool.hatch.build.targets.sdist]
+exclude = [".github"]
+
 [tool.ruff]
 # used for both linting and formatting; target-version is taken from requires-python
 line-length = 119
