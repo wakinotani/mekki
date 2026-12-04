@@ -2,7 +2,7 @@
 mekki
 ========================================================================
 
-A simple `Sphinx <https://www.sphinx-doc.org>`_ HTML theme that generates HTML files with minimal dependency on other pages.
+A simple, lightweight `Sphinx <https://www.sphinx-doc.org>`_ HTML theme.
 
 It works well together with `sphinx-mekki <https://github.com/wakinotani/sphinx-mekki>`_, a Sphinx extension to embed images, download files, CSSs, and JSs into a single HTML file.
 

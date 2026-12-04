@@ -8,7 +8,7 @@ version = "0.1.0"
 authors = [
   { name="Yoshiyuki Wakinotani", email="wakinotani@gmail.com" },
 ]
-description = "A simple Sphinx HTML theme with minimal dependency on other pages."
+description = "A simple, lightweight Sphinx HTML theme."
 readme = "README.rst"
 requires-python = ">=3.11"
 classifiers = [
