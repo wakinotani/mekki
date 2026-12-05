@@ -20,6 +20,9 @@ body_max_width = "none"
 # "true": show the related (navigation) bars above and below the body and drop
 # relations.html (previous/next links) from the sidebar
 relbar = "false"
+# "false": hide the footer under the body (project name and version,
+# copyright, last updated, "Created using Sphinx"); no div.footer is rendered
+show_footer = "true"
 # "true": show the project name / the version at the start of the footer
 show_project = "false"
 show_version = "false"

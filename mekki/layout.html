@@ -26,6 +26,8 @@
             <div class="clearer"></div>
           </div>
           {%- block relbar_bottom %}{% if theme_relbar|tobool %}{{ relbar() }}{% endif %}{% endblock %}
+          {#- show_footer = "false" leaves out the whole footer #}
+          {%- if theme_show_footer|tobool %}
           <div class="footer" role="contentinfo">
           {#- the footer is split into small blocks, so that a project can
               change one part with a short _templates/layout.html that does
@@ -74,6 +76,7 @@
           {%- endif %}
           {%- endblock %}
           </div>
+          {%- endif %}
       {%- if render_sidebar %}
         </div>
       {%- endif %}

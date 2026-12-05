@@ -36,7 +36,7 @@ pages get basic's search, index and accessibility markup.
   previous/next links, "Show Source" and the search box. It is hidden on
   screens narrower than 900px and when printing.
 - The body takes the rest of the width, and the footer is placed at the
-  bottom of the body column.
+  bottom of the body column. The ``show_footer`` option hides it.
 - By default there are no related (navigation) bars at the top and bottom
   of the page. With the ``relbar`` option they are shown above and below the
   body, inside the body column, and the previous/next links are removed from
@@ -58,6 +58,7 @@ defaults:
        "sidebarwidth": "240",     # sidebar width in pixels
        "body_max_width": "none",  # maximum body width ("none": no limit)
        "relbar": "false",         # show the related bars if "true"
+       "show_footer": "true",     # hide the footer if "false"
        "show_project": "false",   # show the project name in the footer if "true"
        "show_version": "false",   # show the version in the footer if "true"
        "logo_link": "root",       # where the logo and the title link to
@@ -88,6 +89,11 @@ every entry open on every page. Toctrees with ``:hidden:`` are listed unless
 When ``relbar`` is ``"true"``, ``relations.html`` is removed from the sidebar
 contents, including one given in ``html_sidebars``. When it is ``"false"``,
 the sidebar contents are used as they are.
+
+``show_footer = "false"`` hides the footer: no ``div.footer`` is rendered,
+so no empty space is left under the body, and ``show_project``,
+``show_version`` and Sphinx's ``html_show_copyright``,
+``html_last_updated_fmt`` and ``html_show_sphinx`` have no effect.
 
 ``show_project`` and ``show_version`` add the project name and the version
 (``project`` and ``version`` in ``conf.py``) at the start of the footer, as
@@ -160,7 +166,8 @@ in either way is only used where it is installed; end the list with
 Footer
 ========================================================================
 
-The footer is split into these blocks, in this order:
+The footer is shown unless ``show_footer`` is ``"false"`` (see Theme
+options). It is split into these blocks, in this order:
 
 - ``footer_project``: the project name and version (``show_project`` /
   ``show_version``)
