@@ -25,9 +25,9 @@
 	--mkc-black:  #000000;
 	--mkc-red:    #cc3300;
 	--mkc-blue:   #0066cc;
-	--mkc-green:  #44ff44;
-	--mkc-cyan:   #44ffff;
-	--mkc-pink:   #ff4444;
+	--mkc-green:  #4caf50;
+	--mkc-teal:   #2a9fb0;
+	--mkc-orange: #e69500;
 
 	/* fonts: the font_family and code_font_family theme options replace
 	   these lists; a project CSS (html_css_files) can also override the two
@@ -44,6 +44,9 @@
 	--mkc-doc-bg: var(--mkc-white);
 	--mkc-doc-fg: var(--mkc-glay80);
 	--mkc-doc-hdr-hr: var(--mkc-glay50);
+	/* lines under the headings: h1 and h2, then a lighter one for h3 */
+	--mkc-doc-hdr-line: var(--mkc-glay30);
+	--mkc-doc-hdr-line-sub: var(--mkc-glay15);
 	--mkc-doc-hdr-anchor-fg: var(--mkc-blue);
 	--mkc-doc-hdr-anchor-hover-fg: var(--mkc-red);
 	--mkc-doc-code-bg: var(--mkc-glay05);
@@ -54,11 +57,14 @@
 	--mkc-doc-cblk-caption-bg: var(--mkc-glay10);
 	--mkc-doc-cblk-bg: var(--mkc-glay05);
 	--mkc-doc-cblk-linenos-fg: var(--mkc-glay40);
-	/* admonition */
-	--mkc-doc-note-dir: var(--mkc-glay50);
+	/* borders of paragraph-level markup: grey for note, topic, sidebar and
+	   the other boxes, then a color for seealso, tips, warnings (important,
+	   attention, caution, warning) and dangers (danger, error) */
+	--mkc-doc-note-dir: var(--mkc-glay40);
 	--mkc-doc-seealso-dir: var(--mkc-green);
-	--mkc-doc-warning-dir: var(--mkc-pink);
-	--mkc-doc-tip-dir: var(--mkc-cyan);
+	--mkc-doc-tip-dir: var(--mkc-teal);
+	--mkc-doc-warning-dir: var(--mkc-orange);
+	--mkc-doc-danger-dir: var(--mkc-red);
 	/* table */
 	--mkc-doc-th-bg: var(--mkc-glay10);
 	--mkc-doc-th-border: var(--mkc-glay40);
@@ -70,6 +76,7 @@
 	--mkc-sb-bg: var(--mkc-glay05);
 	--mkc-sb-fg: var(--mkc-glay75);
 	--mkc-sb-anchor: var(--mkc-sb-fg);
+	--mkc-sb-input-border: var(--mkc-glay40);
 	/* space between the left/right edges of the sidebar and its contents */
 	--mks-sb-pad-x: 16px;
 
@@ -292,6 +299,22 @@ div.sphinxsidebar div.searchformwrapper {
 	margin: 0 var(--mks-sb-pad-x) 8px;
 }
 
+/* the text field and the "Go" button read as one rounded box with a grey
+   border (basic's is a bluish green) */
+div.sphinxsidebar #searchbox input[type="text"],
+div.sphinxsidebar #searchbox input[type="submit"] {
+	border: 1px solid var(--mkc-sb-input-border);
+}
+
+div.sphinxsidebar #searchbox input[type="text"] {
+	border-radius: 3px 0 0 3px;
+}
+
+div.sphinxsidebar #searchbox input[type="submit"] {
+	border-left: none;
+	border-radius: 0 3px 3px 0;
+}
+
 div.sphinxsidebar ul ul,
 div.sphinxsidebar ul.want-points {
 	margin-left: 16px;
@@ -343,12 +366,14 @@ div.body h6 {
 	margin: 20px 0px 10px 0px;
 	padding: 5px 0 5px 0px;
 }
-div.body h1 { font-size: 1.8em; border-bottom: 3px solid var(--mkc-doc-hdr-hr); margin-top: 0; }
-div.body h2 { font-size: 1.5em; border-bottom: 2px solid var(--mkc-doc-hdr-hr); }
-div.body h3 { font-size: 1.3em; border-bottom: 1px solid var(--mkc-doc-hdr-hr); }
-div.body h4 { font-size: 1.2em; border-bottom: 1px solid var(--mkc-doc-hdr-hr); }
-div.body h5 { font-size: 1.1em; border-bottom: 1px solid var(--mkc-doc-hdr-hr); }
-div.body h6 { font-size: 1.0em; border-bottom: 1px solid var(--mkc-doc-hdr-hr); }
+/* light underlines: thicker for h1, lighter for h3, none for h4-h6; the
+   levels are told apart mostly by their size */
+div.body h1 { font-size: 1.8em; border-bottom: 2px solid var(--mkc-doc-hdr-line); margin-top: 0; }
+div.body h2 { font-size: 1.5em; border-bottom: 1px solid var(--mkc-doc-hdr-line); }
+div.body h3 { font-size: 1.3em; border-bottom: 1px solid var(--mkc-doc-hdr-line-sub); }
+div.body h4 { font-size: 1.2em; }
+div.body h5 { font-size: 1.1em; }
+div.body h6 { font-size: 1.0em; }
 
 a.toc-backref {
 	text-decoration: none
@@ -424,11 +449,22 @@ figcaption span.caption-text {
 	line-height: 1.0em;
 }
 
-div.note,
+/* grey by default: note, topic, the contents directive, sidebar and the
+   admonitions without a color of their own (the generic admonition
+   directive, todo); the rules below color the others */
+div.admonition,
 div.topic,
 nav.contents,
-aside.topic {
+aside.topic,
+div.sidebar,
+aside.sidebar {
 	border: 1px solid var(--mkc-doc-note-dir);
+}
+
+/* basic gives the sidebar directive a yellow background */
+div.sidebar,
+aside.sidebar {
+	background-color: transparent;
 }
 
 div.seealso {
@@ -437,16 +473,44 @@ div.seealso {
 
 div.attention,
 div.caution,
-div.danger,
-div.error,
 div.important,
 div.warning {
 	border: 1px solid var(--mkc-doc-warning-dir);
 }
 
+div.danger,
+div.error {
+	border: 1px solid var(--mkc-doc-danger-dir);
+}
+
 div.hint,
 div.tip {
 	border: 1px solid var(--mkc-doc-tip-dir);
+}
+
+/* the titles of topics, the contents directive and sidebars: no space
+   above them (basic adds 10px to the padding of the box) and a small one
+   below, like the admonition titles (basic's p.admonition-title); the
+   paragraph or list after a title has no top margin, which would widen it */
+p.topic-title,
+p.sidebar-title {
+	margin: 0 0 5px 0;
+}
+
+p.topic-title + *,
+p.sidebar-title + * {
+	margin-top: 0;
+}
+
+/* boxes of paragraph-level markup (admonitions, topics, sidebars, the table
+   of contents of the contents directive) have rounded corners, like code */
+div.admonition,
+div.topic,
+nav.contents,
+aside.topic,
+div.sidebar,
+aside.sidebar {
+	border-radius: 3px;
 }
 
 /* a monospace font looks larger than the text at the same font-size (Menlo
@@ -481,10 +545,19 @@ div.code-block-caption {
 	font-size: 0.8em;
 	line-height: 1.7em;
 	background-color: var(--mkc-doc-cblk-caption-bg);
+	/* rounded at the top; the code block below it carries the bottom */
+	border-radius: 3px 3px 0 0;
 }
 
+/* code blocks have rounded corners, like inline code */
 div.highlight {
 	background-color: var(--mkc-doc-cblk-bg);
+	border-radius: 3px;
+}
+
+/* a code block with a caption is square at the top, joining the caption */
+div.code-block-caption + div div.highlight {
+	border-radius: 0 0 3px 3px;
 }
 
 span.section-number {
