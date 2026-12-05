@@ -24,5 +24,16 @@ show_version = "false"
 # where the logo and the project title in the sidebar link to: "root" (the root
 # document), "top" (the top of the current page) or "none" (no link)
 logo_link = "root"
-# "false": hide the project title under the logo in the sidebar
+# "false": hide the project title at the top of the sidebar
 show_sidebar_title = "true"
+# "true": show the version (version in conf.py) under the project title in
+# the sidebar
+show_sidebar_version = "false"
+# basic's options for the global toc in the sidebar (globaltoc.html, mekki's own):
+# "false" keeps every entry open (basic's default "true" opens only the
+# section of the current page)
+globaltoc_collapse = "true"
+# "true" also lists toctrees with :hidden: (basic's default is "false", but
+# basic's globaltoc.html takes the string "false" as true, so hidden toctrees
+# were listed; keep that)
+globaltoc_includehidden = "true"

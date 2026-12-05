@@ -83,12 +83,16 @@
 {#- the footer is rendered inside the document block above #}
 {%- block footer %}{% endblock %}
 
-{#- logo and site title at the top of the sidebar (the title can be hidden with
-    the show_sidebar_title option); the logo_link option says
-    where they link to: "root" (the root document), "top" (the top of the
-    current page) or "none" (no link) #}
+{#- logo, site title and version at the top of the sidebar; each is shown on
+    its own: the logo with html_logo, the title unless the show_sidebar_title
+    option is "false", the version (conf.py's version, if not empty) when the
+    show_sidebar_version option is "true". The logo_link option says where the
+    logo and the title link to: "root" (the root document), "top" (the top of
+    the current page) or "none" (no link) #}
 {%- block sidebarlogo %}
-{%- if logo_url %}
+{%- set show_title = theme_show_sidebar_title|tobool %}
+{%- set show_version = theme_show_sidebar_version|tobool and version %}
+{%- if logo_url or show_title or show_version %}
 {%- if theme_logo_link == "top" %}
   {%- set logo_href = "#" %}
 {%- elif theme_logo_link == "none" %}
@@ -97,6 +101,7 @@
   {%- set logo_href = pathto(root_doc) %}
 {%- endif %}
 <div class="siteheader">
+  {%- if logo_url %}
   <div class="sitelogo">
     <p class="logo">
     {%- if logo_href %}<a href="{{ logo_href|e }}">{% endif -%}
@@ -104,10 +109,14 @@
     {%- if logo_href %}</a>{% endif -%}
     </p>
   </div>
-  {%- if theme_show_sidebar_title|tobool %}
+  {%- endif %}
+  {%- if show_title %}
   <div class="sitetitle">
     {%- if logo_href %}<a href="{{ logo_href|e }}">{{ shorttitle|e }}</a>{% else %}{{ shorttitle|e }}{% endif -%}
   </div>
+  {%- endif %}
+  {%- if show_version %}
+  <div class="siteversion">{{ version|e }}</div>
   {%- endif %}
 </div>
 {%- endif %}

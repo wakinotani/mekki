@@ -1,0 +1,11 @@
+{#- mekki sidebar template: the global table of contents. It replaces basic's
+    globaltoc.html (same name, so html_sidebars entries of "globaltoc.html"
+    get it too) and is the same except for two points: it is wrapped in a
+    div.globaltoc, and the options globaltoc_collapse and
+    globaltoc_includehidden go through tobool. Theme option values are
+    strings, and basic passes them as they are, so a non-empty string such
+    as "false" counted as true. #}
+<div class="globaltoc">
+<h3><a href="{{ pathto(root_doc)|e }}">{{ _('Table of Contents') }}</a></h3>
+{{ toctree(includehidden=theme_globaltoc_includehidden|tobool, collapse=theme_globaltoc_collapse|tobool, maxdepth=theme_globaltoc_maxdepth) }}
+</div>

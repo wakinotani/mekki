@@ -63,6 +63,8 @@
 	--mkc-sb-bg: var(--mkc-glay05);
 	--mkc-sb-fg: var(--mkc-glay75);
 	--mkc-sb-anchor: var(--mkc-sb-fg);
+	/* space between the left/right edges of the sidebar and its contents */
+	--mks-sb-pad-x: 16px;
 
 	/* div.related */
 	--mkc-rb-bg: var(--mkc-glay05);
@@ -89,20 +91,38 @@ div.siteheader {
 	padding: 0;
 }
 
+/* the logo and the project title are aligned at the left with the rest of
+   the sidebar contents */
 div.sitelogo {
 	margin: 0;
 	border: 0;
-	padding: 0.5em;
-	text-align: center;
+	padding: 0.5em var(--mks-sb-pad-x);
+	text-align: left;
+}
+
+/* a logo wider than the sidebar is scaled down to fit inside the padding */
+div.sitelogo img.logo {
+	max-width: 100%;
+	height: auto;
 }
 
 div.sitetitle {
 	margin: 0;
 	border: 0;
-	padding: 0.5em;
-	text-align: center;
+	padding: 0.5em var(--mks-sb-pad-x);
+	text-align: left;
 	font-weight: bold;
 	font-size: 1.5em;
+}
+
+/* the version under the project title (show_sidebar_version), in the
+   normal sidebar text size; the title's bottom padding separates them */
+div.siteversion {
+	margin: 0;
+	border: 0;
+	padding: 0 var(--mks-sb-pad-x) 0.5em;
+	text-align: left;
+	color: var(--mkc-sb-fg);
 }
 
 /*
@@ -230,10 +250,39 @@ div.sphinxsidebar p.logo {
 	padding: 0;
 }
 
-div.sphinxsidebar h1, h2, h3, h4, h5, h6,
+div.sphinxsidebar h1,
+div.sphinxsidebar h2,
+div.sphinxsidebar h3,
+div.sphinxsidebar h4,
+div.sphinxsidebar h5,
+div.sphinxsidebar h6,
 div.sphinxsidebar ul {
-	margin: 8px 4px 8px 8px;
+	margin: 8px var(--mks-sb-pad-x);
 	padding: 0;
+}
+
+/* basic's sidebar templates use h3 ("This Page", "Quick search") and h4
+   ("Previous topic", "Next topic"); show them all in the same size */
+div.sphinxsidebar h1,
+div.sphinxsidebar h2,
+div.sphinxsidebar h3,
+div.sphinxsidebar h4,
+div.sphinxsidebar h5,
+div.sphinxsidebar h6 {
+	font-size: 1em;
+}
+
+/* previous/next links (relations.html): aligned with the heading above them,
+   without the browser's default 1em margin and the padding of other p */
+div.sphinxsidebar p.topless {
+	margin: 0 var(--mks-sb-pad-x) 8px;
+	padding: 0;
+}
+
+/* quick search box (searchbox.html): inset from both edges of the sidebar,
+   like the headings and the lists */
+div.sphinxsidebar div.searchformwrapper {
+	margin: 0 var(--mks-sb-pad-x) 8px;
 }
 
 div.sphinxsidebar ul ul,
