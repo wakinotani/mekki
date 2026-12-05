@@ -41,6 +41,9 @@ pages get basic's search, index and accessibility markup.
   of the page. With the ``relbar`` option they are shown above and below the
   body, inside the body column, and the previous/next links are removed from
   the sidebar.
+- Code blocks have no syntax coloring by default (Sphinx's ``"none"``
+  Pygments style, as in ``basic``). Set ``pygments_style`` in ``conf.py``
+  to color them, for example ``pygments_style = "tango"``.
 
 Theme options
 ========================================================================
@@ -62,6 +65,8 @@ defaults:
        "show_sidebar_version": "false",  # show the version under the project title if "true"
        "globaltoc_collapse": "true",  # keep every entry of the sidebar toc open if "false"
        "globaltoc_includehidden": "true",  # leave out toctrees with :hidden: if "false"
+       "font_family": "",         # fonts of the text ("": the default)
+       "code_font_family": "",    # fonts of the code ("": the default)
    }
 
 The sidebar contents can be changed with ``html_sidebars`` in ``conf.py``.
@@ -97,6 +102,60 @@ is set, and the project title unless ``show_sidebar_title`` is ``"false"``;
 with neither of them, the sidebar starts with the table of contents.
 ``show_sidebar_version = "true"`` adds the version (``version`` in
 ``conf.py``) under the project title; an empty ``version`` is not shown.
+
+Fonts
+========================================================================
+
+``mekki`` uses no web fonts, so a page needs no other file. By default:
+
+- the text is shown in the browser's ``sans-serif`` font
+- the code (inline code and code blocks) is shown in the monospace font of
+  each OS: SF Mono (Safari on macOS and iOS), Menlo (other browsers on
+  macOS), Consolas (Windows), Liberation Mono or DejaVu Sans Mono (Linux),
+  or the default monospace font (Android)
+
+No Chinese, Japanese or Korean font is named. Such text is shown in the font
+the browser picks for the language of the page, which is Sphinx's
+``language`` (``<html lang="...">``), so set ``language`` to the language of
+your text, for example ``language = "ja"``.
+
+A monospace font looks larger than the text at the same size, and each OS
+uses another one, so code blocks are scaled with the CSS
+``font-size-adjust: 0.5``: their lowercase letters are half the font size
+high, whatever the font. Browsers without it (Chrome and Edge before 127,
+Safari before 17) show code blocks at the text size.
+
+To use other fonts, set ``font_family`` and ``code_font_family`` to a CSS
+``font-family`` list, which replaces the default:
+
+.. code-block:: python
+
+   html_theme_options = {
+       "font_family": '"Noto Sans", "Noto Sans CJK JP", sans-serif',
+       "code_font_family": '"Source Code Pro", "Noto Sans Mono CJK JP", monospace',
+   }
+
+The same can be done with a CSS file of your project, which is loaded after
+``mekki.css`` and overrides the variables ``--mkf-sans-serif`` (text) and
+``--mkf-monospace`` (code):
+
+.. code-block:: python
+
+   # conf.py
+   html_static_path = ["_static"]
+   html_css_files = ["custom.css"]
+
+.. code-block:: css
+
+   /* _static/custom.css */
+   :root {
+       --mkf-sans-serif: "Noto Sans", "Noto Sans CJK JP", sans-serif;
+       --mkf-monospace: "Source Code Pro", "Noto Sans Mono CJK JP", monospace;
+   }
+
+With ``sphinx-mekki``, this CSS is embedded in the page as well. A font named
+in either way is only used where it is installed; end the list with
+``sans-serif`` or ``monospace`` for the others.
 
 Footer
 ========================================================================

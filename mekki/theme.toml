@@ -9,7 +9,9 @@ sidebars = [
     "sourcelink.html",
     "searchbox.html",
 ]
-pygments_style = { default = "tango" }
+# no syntax coloring by default (Sphinx's "none" style, as in basic); a project
+# can set pygments_style in conf.py, e.g. "tango"
+pygments_style = { default = "none" }
 
 [options]
 sidebarwidth = "240"
@@ -37,3 +39,9 @@ globaltoc_collapse = "true"
 # basic's globaltoc.html takes the string "false" as true, so hidden toctrees
 # were listed; keep that)
 globaltoc_includehidden = "true"
+# the fonts of the text and of the code (inline code and code blocks), as a
+# CSS font-family list; empty: the defaults in mekki.css.jinja (the
+# browser's sans-serif font for the text, the monospace font of each OS for
+# the code)
+font_family = ""
+code_font_family = ""

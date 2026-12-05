@@ -29,9 +29,16 @@
 	--mkc-cyan:   #44ffff;
 	--mkc-pink:   #ff4444;
 
-	/* fonts */
-	--mkf-sans-serif: sans-serif;
-	--mkf-monospace: 'Consolas', 'Courier New', monospace;
+	/* fonts: the font_family and code_font_family theme options replace
+	   these lists; a project CSS (html_css_files) can also override the two
+	   variables */
+	--mkf-sans-serif: {{ theme_font_family or 'sans-serif' }};
+	/* the monospace font of each OS: SF Mono (Safari on macOS and iOS),
+	   Menlo (other macOS browsers), Consolas (Windows), Liberation Mono or
+	   DejaVu Sans Mono (Linux), the default one (Android). No CJK font is
+	   named: CJK text falls back to the font the browser picks for the lang
+	   of the page */
+	--mkf-monospace: {{ theme_code_font_family or 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", "Courier New", monospace' }};
 
 	/* div.body */
 	--mkc-doc-bg: var(--mkc-white);
@@ -39,7 +46,7 @@
 	--mkc-doc-hdr-hr: var(--mkc-glay50);
 	--mkc-doc-hdr-anchor-fg: var(--mkc-blue);
 	--mkc-doc-hdr-anchor-hover-fg: var(--mkc-red);
-	--mkc-doc-code-bg: var(--mkc-glay15);
+	--mkc-doc-code-bg: var(--mkc-glay05);
 	--mkc-doc-code-fg: var(--mkc-glay80);
 	--mkc-doc-anchor: var(--mkc-blue);
 	--mkc-doc-anchor-visited: var(--mkc-blue);
@@ -442,8 +449,14 @@ div.tip {
 	border: 1px solid var(--mkc-doc-tip-dir);
 }
 
+/* a monospace font looks larger than the text at the same font-size (Menlo
+   has taller lowercase letters than San Francisco); font-size-adjust
+   scales code blocks so that their lowercase letters are half the
+   font-size high, whatever the font. Browsers without it (Chrome/Edge
+   before 127, Safari before 17) show the code at the text size */
 pre {
 	font-family: var(--mkf-monospace);
+	font-size-adjust: 0.5;
 	padding: 0.5em 2.0em 0.5em 0.5em;
 	line-height: 1.2em;
 	margin: 1.5em 0 1.5em 0;
@@ -453,6 +466,13 @@ code {
 	font-family: var(--mkf-monospace);
 	background-color: var(--mkc-doc-code-bg);
 	color: var(--mkc-doc-code-fg);
+}
+
+/* inline code (``literal``): a little space around the text and rounded
+   corners, so that the light background reads as a small label */
+code.literal {
+	padding: 0.1em 0.3em;
+	border-radius: 3px;
 }
 
 div.code-block-caption {
