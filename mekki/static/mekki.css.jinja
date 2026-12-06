@@ -540,6 +540,24 @@ code.literal {
 	border-radius: 3px;
 }
 
+/* inline code in a link (a cross-reference, a link to a page or a URL, an
+   entry of a toctree or of the contents directive): basic.css makes it bold
+   with a transparent background. Show it in the color of the link (the code
+   rule above would make it dark grey, so it did not look like a link), and
+   without the padding of inline code, which only left gaps around it */
+a code {
+	color: inherit;
+}
+
+a code.literal {
+	padding: 0;
+}
+
+/* in the sidebar, code in a link is not bold, like the rest of the entry */
+div.sphinxsidebar a code {
+	font-weight: normal;
+}
+
 div.code-block-caption {
 	margin: 0;
 	padding: 0 5px;
