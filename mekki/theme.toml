@@ -24,6 +24,13 @@ relbar = "false"
 # on narrow screens, where the sidebar is hidden, it shows the sidebar over
 # the body. "false": no button and no script
 sidebar_toggle = "true"
+# "true": a button at the top right of the page (right of the sidebar
+# toggle) switches the color scheme: auto (the system's), light or dark; the
+# choice is kept in the browser (localStorage). "false": no button
+color_scheme_toggle = "true"
+# the color scheme when the reader has not chosen one with the button:
+# "auto" (light or dark as the system prefers), "light" or "dark"
+default_color_scheme = "auto"
 # "false": hide the footer under the body (project name and version,
 # copyright, last updated, "Created using Sphinx"); no div.footer is rendered
 show_footer = "true"

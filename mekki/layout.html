@@ -7,18 +7,32 @@
   {%- set sidebars = sidebars|reject("equalto", "relations.html")|list %}
 {%- endif %}
 
-{#- sidebar_toggle: hide the sidebar before the page is drawn if it was
-    hidden on an earlier page in this tab (see the script in the document
-    block); sessionStorage may throw, e.g. when storage is blocked #}
+{#- run in <head>, before the page is drawn, so that it does not flicker:
+    sidebar_toggle: hide the sidebar if it was hidden on an earlier page in
+    this tab; color_scheme_toggle: set the color scheme chosen with the
+    button (data-color-scheme on <html>; see the color schemes in
+    mekki.css). Storage may throw, e.g. when it is blocked #}
 {%- block extrahead %}
 {{- super() }}
-{%- if render_sidebar and theme_sidebar_toggle|tobool %}
+{%- set show_sidebar_toggle = render_sidebar and theme_sidebar_toggle|tobool %}
+{%- set show_color_scheme_toggle = theme_color_scheme_toggle|tobool %}
+{%- if show_sidebar_toggle or show_color_scheme_toggle %}
 <script>
+{%- if show_sidebar_toggle %}
 try {
   if (sessionStorage.getItem("mekkiSidebar") === "hidden") {
     document.documentElement.classList.add("mekki-sidebar-hidden");
   }
 } catch (e) {}
+{%- endif %}
+{%- if show_color_scheme_toggle %}
+try {
+  var mekkiColorScheme = localStorage.getItem("mekkiColorScheme");
+  if (mekkiColorScheme === "auto" || mekkiColorScheme === "light" || mekkiColorScheme === "dark") {
+    document.documentElement.setAttribute("data-color-scheme", mekkiColorScheme);
+  }
+} catch (e) {}
+{%- endif %}
 </script>
 {%- endif %}
 {%- endblock %}
@@ -32,10 +46,16 @@ try {
     footer after them, all inside the body column, so that the sidebar can use
     the full height of the page #}
 {%- block document %}
-      {%- if render_sidebar and theme_sidebar_toggle|tobool %}
+      {%- set show_sidebar_toggle = render_sidebar and theme_sidebar_toggle|tobool %}
+      {%- set show_color_scheme_toggle = theme_color_scheme_toggle|tobool %}
+      {%- if show_sidebar_toggle or show_color_scheme_toggle %}
+      {#- the buttons at the top right of the window, from left to right: the
+          sidebar toggle and the color scheme toggle #}
+      <div class="mekki-buttons">
+      {%- if show_sidebar_toggle %}
       {%- block sidebar_toggle %}
-      {#- the sidebar toggle button (sidebar_toggle option), fixed at the top
-          right of the window (mekki.css). On wide screens it hides and shows
+      {#- the sidebar toggle button (sidebar_toggle option), the left one at
+          the top right of the window (mekki.css). On wide screens it hides and shows
           the sidebar (class mekki-sidebar-hidden on <html>, kept for the tab
           in sessionStorage); on narrow screens, where the sidebar is hidden,
           it shows the sidebar over the body (class mekki-sidebar-open, not
@@ -101,6 +121,59 @@ try {
       })();
       </script>
       {%- endblock %}
+      {%- endif %}
+      {%- if show_color_scheme_toggle %}
+      {%- block color_scheme_toggle %}
+      {#- the color scheme toggle button (color_scheme_toggle option). Each
+          click goes to the next of auto (the system's), light and dark,
+          starting with the one that changes the colors; the choice is kept
+          in localStorage and set as data-color-scheme on <html> (see the
+          script in extrahead). The icon of the current choice is shown
+          (mekki.css); the title attribute is the tooltip #}
+      <button type="button" class="mekki-color-scheme-toggle" id="mekki-color-scheme-toggle"
+              title="{{ _('Color scheme')|e }}" aria-label="{{ _('Color scheme')|e }}"
+              data-default="{{ theme_default_color_scheme if theme_default_color_scheme in ('light', 'dark') else 'auto' }}"
+              data-label-auto="{{ _('Color scheme: auto (as the system)')|e }}"
+              data-label-light="{{ _('Color scheme: light')|e }}"
+              data-label-dark="{{ _('Color scheme: dark')|e }}">
+        <svg class="mekki-icon-auto" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>
+        <svg class="mekki-icon-light" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="mekki-icon-dark" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" fill="currentColor"/></svg>
+      </button>
+      <script>
+      (function () {
+        var root = document.documentElement;
+        var button = document.getElementById("mekki-color-scheme-toggle");
+        var prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
+        function current() {
+          return root.getAttribute("data-color-scheme") || button.dataset["default"];
+        }
+        function update() {
+          var label = button.dataset["label" + current().charAt(0).toUpperCase() + current().slice(1)];
+          button.title = label;
+          button.setAttribute("aria-label", label);
+        }
+        button.addEventListener("click", function (event) {
+          /* as with the sidebar toggle: drop the focus after a mouse click */
+          if (event.detail > 0) {
+            button.blur();
+          }
+          /* from auto, go first to the scheme that is not the system's, so
+             that every click changes the colors at least once in a round */
+          var order = prefersDark.matches ? ["auto", "light", "dark"] : ["auto", "dark", "light"];
+          var next = order[(order.indexOf(current()) + 1) % order.length];
+          root.setAttribute("data-color-scheme", next);
+          try {
+            localStorage.setItem("mekkiColorScheme", next);
+          } catch (e) {}
+          update();
+        });
+        update();
+      })();
+      </script>
+      {%- endblock %}
+      {%- endif %}
+      </div>
       {%- endif %}
       <div class="documentwrapper">
       {%- if render_sidebar %}

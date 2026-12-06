@@ -35,8 +35,10 @@ pages get basic's search, index and accessibility markup.
   the global table of contents, the
   previous/next links, "Show Source" and the search box. It is hidden on
   screens narrower than 900px and when printing.
-- A button at the top right of the window hides and shows the sidebar
-  (``sidebar_toggle`` option). Its tooltip says what it does. A hidden
+- Two buttons at the top right of the window: the left one hides and shows
+  the sidebar (``sidebar_toggle`` option), the right one switches between
+  the light and the dark colors (``color_scheme_toggle`` option, see Color
+  schemes). Its tooltip says what it does. A hidden
   sidebar stays hidden on the next pages until the browser tab is closed
   (the state is kept in ``sessionStorage``). On screens narrower than 900px
   the button shows the sidebar over the body; clicking a link in it or
@@ -65,6 +67,8 @@ defaults:
        "body_max_width": "none",  # maximum body width ("none": no limit)
        "relbar": "false",         # show the related bars if "true"
        "sidebar_toggle": "true",  # hide the sidebar toggle button if "false"
+       "color_scheme_toggle": "true",  # hide the color scheme toggle button if "false"
+       "default_color_scheme": "auto",  # "auto" (as the system), "light" or "dark"
        "show_footer": "true",     # hide the footer if "false"
        "show_project": "false",   # show the project name in the footer if "true"
        "show_version": "false",   # show the version in the footer if "true"
@@ -123,6 +127,44 @@ is set, and the project title unless ``show_sidebar_title`` is ``"false"``;
 with neither of them, the sidebar starts with the table of contents.
 ``show_sidebar_version = "true"`` adds the version (``version`` in
 ``conf.py``) under the project title; an empty ``version`` is not shown.
+
+Color schemes
+========================================================================
+
+``mekki`` has light and dark colors. The button at the top right of the
+window (right of the sidebar toggle) goes through three choices, showing
+the icon of the current one and telling it in its tooltip:
+
+- auto: light or dark, as the system (the OS or the browser) prefers
+- light
+- dark
+
+From auto it first goes to the scheme that is not the system's, so the first
+click always changes the colors. The choice is kept in the browser
+(``localStorage``) and applies to every page of the site; with a single HTML
+file of ``sphinx-mekki`` opened from the disk, browsers may share it between
+all such files. Pages are always printed in the light colors.
+
+Until the reader chooses, ``default_color_scheme`` decides: ``"auto"`` (the
+default), ``"light"`` or ``"dark"``. It also works without the button
+(``color_scheme_toggle = "false"``) and without scripts. To keep the light
+colors only, set both:
+
+.. code-block:: python
+
+   html_theme_options = {
+       "color_scheme_toggle": "false",
+       "default_color_scheme": "light",
+   }
+
+The colors are CSS variables (``--mkc-...``); the dark ones are set on
+``html[data-color-scheme="dark"]`` (and, for auto, in
+``@media (prefers-color-scheme: dark)``), so a project CSS can change them
+there.
+
+Code blocks have no syntax coloring by default. A ``pygments_style`` set in
+``conf.py`` is used in both schemes, so choose one that is readable on the
+dark code background as well, or keep the default.
 
 Fonts
 ========================================================================

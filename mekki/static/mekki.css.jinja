@@ -40,6 +40,15 @@
 	   of the page */
 	--mkf-monospace: {{ theme_code_font_family or 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono", "Courier New", monospace' }};
 
+	/* space between the left/right edges of the sidebar and its contents */
+	--mks-sb-pad-x: 16px;
+}
+
+{#- the colors of the light and the dark color scheme; each macro is a list
+    of declarations, used in the rules below #}
+{%- macro light_colors() %}
+	color-scheme: light;
+
 	/* div.body */
 	--mkc-doc-bg: var(--mkc-white);
 	--mkc-doc-fg: var(--mkc-glay80);
@@ -77,8 +86,6 @@
 	--mkc-sb-fg: var(--mkc-glay75);
 	--mkc-sb-anchor: var(--mkc-sb-fg);
 	--mkc-sb-input-border: var(--mkc-glay40);
-	/* space between the left/right edges of the sidebar and its contents */
-	--mks-sb-pad-x: 16px;
 
 	/* div.related */
 	/* white like the body; the border lines separate the bars from it */
@@ -89,11 +96,110 @@
 	/* div.footer */
 	--mkc-ft-fg: var(--mkc-glay60);
 
-	/* the sidebar toggle button (sidebar_toggle option): faint until hovered */
+	/* the buttons at the top right (sidebar_toggle, color_scheme_toggle):
+	   faint until hovered */
 	--mkc-tb-fg: rgba(180, 180, 180, 0.3);
 	--mkc-tb-bg: rgba(255, 255, 255, 0.1);
 	--mkc-tb-fg-hover: var(--mkc-glay45);
 	--mkc-tb-bg-hover: rgba(255, 255, 255, 0.8);
+
+	/* basic.css colors, through variables so that the dark colors can
+	   replace them: search hits and targets, system messages, the index */
+	--mkc-doc-highlight-bg: #fbe54e;
+	--mkc-doc-target-bg: #ffffaa;
+	--mkc-doc-sysmsg-bg: #ffddaa;
+	--mkc-doc-search-context-fg: #888888;
+	--mkc-idx-cap-bg: var(--mkc-glay05);
+	--mkc-idx-jumpbox-border: #dddddd;
+	--mkc-doc-sidebar-shadow: rgba(0, 0, 0, 0.2);
+{%- endmacro %}
+
+{%- macro dark_colors() %}
+	color-scheme: dark;
+
+	/* div.body */
+	--mkc-doc-bg: #1c1c1c;
+	--mkc-doc-fg: var(--mkc-glay15);
+	--mkc-doc-hdr-hr: var(--mkc-glay55);
+	--mkc-doc-hdr-line: var(--mkc-glay65);
+	--mkc-doc-hdr-line-sub: var(--mkc-glay75);
+	--mkc-doc-hdr-anchor-fg: #6cb6ff;
+	--mkc-doc-hdr-anchor-hover-fg: #ff7b5c;
+	--mkc-doc-code-bg: #2b2b2b;
+	--mkc-doc-code-fg: var(--mkc-glay15);
+	--mkc-doc-anchor: #6cb6ff;
+	--mkc-doc-anchor-visited: #6cb6ff;
+	--mkc-doc-anchor-hover: #ff7b5c;
+	--mkc-doc-cblk-caption-bg: #333333;
+	--mkc-doc-cblk-bg: #262626;
+	--mkc-doc-cblk-linenos-fg: var(--mkc-glay55);
+	--mkc-doc-note-dir: var(--mkc-glay60);
+	--mkc-doc-seealso-dir: var(--mkc-green);
+	--mkc-doc-tip-dir: var(--mkc-teal);
+	--mkc-doc-warning-dir: var(--mkc-orange);
+	--mkc-doc-danger-dir: #ff6b4a;
+	/* table */
+	--mkc-doc-th-bg: #2e2e2e;
+	--mkc-doc-th-border: var(--mkc-glay60);
+	--mkc-doc-td-border: var(--mkc-glay75);
+	/* scrollbar */
+	--mkc-scrollbar-bg: var(--mkc-glay70);
+
+	/* div.sphinxsidebar */
+	--mkc-sb-bg: #252525;
+	--mkc-sb-fg: var(--mkc-glay25);
+	--mkc-sb-anchor: var(--mkc-sb-fg);
+	--mkc-sb-input-border: var(--mkc-glay60);
+
+	/* div.related */
+	--mkc-rb-bg: var(--mkc-doc-bg);
+	--mkc-rb-fg: var(--mkc-glay25);
+	--mkc-rb-border: var(--mkc-glay75);
+
+	/* div.footer */
+	--mkc-ft-fg: var(--mkc-glay45);
+
+	/* the buttons at the top right */
+	--mkc-tb-fg: rgba(180, 180, 180, 0.3);
+	--mkc-tb-bg: rgba(0, 0, 0, 0.1);
+	--mkc-tb-fg-hover: var(--mkc-glay25);
+	--mkc-tb-bg-hover: rgba(60, 60, 60, 0.9);
+
+	/* basic.css colors */
+	--mkc-doc-highlight-bg: #6b5d00;
+	--mkc-doc-target-bg: #4a4a1a;
+	--mkc-doc-sysmsg-bg: #5c3d1f;
+	--mkc-doc-search-context-fg: var(--mkc-glay45);
+	--mkc-idx-cap-bg: #2b2b2b;
+	--mkc-idx-jumpbox-border: var(--mkc-glay75);
+	--mkc-doc-sidebar-shadow: rgba(0, 0, 0, 0.6);
+{%- endmacro %}
+
+/*
+ * Color schemes. The light colors are the default. The dark colors are used
+ * with data-color-scheme="dark" on <html>, set by the color scheme toggle
+ * button (color_scheme_toggle option), and with "auto" when the system
+ * prefers dark. Without the attribute (no choice in this browser, or no
+ * script) the default_color_scheme option decides ("{{ theme_default_color_scheme }}").
+ */
+:root {
+{{- light_colors() }}
+}
+
+html[data-color-scheme="dark"]
+{%- if theme_default_color_scheme == "dark" %},
+html:not([data-color-scheme])
+{%- endif %} {
+{{- dark_colors() }}
+}
+
+@media (prefers-color-scheme: dark) {
+	html[data-color-scheme="auto"]
+	{%- if theme_default_color_scheme not in ("light", "dark") %},
+	html:not([data-color-scheme])
+	{%- endif %} {
+	{{- dark_colors() }}
+	}
 }
 
 body {
@@ -686,16 +792,25 @@ table span.caption-number {
 
 
 /*
- * Sidebar toggle button (sidebar_toggle option), fixed at the top right of
- * the window. The script in layout.html puts a class on <html>:
- * mekki-sidebar-hidden hides the sidebar on wide screens (kept for the tab in
- * sessionStorage), mekki-sidebar-open shows it over the body on narrow ones.
+ * The buttons at the top right of the window, from left to right: the
+ * sidebar toggle (sidebar_toggle option) and the color scheme toggle
+ * (color_scheme_toggle option), in div.mekki-buttons (see layout.html).
+ *
+ * The sidebar toggle puts a class on <html>: mekki-sidebar-hidden hides the
+ * sidebar on wide screens (kept for the tab in sessionStorage),
+ * mekki-sidebar-open shows it over the body on narrow ones. The color
+ * scheme toggle sets data-color-scheme on <html> (auto, light or dark, kept
+ * in localStorage); see the color schemes at the top.
  */
-button.mekki-sidebar-toggle {
+div.mekki-buttons {
 	position: fixed;
 	top: 0;
 	right: 10px;
 	z-index: 1000;
+	display: flex;
+}
+
+div.mekki-buttons button {
 	margin: 0;
 	border: none;
 	padding: 10px;
@@ -705,10 +820,54 @@ button.mekki-sidebar-toggle {
 	cursor: pointer;
 }
 
-button.mekki-sidebar-toggle:hover,
-button.mekki-sidebar-toggle:focus-visible {
+div.mekki-buttons button:hover,
+div.mekki-buttons button:focus-visible {
 	background-color: var(--mkc-tb-bg-hover);
 	color: var(--mkc-tb-fg-hover);
+}
+
+/* the color scheme toggle shows the icon of the current choice */
+button.mekki-color-scheme-toggle svg {
+	display: none;
+}
+
+html:not([data-color-scheme]) button.mekki-color-scheme-toggle svg.mekki-icon-{{ theme_default_color_scheme if theme_default_color_scheme in ("light", "dark") else "auto" }},
+html[data-color-scheme="auto"] button.mekki-color-scheme-toggle svg.mekki-icon-auto,
+html[data-color-scheme="light"] button.mekki-color-scheme-toggle svg.mekki-icon-light,
+html[data-color-scheme="dark"] button.mekki-color-scheme-toggle svg.mekki-icon-dark {
+	display: inline;
+}
+
+/* basic.css colors, through the variables of the color schemes */
+dt:target,
+span.highlighted {
+	background-color: var(--mkc-doc-highlight-bg);
+}
+
+rect.highlighted {
+	fill: var(--mkc-doc-highlight-bg);
+}
+
+.footnote:target {
+	background-color: var(--mkc-doc-target-bg);
+}
+
+.system-message {
+	background-color: var(--mkc-doc-sysmsg-bg);
+}
+
+ul.search li p.context {
+	color: var(--mkc-doc-search-context-fg);
+}
+
+table.indextable tr.cap {
+	background-color: var(--mkc-idx-cap-bg);
+}
+
+div.modindex-jumpbox,
+div.genindex-jumpbox {
+	border-top-color: var(--mkc-idx-jumpbox-border);
+	border-bottom-color: var(--mkc-idx-jumpbox-border);
 }
 
 html.mekki-sidebar-hidden div.sphinxsidebar {
@@ -728,17 +887,22 @@ html.mekki-sidebar-hidden div.sphinxsidebar {
 		left: 0;
 		z-index: 900;
 		width: {{ theme_sidebarwidth|todim }};
-		box-shadow: 2px 0 8px rgba(0, 0, 0, 0.2);
+		box-shadow: 2px 0 8px var(--mkc-doc-sidebar-shadow);
 	}
 }
 
 @media print {
+	/* always printed in the light colors */
+	html:not([data-color-scheme]),
+	html[data-color-scheme] {
+	{{- light_colors() }}
+	}
 	div.footer {
 		display: block;
 	}
 	div.sphinxsidebar,
 	html.mekki-sidebar-open div.sphinxsidebar,
-	button.mekki-sidebar-toggle {
+	div.mekki-buttons {
 		display: none;
 	}
 }
