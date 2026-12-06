@@ -35,6 +35,12 @@ pages get basic's search, index and accessibility markup.
   the global table of contents, the
   previous/next links, "Show Source" and the search box. It is hidden on
   screens narrower than 900px and when printing.
+- A button at the top right of the window hides and shows the sidebar
+  (``sidebar_toggle`` option). Its tooltip says what it does. A hidden
+  sidebar stays hidden on the next pages until the browser tab is closed
+  (the state is kept in ``sessionStorage``). On screens narrower than 900px
+  the button shows the sidebar over the body; clicking a link in it or
+  anywhere outside it closes it again.
 - The body takes the rest of the width, and the footer is placed at the
   bottom of the body column. The ``show_footer`` option hides it.
 - By default there are no related (navigation) bars at the top and bottom
@@ -58,6 +64,7 @@ defaults:
        "sidebarwidth": "240",     # sidebar width in pixels
        "body_max_width": "none",  # maximum body width ("none": no limit)
        "relbar": "false",         # show the related bars if "true"
+       "sidebar_toggle": "true",  # hide the sidebar toggle button if "false"
        "show_footer": "true",     # hide the footer if "false"
        "show_project": "false",   # show the project name in the footer if "true"
        "show_version": "false",   # show the version in the footer if "true"
@@ -89,6 +96,14 @@ every entry open on every page. Toctrees with ``:hidden:`` are listed unless
 When ``relbar`` is ``"true"``, ``relations.html`` is removed from the sidebar
 contents, including one given in ``html_sidebars``. When it is ``"false"``,
 the sidebar contents are used as they are.
+
+``sidebar_toggle = "false"`` leaves out the sidebar toggle button and its
+script. There is no button when there is no sidebar (``nosidebar``). The
+button and its script are part of the page itself, so with ``sphinx-mekki``
+they work in the single HTML file as well. A project that overrides the
+``extrahead`` block in its ``_templates/layout.html`` should call
+``{{ super() }}`` in it: the script that hides the sidebar before the page is
+drawn is there.
 
 ``show_footer = "false"`` hides the footer: no ``div.footer`` is rendered,
 so no empty space is left under the body, and ``show_project``,

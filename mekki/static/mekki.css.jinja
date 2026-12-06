@@ -88,6 +88,12 @@
 
 	/* div.footer */
 	--mkc-ft-fg: var(--mkc-glay60);
+
+	/* the sidebar toggle button (sidebar_toggle option): faint until hovered */
+	--mkc-tb-fg: rgba(180, 180, 180, 0.3);
+	--mkc-tb-bg: rgba(255, 255, 255, 0.1);
+	--mkc-tb-fg-hover: var(--mkc-glay45);
+	--mkc-tb-bg-hover: rgba(255, 255, 255, 0.8);
 }
 
 body {
@@ -679,10 +685,50 @@ table span.caption-number {
 }
 
 
-/* hide the sidebar on narrow screens; the body column then takes the full width */
+/*
+ * Sidebar toggle button (sidebar_toggle option), fixed at the top right of
+ * the window. The script in layout.html puts a class on <html>:
+ * mekki-sidebar-hidden hides the sidebar on wide screens (kept for the tab in
+ * sessionStorage), mekki-sidebar-open shows it over the body on narrow ones.
+ */
+button.mekki-sidebar-toggle {
+	position: fixed;
+	top: 0;
+	right: 10px;
+	z-index: 1000;
+	margin: 0;
+	border: none;
+	padding: 10px;
+	line-height: 0;
+	background-color: var(--mkc-tb-bg);
+	color: var(--mkc-tb-fg);
+	cursor: pointer;
+}
+
+button.mekki-sidebar-toggle:hover,
+button.mekki-sidebar-toggle:focus-visible {
+	background-color: var(--mkc-tb-bg-hover);
+	color: var(--mkc-tb-fg-hover);
+}
+
+html.mekki-sidebar-hidden div.sphinxsidebar {
+	display: none;
+}
+
+/* hide the sidebar on narrow screens; the body column then takes the full
+   width. The breakpoint is repeated in the script in layout.html */
 @media (max-width: 899px) {
 	div.sphinxsidebar {
 		display: none;
+	}
+	/* shown with the toggle button: over the body, at the left edge */
+	html.mekki-sidebar-open div.sphinxsidebar {
+		display: block;
+		position: fixed;
+		left: 0;
+		z-index: 900;
+		width: {{ theme_sidebarwidth|todim }};
+		box-shadow: 2px 0 8px rgba(0, 0, 0, 0.2);
 	}
 }
 
@@ -690,7 +736,9 @@ table span.caption-number {
 	div.footer {
 		display: block;
 	}
-	div.sphinxsidebar {
+	div.sphinxsidebar,
+	html.mekki-sidebar-open div.sphinxsidebar,
+	button.mekki-sidebar-toggle {
 		display: none;
 	}
 }
