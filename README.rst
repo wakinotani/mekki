@@ -38,7 +38,9 @@ pages get basic's search, index and accessibility markup.
   the sidebar (``sidebar_toggle`` option), switch between the light and the
   dark colors (``color_scheme_toggle`` option, see Color schemes), go to the
   previous and to the next page (``relation_buttons`` option; an empty
-  space where there is no such page, so the others stay in place). Each
+  space where there is no such page, so the others stay in place; with
+  Sphinx's accesskeys P and N, for example Alt+P / Alt+N in Chrome on
+  Windows, Control+Option+P / N on macOS). Each
   tooltip says what the button does. A hidden sidebar stays hidden on the
   next pages until the browser tab is closed (the state is kept in
   ``sessionStorage``). On screens narrower than 900px the sidebar toggle

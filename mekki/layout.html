@@ -91,11 +91,14 @@ try {
 
 {#- the previous and next page buttons (relation_buttons option): links to the
     previous and the next page, with the page title in the tooltip (Sphinx's
-    "Previous topic" / "Next topic"). Without such a page, an empty space of
-    the same size keeps the other buttons in place #}
+    "Previous topic" / "Next topic"). The fixed ones have Sphinx's
+    accesskeys P and N (with relbar, basic's text links that had them are
+    dropped); the copies in the related bars have none, so that a key is
+    not given twice. Without such a page, an empty space of the same size
+    keeps the other buttons in place #}
 {%- macro mekki_relation_buttons(copy=false) %}
       {%- if prev %}
-      <a class="mekki-prev-page" href="{{ prev.link|e }}"{% if copy %} tabindex="-1"{% endif %}
+      <a class="mekki-prev-page" href="{{ prev.link|e }}"{% if copy %} tabindex="-1"{% else %} accesskey="P"{% endif %}
          title="{{ _('Previous topic')|e }}: {{ prev.title|striptags|e }}" aria-label="{{ _('Previous topic')|e }}: {{ prev.title|striptags|e }}">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
@@ -103,7 +106,7 @@ try {
       <span class="mekki-button-blank mekki-prev-page"></span>
       {%- endif %}
       {%- if next %}
-      <a class="mekki-next-page" href="{{ next.link|e }}"{% if copy %} tabindex="-1"{% endif %}
+      <a class="mekki-next-page" href="{{ next.link|e }}"{% if copy %} tabindex="-1"{% else %} accesskey="N"{% endif %}
          title="{{ _('Next topic')|e }}: {{ next.title|striptags|e }}" aria-label="{{ _('Next topic')|e }}: {{ next.title|striptags|e }}">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
