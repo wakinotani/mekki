@@ -5,6 +5,11 @@
     needed in the sidebar; a top-level set runs before basic/layout.html renders #}
 {%- if theme_relbar|tobool %}
   {%- set sidebars = sidebars|reject("equalto", "relations.html")|list %}
+  {#- relation_buttons: the previous/next page buttons in the bars replace
+      basic's "previous" and "next" text links (accesskeys P and N) #}
+  {%- if theme_relation_buttons|tobool %}
+    {%- set rellinks = rellinks|rejectattr("2", "in", ["N", "P"])|list %}
+  {%- endif %}
 {%- endif %}
 
 {#- run in <head>, before the page is drawn, so that it does not flicker:
@@ -42,95 +47,37 @@ try {
 {%- block relbar1 %}{% endblock %}
 {%- block relbar2 %}{% endblock %}
 
-{#- same as basic, plus the related bars above and below div.body and the
-    footer after them, all inside the body column, so that the sidebar can use
-    the full height of the page #}
-{%- block document %}
-      {%- set show_sidebar_toggle = render_sidebar and theme_sidebar_toggle|tobool %}
-      {%- set show_color_scheme_toggle = theme_color_scheme_toggle|tobool %}
-      {%- if show_sidebar_toggle or show_color_scheme_toggle %}
-      {#- the buttons at the top right of the window, from left to right: the
-          sidebar toggle and the color scheme toggle #}
-      <div class="mekki-buttons">
-      {%- if show_sidebar_toggle %}
-      {%- block sidebar_toggle %}
-      {#- the sidebar toggle button (sidebar_toggle option), the left one at
-          the top right of the window (mekki.css). On wide screens it hides and shows
-          the sidebar (class mekki-sidebar-hidden on <html>, kept for the tab
-          in sessionStorage); on narrow screens, where the sidebar is hidden,
-          it shows the sidebar over the body (class mekki-sidebar-open, not
-          kept). The title attribute is the tooltip #}
-      <button type="button" class="mekki-sidebar-toggle" id="mekki-sidebar-toggle"
+{#- the buttons at the top right. Each is rendered once fixed at the top
+    right of the window (div.mekki-buttons-fixed) and, with the related bars
+    (relbar option), once more at the right end of each related bar
+    (div.mekki-buttons-relbar), in the top one right under the fixed one; copy=true renders
+    that second one: no id, out of the tab order and hidden from screen
+    readers, which already have the fixed one. The scripts at the end of the
+    document block handle every copy. The title attribute is the tooltip #}
+
+{#- the sidebar toggle (sidebar_toggle option). On wide screens it hides and
+    shows the sidebar (class mekki-sidebar-hidden on <html>, kept for the tab
+    in sessionStorage); on narrow screens, where the sidebar is hidden, it
+    shows the sidebar over the body (class mekki-sidebar-open, not kept). Its
+    icon shows what a click does: a window with its left panel and an arrow
+    pointing left (close) while the sidebar is shown, right (open) while it
+    is hidden; mekki.css shows the one that fits #}
+{%- macro mekki_sidebar_toggle_button(copy=false) %}
+      <button type="button" class="mekki-sidebar-toggle"{% if copy %} tabindex="-1"{% else %} id="mekki-sidebar-toggle"{% endif %}
               title="{{ _('Hide sidebar')|e }}" aria-label="{{ _('Hide sidebar')|e }}" aria-expanded="true"
               data-hide-label="{{ _('Hide sidebar')|e }}" data-show-label="{{ _('Show sidebar')|e }}">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M3 4H21V20H3V4ZM9 6H19V18H9V6Z" fill="currentColor"/></svg>
+        <svg class="mekki-icon-sidebar-close" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M9 4v16" stroke="currentColor" stroke-width="2"/><path d="M16 9l-3 3 3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="mekki-icon-sidebar-open" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M9 4v16" stroke="currentColor" stroke-width="2"/><path d="M13 9l3 3-3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <script>
-      (function () {
-        var root = document.documentElement;
-        var button = document.getElementById("mekki-sidebar-toggle");
-        /* the same breakpoint as in mekki.css */
-        var narrow = window.matchMedia("(max-width: 899px)");
-        function sidebarShown() {
-          return narrow.matches ? root.classList.contains("mekki-sidebar-open")
-                                : !root.classList.contains("mekki-sidebar-hidden");
-        }
-        function update() {
-          var shown = sidebarShown();
-          var label = shown ? button.dataset.hideLabel : button.dataset.showLabel;
-          button.title = label;
-          button.setAttribute("aria-label", label);
-          button.setAttribute("aria-expanded", shown ? "true" : "false");
-        }
-        button.addEventListener("click", function (event) {
-          /* a mouse click leaves the focus on the button, and the next key
-             (e.g. PageDown to scroll) makes the browser draw its focus ring;
-             drop the focus after a click, but keep it after Enter or Space
-             (event.detail is 0), for keyboard users */
-          if (event.detail > 0) {
-            button.blur();
-          }
-          if (narrow.matches) {
-            root.classList.toggle("mekki-sidebar-open");
-          } else {
-            var hidden = root.classList.toggle("mekki-sidebar-hidden");
-            try {
-              sessionStorage.setItem("mekkiSidebar", hidden ? "hidden" : "shown");
-            } catch (e) {}
-          }
-          update();
-        });
-        /* on narrow screens, close the sidebar shown over the body when a
-           link in it or anything outside it is clicked */
-        document.addEventListener("click", function (event) {
-          if (!narrow.matches || !root.classList.contains("mekki-sidebar-open")) return;
-          var target = event.target;
-          if (button.contains(target)) return;
-          var sidebar = target.closest ? target.closest("div.sphinxsidebar") : null;
-          if (sidebar && !target.closest("a")) return;
-          root.classList.remove("mekki-sidebar-open");
-          update();
-        });
-        if (narrow.addEventListener) {
-          narrow.addEventListener("change", function () {
-            root.classList.remove("mekki-sidebar-open");
-            update();
-          });
-        }
-        update();
-      })();
-      </script>
-      {%- endblock %}
-      {%- endif %}
-      {%- if show_color_scheme_toggle %}
-      {%- block color_scheme_toggle %}
-      {#- the color scheme toggle button (color_scheme_toggle option). Each
-          click goes to the next of auto (the system's), light and dark,
-          starting with the one that changes the colors; the choice is kept
-          in localStorage and set as data-color-scheme on <html> (see the
-          script in extrahead). The icon of the current choice is shown
-          (mekki.css); the title attribute is the tooltip #}
-      <button type="button" class="mekki-color-scheme-toggle" id="mekki-color-scheme-toggle"
+{%- endmacro %}
+
+{#- the color scheme toggle (color_scheme_toggle option). Each click goes to
+    the next of auto (the system's), light and dark, starting with the one
+    that changes the colors; the choice is kept in localStorage and set as
+    data-color-scheme on <html> (see the script in extrahead). The icon of the
+    current choice is shown (mekki.css) #}
+{%- macro mekki_color_scheme_toggle_button(copy=false) %}
+      <button type="button" class="mekki-color-scheme-toggle"{% if copy %} tabindex="-1"{% else %} id="mekki-color-scheme-toggle"{% endif %}
               title="{{ _('Color scheme')|e }}" aria-label="{{ _('Color scheme')|e }}"
               data-default="{{ theme_default_color_scheme if theme_default_color_scheme in ('light', 'dark') else 'auto' }}"
               data-label-auto="{{ _('Color scheme: auto (as the system)')|e }}"
@@ -140,63 +87,89 @@ try {
         <svg class="mekki-icon-light" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <svg class="mekki-icon-dark" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" fill="currentColor"/></svg>
       </button>
-      <script>
-      (function () {
-        var root = document.documentElement;
-        var button = document.getElementById("mekki-color-scheme-toggle");
-        var prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
-        function current() {
-          return root.getAttribute("data-color-scheme") || button.dataset["default"];
-        }
-        function update() {
-          var label = button.dataset["label" + current().charAt(0).toUpperCase() + current().slice(1)];
-          button.title = label;
-          button.setAttribute("aria-label", label);
-        }
-        button.addEventListener("click", function (event) {
-          /* as with the sidebar toggle: drop the focus after a mouse click */
-          if (event.detail > 0) {
-            button.blur();
-          }
-          /* from auto, go first to the scheme that is not the system's, so
-             that every click changes the colors at least once in a round */
-          var order = prefersDark.matches ? ["auto", "light", "dark"] : ["auto", "dark", "light"];
-          var next = order[(order.indexOf(current()) + 1) % order.length];
-          root.setAttribute("data-color-scheme", next);
-          try {
-            localStorage.setItem("mekkiColorScheme", next);
-          } catch (e) {}
-          update();
-        });
-        update();
-      })();
-      </script>
-      {%- endblock %}
+{%- endmacro %}
+
+{#- the previous and next page buttons (relation_buttons option): links to the
+    previous and the next page, with the page title in the tooltip (Sphinx's
+    "Previous topic" / "Next topic"). Without such a page, an empty space of
+    the same size keeps the other buttons in place #}
+{%- macro mekki_relation_buttons(copy=false) %}
+      {%- if prev %}
+      <a class="mekki-prev-page" href="{{ prev.link|e }}"{% if copy %} tabindex="-1"{% endif %}
+         title="{{ _('Previous topic')|e }}: {{ prev.title|striptags|e }}" aria-label="{{ _('Previous topic')|e }}: {{ prev.title|striptags|e }}">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      {%- else %}
+      <span class="mekki-button-blank mekki-prev-page"></span>
+      {%- endif %}
+      {%- if next %}
+      <a class="mekki-next-page" href="{{ next.link|e }}"{% if copy %} tabindex="-1"{% endif %}
+         title="{{ _('Next topic')|e }}: {{ next.title|striptags|e }}" aria-label="{{ _('Next topic')|e }}: {{ next.title|striptags|e }}">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      {%- else %}
+      <span class="mekki-button-blank mekki-next-page"></span>
+      {%- endif %}
+{%- endmacro %}
+
+{#- a related bar (relbar option; bar is the output of basic's relbar()) with
+    the buttons at its right end (div.mekki-buttons-relbar, inside div.related
+    after its list): always shown, they do not fade and scroll with the bar.
+    At the top of the page, those of the top bar are right under the fixed
+    ones #}
+{%- macro mekki_relbar_with_buttons(bar, sidebar_toggle, color_scheme_toggle, relation_buttons) %}
+{%- if sidebar_toggle or color_scheme_toggle or relation_buttons %}
+{%- set copies %}
+      <div class="mekki-buttons mekki-buttons-relbar" aria-hidden="true">
+      {%- if sidebar_toggle %}{{ mekki_sidebar_toggle_button(copy=true) }}{% endif %}
+      {%- if color_scheme_toggle %}{{ mekki_color_scheme_toggle_button(copy=true) }}{% endif %}
+      {%- if relation_buttons %}{{ mekki_relation_buttons(copy=true) }}{% endif %}
+      </div>
+{%- endset %}
+{{- bar|replace("</ul>", "</ul>" ~ copies, 1) }}
+{%- else %}
+{{- bar }}
+{%- endif %}
+{%- endmacro %}
+
+{#- same as basic, plus the related bars above and below div.body and the
+    footer after them, all inside the body column, so that the sidebar can use
+    the full height of the page #}
+{%- block document %}
+      {%- set show_sidebar_toggle = render_sidebar and theme_sidebar_toggle|tobool %}
+      {%- set show_color_scheme_toggle = theme_color_scheme_toggle|tobool %}
+      {%- set show_relation_buttons = theme_relation_buttons|tobool %}
+      {%- if show_sidebar_toggle or show_color_scheme_toggle or show_relation_buttons %}
+      {#- the buttons fixed at the top right of the window, from left to right:
+          the sidebar toggle, the color scheme toggle, the previous and the
+          next page #}
+      <div class="mekki-buttons mekki-buttons-fixed">
+      {%- if show_sidebar_toggle %}
+      {%- block sidebar_toggle %}{{ mekki_sidebar_toggle_button() }}{% endblock %}
+      {%- endif %}
+      {%- if show_color_scheme_toggle %}
+      {%- block color_scheme_toggle %}{{ mekki_color_scheme_toggle_button() }}{% endblock %}
+      {%- endif %}
+      {%- if show_relation_buttons %}
+      {%- block relation_buttons %}{{ mekki_relation_buttons() }}{% endblock %}
       {%- endif %}
       </div>
-      {#- buttons_fade_delay: after so many seconds, fade the buttons out
-          (class mekki-buttons-faded on <html>); mekki.css shows them again
-          while the mouse is over them or one has the keyboard focus, and
-          fades them only where a mouse can hover. "" or "0": never #}
-      {%- set fade_ms = ((theme_buttons_fade_delay|float(0)) * 1000)|int %}
-      {%- if fade_ms > 0 %}
-      <script>
-      setTimeout(function () {
-        document.documentElement.classList.add("mekki-buttons-faded");
-      }, {{ fade_ms }});
-      </script>
-      {%- endif %}
       {%- endif %}
       <div class="documentwrapper">
       {%- if render_sidebar %}
         <div class="bodywrapper">
       {%- endif %}
-          {%- block relbar_top %}{% if theme_relbar|tobool %}{{ relbar() }}{% endif %}{% endblock %}
+          {#- scoped: it uses the show_* variables of the document block #}
+          {%- block relbar_top scoped %}
+          {%- if theme_relbar|tobool %}{{ mekki_relbar_with_buttons(relbar(), show_sidebar_toggle, show_color_scheme_toggle, show_relation_buttons) }}{% endif %}
+          {%- endblock %}
           <div class="body" role="main">
             {% block body %} {% endblock %}
             <div class="clearer"></div>
           </div>
-          {%- block relbar_bottom %}{% if theme_relbar|tobool %}{{ relbar() }}{% endif %}{% endblock %}
+          {%- block relbar_bottom scoped %}
+          {%- if theme_relbar|tobool %}{{ mekki_relbar_with_buttons(relbar(), show_sidebar_toggle, show_color_scheme_toggle, show_relation_buttons) }}{% endif %}
+          {%- endblock %}
           {#- show_footer = "false" leaves out the whole footer #}
           {%- if theme_show_footer|tobool %}
           <div class="footer" role="contentinfo">
@@ -252,6 +225,138 @@ try {
         </div>
       {%- endif %}
       </div>
+      {%- if show_sidebar_toggle %}
+      <script>
+      /* the sidebar toggle buttons (sidebar_toggle option) */
+      (function () {
+        var root = document.documentElement;
+        var buttons = document.querySelectorAll("button.mekki-sidebar-toggle");
+        /* the same breakpoint as in mekki.css */
+        var narrow = window.matchMedia("(max-width: 899px)");
+        function sidebarShown() {
+          return narrow.matches ? root.classList.contains("mekki-sidebar-open")
+                                : !root.classList.contains("mekki-sidebar-hidden");
+        }
+        function update() {
+          var shown = sidebarShown();
+          buttons.forEach(function (button) {
+            var label = shown ? button.dataset.hideLabel : button.dataset.showLabel;
+            button.title = label;
+            button.setAttribute("aria-label", label);
+            button.setAttribute("aria-expanded", shown ? "true" : "false");
+          });
+        }
+        buttons.forEach(function (button) {
+          button.addEventListener("click", function (event) {
+            /* a mouse click leaves the focus on the button, and the next key
+               (e.g. PageDown to scroll) makes the browser draw its focus ring;
+               drop the focus after a click, but keep it after Enter or Space
+               (event.detail is 0), for keyboard users */
+            if (event.detail > 0) {
+              button.blur();
+            }
+            if (narrow.matches) {
+              root.classList.toggle("mekki-sidebar-open");
+            } else {
+              var hidden = root.classList.toggle("mekki-sidebar-hidden");
+              try {
+                sessionStorage.setItem("mekkiSidebar", hidden ? "hidden" : "shown");
+              } catch (e) {}
+            }
+            update();
+          });
+        });
+        /* on narrow screens, close the sidebar shown over the body when a
+           link in it or anything outside it is clicked */
+        document.addEventListener("click", function (event) {
+          if (!narrow.matches || !root.classList.contains("mekki-sidebar-open")) return;
+          var target = event.target;
+          if (!target.closest || target.closest("button.mekki-sidebar-toggle")) return;
+          if (target.closest("div.sphinxsidebar") && !target.closest("a")) return;
+          root.classList.remove("mekki-sidebar-open");
+          update();
+        });
+        if (narrow.addEventListener) {
+          narrow.addEventListener("change", function () {
+            root.classList.remove("mekki-sidebar-open");
+            update();
+          });
+        }
+        update();
+      })();
+      </script>
+      {%- endif %}
+      {%- if show_color_scheme_toggle %}
+      <script>
+      /* the color scheme toggle buttons (color_scheme_toggle option) */
+      (function () {
+        var root = document.documentElement;
+        var buttons = document.querySelectorAll("button.mekki-color-scheme-toggle");
+        var prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
+        function current() {
+          return root.getAttribute("data-color-scheme") || buttons[0].dataset["default"];
+        }
+        function update() {
+          var choice = current();
+          buttons.forEach(function (button) {
+            var label = button.dataset["label" + choice.charAt(0).toUpperCase() + choice.slice(1)];
+            button.title = label;
+            button.setAttribute("aria-label", label);
+          });
+        }
+        buttons.forEach(function (button) {
+          button.addEventListener("click", function (event) {
+            /* as with the sidebar toggle: drop the focus after a mouse click */
+            if (event.detail > 0) {
+              button.blur();
+            }
+            /* from auto, go first to the scheme that is not the system's, so
+               that every click changes the colors at least once in a round */
+            var order = prefersDark.matches ? ["auto", "light", "dark"] : ["auto", "dark", "light"];
+            var next = order[(order.indexOf(current()) + 1) % order.length];
+            root.setAttribute("data-color-scheme", next);
+            try {
+              localStorage.setItem("mekkiColorScheme", next);
+            } catch (e) {}
+            update();
+          });
+        });
+        update();
+      })();
+      </script>
+      {%- endif %}
+      {%- if show_sidebar_toggle or show_color_scheme_toggle or show_relation_buttons %}
+      {#- buttons_fade_delay: after so many seconds, fade the fixed buttons out
+          (class mekki-buttons-faded on <html>); mekki.css shows them again
+          while the mouse is over them or one has the keyboard focus, and
+          fades them only where a mouse can hover. After the mouse leaves
+          them, they fade out again 3 seconds later. The buttons in the
+          related bars do not fade. "" or "0": never #}
+      {%- set fade_ms = ((theme_buttons_fade_delay|float(0)) * 1000)|int %}
+      {%- if fade_ms > 0 %}
+      <script>
+      setTimeout(function () {
+        var root = document.documentElement;
+        var buttons = document.querySelector("div.mekki-buttons-fixed");
+        var timer = null;
+        function fade() {
+          root.classList.add("mekki-buttons-faded");
+        }
+        fade();
+        /* shown while the mouse is over them (mekki.css); keep them shown
+           for 3 seconds after it leaves, then fade them out again */
+        buttons.addEventListener("mouseenter", function () {
+          clearTimeout(timer);
+          root.classList.remove("mekki-buttons-faded");
+        });
+        buttons.addEventListener("mouseleave", function () {
+          clearTimeout(timer);
+          timer = setTimeout(fade, 3000);
+        });
+      }, {{ fade_ms }});
+      </script>
+      {%- endif %}
+      {%- endif %}
 {%- endblock %}
 
 {#- the footer is rendered inside the document block above #}

@@ -32,23 +32,23 @@ pages get basic's search, index and accessibility markup.
 
 - The sidebar is on the left, takes the full height of the window and
   scrolls separately from the body. It holds the logo and project title,
-  the global table of contents, the
-  previous/next links, "Show Source" and the search box. It is hidden on
-  screens narrower than 900px and when printing.
-- Two buttons at the top right of the window: the left one hides and shows
-  the sidebar (``sidebar_toggle`` option), the right one switches between
-  the light and the dark colors (``color_scheme_toggle`` option, see Color
-  schemes). Its tooltip says what it does. A hidden
-  sidebar stays hidden on the next pages until the browser tab is closed
-  (the state is kept in ``sessionStorage``). On screens narrower than 900px
-  the button shows the sidebar over the body; clicking a link in it or
-  anywhere outside it closes it again.
+  the global table of contents, "Show Source" and the search box. It is
+  hidden on screens narrower than 900px and when printing.
+- Buttons at the top right of the window, from left to right: hide and show
+  the sidebar (``sidebar_toggle`` option), switch between the light and the
+  dark colors (``color_scheme_toggle`` option, see Color schemes), go to the
+  previous and to the next page (``relation_buttons`` option; an empty
+  space where there is no such page, so the others stay in place). Each
+  tooltip says what the button does. A hidden sidebar stays hidden on the
+  next pages until the browser tab is closed (the state is kept in
+  ``sessionStorage``). On screens narrower than 900px the sidebar toggle
+  shows the sidebar over the body; clicking a link in it or anywhere outside
+  it closes it again.
 - The body takes the rest of the width, and the footer is placed at the
   bottom of the body column. The ``show_footer`` option hides it.
 - By default there are no related (navigation) bars at the top and bottom
   of the page. With the ``relbar`` option they are shown above and below the
-  body, inside the body column, and the previous/next links are removed from
-  the sidebar.
+  body, inside the body column.
 - Code blocks have no syntax coloring by default (Sphinx's ``"none"``
   Pygments style, as in ``basic``). Set ``pygments_style`` in ``conf.py``
   to color them, for example ``pygments_style = "tango"``.
@@ -69,7 +69,8 @@ defaults:
        "sidebar_toggle": "true",  # hide the sidebar toggle button if "false"
        "color_scheme_toggle": "true",  # hide the color scheme toggle button if "false"
        "default_color_scheme": "auto",  # "auto" (as the system), "light" or "dark"
-       "buttons_fade_delay": "15",  # fade out the buttons at the top right after so many seconds
+       "relation_buttons": "true",  # hide the previous/next page buttons if "false"
+       "buttons_fade_delay": "10",  # fade out the buttons at the top right after so many seconds
        "show_footer": "true",     # hide the footer if "false"
        "show_project": "false",   # show the project name in the footer if "true"
        "show_version": "false",   # show the version in the footer if "true"
@@ -88,8 +89,13 @@ The default is:
 .. code-block:: python
 
    html_sidebars = {
-       "**": ["globaltoc.html", "relations.html", "sourcelink.html", "searchbox.html"],
+       "**": ["globaltoc.html", "sourcelink.html", "searchbox.html"],
    }
+
+The previous/next links of Sphinx's ``relations.html`` are not in the
+default: the previous/next page buttons at the top right do that. To have
+them in the sidebar as well, for example with ``relation_buttons =
+"false"``, add ``"relations.html"`` to ``html_sidebars``.
 
 ``globaltoc.html`` is mekki's own version of Sphinx's ``globaltoc.html``,
 which it replaces. It follows the ``basic`` options ``globaltoc_collapse``,
@@ -110,10 +116,19 @@ they work in the single HTML file as well. A project that overrides the
 ``{{ super() }}`` in it: the script that hides the sidebar before the page is
 drawn is there.
 
-``buttons_fade_delay`` fades out the two buttons at the top right so many
-seconds after a page is loaded, 15 by default. They come back while
-the mouse is over them (they can still be clicked where they are) or one of
-them has the keyboard focus. They fade only where a mouse can hover; on
+With the related bars (``relbar = "true"``), the same buttons are also at
+the right end of the top and the bottom bar; those of the top bar are right
+under the fixed ones while the page is at the top. They do not fade and
+scroll with the bars, and the links of the bars stay to the left of them.
+The previous/next page buttons replace the "previous" and "next" text links
+of the bars (with ``relation_buttons = "false"`` the text links stay).
+
+``buttons_fade_delay`` fades out the buttons at the top right so many
+seconds after a page is loaded, 10 by default (not the ones in the related
+bars). They come back while the mouse is over them (they can still be
+clicked where they are) or one of them has the keyboard focus, and fade out
+again 3 seconds after the mouse leaves them. They fade only where a mouse
+can hover; on
 touch screens they always stay. ``""`` or ``"0"``: they never fade. This
 needs scripts.
 

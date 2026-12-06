@@ -3,9 +3,11 @@ inherit = "basic"
 stylesheets = [
     "mekki.css",
 ]
+# no relations.html (previous/next links): the previous/next page buttons at
+# the top right (relation_buttons option) do that; a project can add it with
+# html_sidebars
 sidebars = [
     "globaltoc.html",
-    "relations.html",
     "sourcelink.html",
     "searchbox.html",
 ]
@@ -31,10 +33,14 @@ color_scheme_toggle = "true"
 # the color scheme when the reader has not chosen one with the button:
 # "auto" (light or dark as the system prefers), "light" or "dark"
 default_color_scheme = "auto"
+# "true": previous and next page buttons right of the color scheme toggle (an
+# empty space where there is no such page); with relbar they replace the
+# "previous" and "next" text links of the related bars. "false": no buttons
+relation_buttons = "true"
 # seconds after which the buttons at the top right fade out, until the mouse
 # is over them (only where a mouse can hover; on touch screens they stay).
 # "" or "0": they never fade
-buttons_fade_delay = "15"
+buttons_fade_delay = "10"
 # "false": hide the footer under the body (project name and version,
 # copyright, last updated, "Created using Sphinx"); no div.footer is rendered
 show_footer = "true"

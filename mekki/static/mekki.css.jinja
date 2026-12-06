@@ -202,6 +202,14 @@ html:not([data-color-scheme])
 	}
 }
 
+/* keep the room of the vertical scrollbar also on pages that do not scroll,
+   so that the right edge of the page and the buttons fixed at the top right
+   stay at the same place from page to page (where the scrollbar takes room;
+   overlay scrollbars take none) */
+html {
+	scrollbar-gutter: stable;
+}
+
 body {
 	font-family: var(--mkf-sans-serif);
 	font-size: 1.0em;
@@ -319,6 +327,27 @@ div.related:first-child {
 	margin-bottom: 0;
 	border-bottom: 1px solid var(--mkc-rb-border);
 }
+
+{#- the buttons at the top right (see div.mekki-buttons): the padding around
+    their 24px icons, small enough for a button to fit in the height of the
+    related bar; and their number: the sidebar toggle needs a sidebar, the
+    color scheme toggle and the previous/next page buttons (two, or an empty
+    space in their place) do not #}
+{%- set mekki_button_padding = 5 %}
+{%- set mekki_button_count = (1 if theme_sidebar_toggle|tobool and not theme_nosidebar|tobool else 0)
+                           + (1 if theme_color_scheme_toggle|tobool else 0)
+                           + (2 if theme_relation_buttons|tobool else 0) %}
+{%- if mekki_button_count %}
+
+/* the related bars have the buttons at their right end
+   (div.mekki-buttons-relbar), and the top one runs under the fixed ones; keep
+   their links (previous, next, index) to the left of them: 10px from the right
+   edge, {{ 24 + 2 * mekki_button_padding }}px per button (24px icon and {{ mekki_button_padding }}px padding on each side), and
+   6px of space */
+div.related {
+	padding-right: {{ 10 + (24 + 2 * mekki_button_padding) * mekki_button_count + 6 }}px;
+}
+{%- endif %}
 
 div.body + div.related {
 	border-top: 1px solid var(--mkc-rb-border);
@@ -804,12 +833,31 @@ table span.caption-number {
  * in localStorage); see the color schemes at the top.
  */
 div.mekki-buttons {
+	display: flex;
+}
+
+/* fixed at the top right of the window */
+div.mekki-buttons-fixed {
 	position: fixed;
 	top: 0;
 	right: 10px;
 	z-index: 1000;
-	display: flex;
 	transition: opacity 0.5s;
+}
+
+/* with the related bars (relbar option), the same buttons at the right end of
+   each bar (inside div.related); in the top bar at the same place as the
+   fixed ones while the page is at the top, under them. They scroll with the
+   bars and do not fade */
+div.related {
+	position: relative;
+}
+
+div.mekki-buttons-relbar {
+	position: absolute;
+	top: 0;
+	right: 10px;
+	z-index: 999;
 }
 
 /* buttons_fade_delay: the script in layout.html puts mekki-buttons-faded on
@@ -817,30 +865,78 @@ div.mekki-buttons {
    mouse is over them or one has the keyboard focus. Only where a mouse can
    hover: on touch screens they would not be found again */
 @media (hover: hover) {
-	html.mekki-buttons-faded div.mekki-buttons {
+	html.mekki-buttons-faded div.mekki-buttons-fixed {
 		opacity: 0;
 	}
-	html.mekki-buttons-faded div.mekki-buttons:hover,
-	html.mekki-buttons-faded div.mekki-buttons:focus-within {
+	html.mekki-buttons-faded div.mekki-buttons-fixed:hover,
+	html.mekki-buttons-faded div.mekki-buttons-fixed:focus-within {
 		opacity: 1;
 		transition-duration: 0.1s;
 	}
 }
 
-div.mekki-buttons button {
+/* the toggles are buttons, the previous/next page buttons (relation_buttons
+   option) links that look the same; a missing previous/next page leaves an
+   empty space of the same size */
+div.mekki-buttons button,
+div.mekki-buttons a,
+div.mekki-buttons span.mekki-button-blank {
 	margin: 0;
 	border: none;
-	padding: 10px;
+	padding: {{ mekki_button_padding }}px;
 	line-height: 0;
 	background-color: var(--mkc-tb-bg);
 	color: var(--mkc-tb-fg);
+	text-decoration: none;
 	cursor: pointer;
 }
 
+div.mekki-buttons span.mekki-button-blank {
+	width: 24px;
+	height: 24px;
+	background-color: transparent;
+	cursor: default;
+}
+
 div.mekki-buttons button:hover,
-div.mekki-buttons button:focus-visible {
+div.mekki-buttons button:focus-visible,
+div.mekki-buttons a:hover,
+div.mekki-buttons a:focus-visible {
 	background-color: var(--mkc-tb-bg-hover);
 	color: var(--mkc-tb-fg-hover);
+}
+
+/* the buttons in the related bars are always dark, in the color of the text
+   of the bars (the fixed ones are faint until hovered) */
+div.mekki-buttons-relbar button,
+div.mekki-buttons-relbar a,
+div.mekki-buttons-relbar button:hover,
+div.mekki-buttons-relbar a:hover {
+	color: var(--mkc-rb-fg);
+}
+
+/* the sidebar toggle shows what a click does: close (arrow to the left)
+   while the sidebar is shown, open (arrow to the right) while it is hidden:
+   hidden with mekki-sidebar-hidden on wide screens, and on narrow screens
+   unless mekki-sidebar-open shows it over the body */
+button.mekki-sidebar-toggle svg.mekki-icon-sidebar-open,
+html.mekki-sidebar-hidden button.mekki-sidebar-toggle svg.mekki-icon-sidebar-close {
+	display: none;
+}
+
+html.mekki-sidebar-hidden button.mekki-sidebar-toggle svg.mekki-icon-sidebar-open {
+	display: inline;
+}
+
+@media (max-width: 899px) {
+	button.mekki-sidebar-toggle svg.mekki-icon-sidebar-close,
+	html.mekki-sidebar-open button.mekki-sidebar-toggle svg.mekki-icon-sidebar-open {
+		display: none;
+	}
+	button.mekki-sidebar-toggle svg.mekki-icon-sidebar-open,
+	html.mekki-sidebar-open button.mekki-sidebar-toggle svg.mekki-icon-sidebar-close {
+		display: inline;
+	}
 }
 
 /* the color scheme toggle shows the icon of the current choice */
