@@ -69,6 +69,7 @@ defaults:
        "sidebar_toggle": "true",  # hide the sidebar toggle button if "false"
        "color_scheme_toggle": "true",  # hide the color scheme toggle button if "false"
        "default_color_scheme": "auto",  # "auto" (as the system), "light" or "dark"
+       "buttons_fade_delay": "15",  # fade out the buttons at the top right after so many seconds
        "show_footer": "true",     # hide the footer if "false"
        "show_project": "false",   # show the project name in the footer if "true"
        "show_version": "false",   # show the version in the footer if "true"
@@ -108,6 +109,13 @@ they work in the single HTML file as well. A project that overrides the
 ``extrahead`` block in its ``_templates/layout.html`` should call
 ``{{ super() }}`` in it: the script that hides the sidebar before the page is
 drawn is there.
+
+``buttons_fade_delay`` fades out the two buttons at the top right so many
+seconds after a page is loaded, 15 by default. They come back while
+the mouse is over them (they can still be clicked where they are) or one of
+them has the keyboard focus. They fade only where a mouse can hover; on
+touch screens they always stay. ``""`` or ``"0"``: they never fade. This
+needs scripts.
 
 ``show_footer = "false"`` hides the footer: no ``div.footer`` is rendered,
 so no empty space is left under the body, and ``show_project``,

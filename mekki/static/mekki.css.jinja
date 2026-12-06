@@ -808,6 +808,22 @@ div.mekki-buttons {
 	right: 10px;
 	z-index: 1000;
 	display: flex;
+	transition: opacity 0.5s;
+}
+
+/* buttons_fade_delay: the script in layout.html puts mekki-buttons-faded on
+   <html> after the delay; the buttons fade out, and come back while the
+   mouse is over them or one has the keyboard focus. Only where a mouse can
+   hover: on touch screens they would not be found again */
+@media (hover: hover) {
+	html.mekki-buttons-faded div.mekki-buttons {
+		opacity: 0;
+	}
+	html.mekki-buttons-faded div.mekki-buttons:hover,
+	html.mekki-buttons-faded div.mekki-buttons:focus-within {
+		opacity: 1;
+		transition-duration: 0.1s;
+	}
 }
 
 div.mekki-buttons button {

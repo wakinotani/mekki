@@ -31,6 +31,10 @@ color_scheme_toggle = "true"
 # the color scheme when the reader has not chosen one with the button:
 # "auto" (light or dark as the system prefers), "light" or "dark"
 default_color_scheme = "auto"
+# seconds after which the buttons at the top right fade out, until the mouse
+# is over them (only where a mouse can hover; on touch screens they stay).
+# "" or "0": they never fade
+buttons_fade_delay = "15"
 # "false": hide the footer under the body (project name and version,
 # copyright, last updated, "Created using Sphinx"); no div.footer is rendered
 show_footer = "true"
