@@ -258,12 +258,17 @@ div.siteheader {
 div.sitelogo {
 	margin: 0;
 	border: 0;
-	padding: 0.5em var(--mks-sb-pad-x);
+	/* 16px above (as at the sides) and 8px below (as under the sidebar
+	   headings) */
+	padding: 16px var(--mks-sb-pad-x) 8px;
 	text-align: left;
 }
 
-/* a logo wider than the sidebar is scaled down to fit inside the padding */
+/* a logo wider than the sidebar is scaled down to fit inside the padding.
+   A block, so that no gap for descenders is left under it and the space
+   above and below the logo is the same */
 div.sitelogo img.logo {
+	display: block;
 	max-width: 100%;
 	height: auto;
 }
