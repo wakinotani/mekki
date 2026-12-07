@@ -383,6 +383,8 @@ div.sphinxsidebar {
 	height: 100vh; /* always the full window height, even when its contents are short */
 	overflow-x: hidden;
 	overflow-y: auto;
+	/* scrolling past the end of the sidebar (wheel, PageDown) does not scroll the body */
+	overscroll-behavior: contain;
 	background-color: var(--mkc-sb-bg);
 	color: var(--mkc-sb-fg);
 	font-size: 0.8em;
