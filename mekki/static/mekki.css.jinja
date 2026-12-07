@@ -29,6 +29,25 @@
 	--mkc-teal:   #2a9fb0;
 	--mkc-orange: #e69500;
 
+	/* One Half Dark, the base of the dark colors; oh-darker, oh-line,
+	   oh-line2 and oh-fg-dim are borrowed from Atom One Dark */
+	--mkc-oh-bg:      #282c34;
+	--mkc-oh-darker:  #21252b;
+	--mkc-oh-line:    #3e4451;
+	--mkc-oh-line2:   #4b5263;
+	--mkc-oh-curline: #313640;
+	--mkc-oh-sel:     #474e5d;
+	--mkc-oh-gray:    #5c6370;
+	--mkc-oh-gutter:  #919baa;
+	--mkc-oh-fg-dim:  #abb2bf;
+	--mkc-oh-fg:      #dcdfe4;
+	--mkc-oh-red:     #e06c75;
+	--mkc-oh-green:   #98c379;
+	--mkc-oh-yellow:  #e5c07b;
+	--mkc-oh-blue:    #61afef;
+	--mkc-oh-magenta: #c678dd;
+	--mkc-oh-cyan:    #56b6c2;
+
 	/* fonts: the font_family and code_font_family theme options replace
 	   these lists; a project CSS (html_css_files) can also override the two
 	   variables */
@@ -66,6 +85,10 @@
 	--mkc-doc-cblk-caption-bg: var(--mkc-glay10);
 	--mkc-doc-cblk-bg: var(--mkc-glay05);
 	--mkc-doc-cblk-linenos-fg: var(--mkc-glay40);
+	--mkc-doc-cblk-hll-bg: #ffffcc; /* the Pygments default */
+	/* selected text: the colors of the system */
+	--mkc-doc-selection-bg: Highlight;
+	--mkc-doc-selection-fg: HighlightText;
 	/* borders of paragraph-level markup: grey for note, topic, sidebar and
 	   the other boxes, then a color for seealso, tips, warnings (important,
 	   attention, caution, warning) and dangers (danger, error) */
@@ -118,60 +141,64 @@
 	color-scheme: dark;
 
 	/* div.body */
-	--mkc-doc-bg: #1c1c1c;
-	--mkc-doc-fg: var(--mkc-glay15);
-	--mkc-doc-hdr-hr: var(--mkc-glay55);
-	--mkc-doc-hdr-line: var(--mkc-glay65);
-	--mkc-doc-hdr-line-sub: var(--mkc-glay75);
-	--mkc-doc-hdr-anchor-fg: #6cb6ff;
-	--mkc-doc-hdr-anchor-hover-fg: #ff7b5c;
-	--mkc-doc-code-bg: #2b2b2b;
-	--mkc-doc-code-fg: var(--mkc-glay15);
-	--mkc-doc-anchor: #6cb6ff;
-	--mkc-doc-anchor-visited: #6cb6ff;
-	--mkc-doc-anchor-hover: #ff7b5c;
-	--mkc-doc-cblk-caption-bg: #333333;
-	--mkc-doc-cblk-bg: #262626;
-	--mkc-doc-cblk-linenos-fg: var(--mkc-glay55);
-	--mkc-doc-note-dir: var(--mkc-glay60);
-	--mkc-doc-seealso-dir: var(--mkc-green);
-	--mkc-doc-tip-dir: var(--mkc-teal);
-	--mkc-doc-warning-dir: var(--mkc-orange);
-	--mkc-doc-danger-dir: #ff6b4a;
+	--mkc-doc-bg: var(--mkc-oh-bg);
+	--mkc-doc-fg: var(--mkc-oh-fg);
+	--mkc-doc-hdr-hr: var(--mkc-oh-gray);
+	--mkc-doc-hdr-line: var(--mkc-oh-line2);
+	--mkc-doc-hdr-line-sub: var(--mkc-oh-line);
+	--mkc-doc-hdr-anchor-fg: var(--mkc-oh-blue);
+	--mkc-doc-hdr-anchor-hover-fg: var(--mkc-oh-red);
+	--mkc-doc-code-bg: var(--mkc-oh-line);
+	--mkc-doc-code-fg: var(--mkc-oh-fg);
+	--mkc-doc-anchor: var(--mkc-oh-blue);
+	--mkc-doc-anchor-visited: var(--mkc-oh-blue);
+	--mkc-doc-anchor-hover: var(--mkc-oh-red);
+	--mkc-doc-cblk-caption-bg: var(--mkc-oh-line);
+	--mkc-doc-cblk-bg: var(--mkc-oh-curline);
+	--mkc-doc-cblk-linenos-fg: var(--mkc-oh-gutter);
+	--mkc-doc-cblk-hll-bg: #4d4a3c; /* a dark yellow */
+	/* selected text: a dark blue, unlike every background of the dark colors */
+	--mkc-doc-selection-bg: #264f78;
+	--mkc-doc-selection-fg: var(--mkc-oh-fg);
+	--mkc-doc-note-dir: var(--mkc-oh-gray);
+	--mkc-doc-seealso-dir: var(--mkc-oh-green);
+	--mkc-doc-tip-dir: var(--mkc-oh-cyan);
+	--mkc-doc-warning-dir: var(--mkc-oh-yellow);
+	--mkc-doc-danger-dir: var(--mkc-oh-red);
 	/* table */
-	--mkc-doc-th-bg: #2e2e2e;
-	--mkc-doc-th-border: var(--mkc-glay60);
-	--mkc-doc-td-border: var(--mkc-glay75);
+	--mkc-doc-th-bg: var(--mkc-oh-curline);
+	--mkc-doc-th-border: var(--mkc-oh-gray);
+	--mkc-doc-td-border: var(--mkc-oh-line);
 	/* scrollbar */
-	--mkc-scrollbar-bg: var(--mkc-glay70);
+	--mkc-scrollbar-bg: var(--mkc-oh-line2);
 
 	/* div.sphinxsidebar */
-	--mkc-sb-bg: #252525;
-	--mkc-sb-fg: var(--mkc-glay25);
+	--mkc-sb-bg: var(--mkc-oh-darker);
+	--mkc-sb-fg: var(--mkc-oh-fg-dim);
 	--mkc-sb-anchor: var(--mkc-sb-fg);
-	--mkc-sb-input-border: var(--mkc-glay60);
+	--mkc-sb-input-border: var(--mkc-oh-gray);
 
 	/* div.related */
 	--mkc-rb-bg: var(--mkc-doc-bg);
-	--mkc-rb-fg: var(--mkc-glay25);
-	--mkc-rb-border: var(--mkc-glay75);
+	--mkc-rb-fg: var(--mkc-oh-fg-dim);
+	--mkc-rb-border: var(--mkc-oh-line);
 
 	/* div.footer */
-	--mkc-ft-fg: var(--mkc-glay45);
+	--mkc-ft-fg: #7f848e;
 
 	/* the buttons at the top right */
-	--mkc-tb-fg: rgba(180, 180, 180, 0.3);
+	--mkc-tb-fg: rgba(171, 178, 191, 0.3);
 	--mkc-tb-bg: rgba(0, 0, 0, 0.1);
-	--mkc-tb-fg-hover: var(--mkc-glay25);
-	--mkc-tb-bg-hover: rgba(60, 60, 60, 0.9);
+	--mkc-tb-fg-hover: var(--mkc-oh-fg-dim);
+	--mkc-tb-bg-hover: rgba(49, 54, 64, 0.9);
 
 	/* basic.css colors */
-	--mkc-doc-highlight-bg: #6b5d00;
-	--mkc-doc-target-bg: #4a4a1a;
-	--mkc-doc-sysmsg-bg: #5c3d1f;
-	--mkc-doc-search-context-fg: var(--mkc-glay45);
-	--mkc-idx-cap-bg: #2b2b2b;
-	--mkc-idx-jumpbox-border: var(--mkc-glay75);
+	--mkc-doc-highlight-bg: #5c5134;
+	--mkc-doc-target-bg: var(--mkc-oh-sel);
+	--mkc-doc-sysmsg-bg: #5a3d3f;
+	--mkc-doc-search-context-fg: var(--mkc-oh-gutter);
+	--mkc-idx-cap-bg: var(--mkc-oh-curline);
+	--mkc-idx-jumpbox-border: var(--mkc-oh-line);
 	--mkc-doc-sidebar-shadow: rgba(0, 0, 0, 0.6);
 {%- endmacro %}
 
@@ -720,6 +747,17 @@ div.highlight {
 /* a code block with a caption is square at the top, joining the caption */
 div.code-block-caption + div div.highlight {
 	border-radius: 0 0 3px 3px;
+}
+
+::selection {
+	background-color: var(--mkc-doc-selection-bg);
+	color: var(--mkc-doc-selection-fg);
+}
+
+/* lines of emphasize-lines; pygments.css gives them a light yellow that
+   hides the light text of the dark scheme */
+div.highlight .hll {
+	background-color: var(--mkc-doc-cblk-hll-bg);
 }
 
 span.section-number {
