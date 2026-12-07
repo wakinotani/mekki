@@ -37,10 +37,11 @@ pages get basic's search, index and accessibility markup.
 - Buttons at the top right of the window, from left to right: hide and show
   the sidebar (``sidebar_toggle`` option), switch between the light and the
   dark colors (``color_scheme_toggle`` option, see Color schemes), go to the
-  previous and to the next page (``relation_buttons`` option; an empty
-  space where there is no such page, so the others stay in place; with
-  Sphinx's accesskeys P and N, for example Alt+P / Alt+N in Chrome on
-  Windows, Control+Option+P / N on macOS). Each
+  general index, to the previous and to the next page (``relation_buttons``
+  option; an empty space where there is no previous or next page, so the
+  others stay in place; no index button with ``html_use_index = False``;
+  with Sphinx's accesskeys I, P and N, for example Alt+P / Alt+N in Chrome
+  on Windows, Control+Option+P / N on macOS). Each
   tooltip says what the button does. A hidden sidebar stays hidden on the
   next pages until the browser tab is closed (the state is kept in
   ``sessionStorage``). On screens narrower than 900px the sidebar toggle
@@ -122,8 +123,9 @@ With the related bars (``relbar = "true"``), the same buttons are also at
 the right end of the top and the bottom bar; those of the top bar are right
 under the fixed ones while the page is at the top. They do not fade and
 scroll with the bars, and the links of the bars stay to the left of them.
-The previous/next page buttons replace the "previous" and "next" text links
-of the bars (with ``relation_buttons = "false"`` the text links stay).
+The index and the previous/next page buttons replace the "index",
+"previous" and "next" text links of the bars (with ``relation_buttons =
+"false"`` the text links stay).
 
 ``buttons_fade_delay`` fades out the buttons at the top right so many
 seconds after a page is loaded, 10 by default (not the ones in the related

@@ -1,14 +1,19 @@
 {#- mekki layout: built on basic/layout.html, overriding only the blocks that differ. #}
 {%- extends "basic/layout.html" %}
 
+{#- the general index, for the index button (relation_buttons option): Sphinx's
+    related link with the accesskey I, none with html_use_index = False #}
+{%- set mekki_index = rellinks|selectattr("2", "equalto", "I")|first %}
+
 {#- with the related bars (relbar option), the previous/next links are not
     needed in the sidebar; a top-level set runs before basic/layout.html renders #}
 {%- if theme_relbar|tobool %}
   {%- set sidebars = sidebars|reject("equalto", "relations.html")|list %}
-  {#- relation_buttons: the previous/next page buttons in the bars replace
-      basic's "previous" and "next" text links (accesskeys P and N) #}
+  {#- relation_buttons: the index and the previous/next page buttons in the
+      bars replace basic's "index", "previous" and "next" text links
+      (accesskeys I, P and N) #}
   {%- if theme_relation_buttons|tobool %}
-    {%- set rellinks = rellinks|rejectattr("2", "in", ["N", "P"])|list %}
+    {%- set rellinks = rellinks|rejectattr("2", "in", ["I", "N", "P"])|list %}
   {%- endif %}
 {%- endif %}
 
@@ -89,14 +94,22 @@ try {
       </button>
 {%- endmacro %}
 
-{#- the previous and next page buttons (relation_buttons option): links to the
-    previous and the next page, with the page title in the tooltip (Sphinx's
-    "Previous topic" / "Next topic"). The fixed ones have Sphinx's
-    accesskeys P and N (with relbar, basic's text links that had them are
+{#- the index, previous and next page buttons (relation_buttons option):
+    links to the general index (Sphinx's "General Index" in the tooltip) and
+    to the previous and the next page, with the page title in the tooltip
+    (Sphinx's "Previous topic" / "Next topic"). The fixed ones have Sphinx's
+    accesskeys I, P and N (with relbar, basic's text links that had them are
     dropped); the copies in the related bars have none, so that a key is
-    not given twice. Without such a page, an empty space of the same size
-    keeps the other buttons in place #}
+    not given twice. Without a previous or next page, an empty space of the
+    same size keeps the other buttons in place; without an index
+    (html_use_index = False) there is no index button on any page #}
 {%- macro mekki_relation_buttons(copy=false) %}
+      {%- if mekki_index %}
+      <a class="mekki-index" href="{{ pathto(mekki_index[0])|e }}"{% if copy %} tabindex="-1"{% else %} accesskey="I"{% endif %}
+         title="{{ mekki_index[1]|striptags|e }}" aria-label="{{ mekki_index[1]|striptags|e }}">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6.5v13" stroke="currentColor" stroke-width="2"/></svg>
+      </a>
+      {%- endif %}
       {%- if prev %}
       <a class="mekki-prev-page" href="{{ prev.link|e }}"{% if copy %} tabindex="-1"{% else %} accesskey="P"{% endif %}
          title="{{ _('Previous topic')|e }}: {{ prev.title|striptags|e }}" aria-label="{{ _('Previous topic')|e }}: {{ prev.title|striptags|e }}">
@@ -144,8 +157,8 @@ try {
       {%- set show_relation_buttons = theme_relation_buttons|tobool %}
       {%- if show_sidebar_toggle or show_color_scheme_toggle or show_relation_buttons %}
       {#- the buttons fixed at the top right of the window, from left to right:
-          the sidebar toggle, the color scheme toggle, the previous and the
-          next page #}
+          the sidebar toggle, the color scheme toggle, the index, the
+          previous and the next page #}
       <div class="mekki-buttons mekki-buttons-fixed">
       {%- if show_sidebar_toggle %}
       {%- block sidebar_toggle %}{{ mekki_sidebar_toggle_button() }}{% endblock %}

@@ -364,11 +364,13 @@ div.related:first-child {
     their 24px icons, small enough for a button to fit in the height of the
     related bar; and their number: the sidebar toggle needs a sidebar, the
     color scheme toggle and the previous/next page buttons (two, or an empty
-    space in their place) do not #}
+    space in their place) do not; the index button needs an index (Sphinx's
+    related link with the accesskey I) #}
 {%- set mekki_button_padding = 5 %}
+{%- set mekki_has_index = rellinks|selectattr("2", "equalto", "I")|list|length > 0 %}
 {%- set mekki_button_count = (1 if theme_sidebar_toggle|tobool and not theme_nosidebar|tobool else 0)
                            + (1 if theme_color_scheme_toggle|tobool else 0)
-                           + (2 if theme_relation_buttons|tobool else 0) %}
+                           + ((3 if mekki_has_index else 2) if theme_relation_buttons|tobool else 0) %}
 {%- if mekki_button_count %}
 
 /* the related bars have the buttons at their right end
@@ -920,8 +922,8 @@ div.mekki-buttons-relbar {
 	}
 }
 
-/* the toggles are buttons, the previous/next page buttons (relation_buttons
-   option) links that look the same; a missing previous/next page leaves an
+/* the toggles are buttons, the index and the previous/next page buttons
+   (relation_buttons option) links that look the same; a missing previous/next page leaves an
    empty space of the same size */
 div.mekki-buttons button,
 div.mekki-buttons a,
