@@ -72,8 +72,8 @@ defaults:
        "sidebar_toggle": "true",  # hide the sidebar toggle button if "false"
        "color_scheme_toggle": "true",  # hide the color scheme toggle button if "false"
        "default_color_scheme": "auto",  # "auto" (as the system), "light" or "dark"
-       "pygments_style_light": "",  # the Pygments style of code in the light scheme
-       "pygments_style_dark": "none",  # the Pygments style of code in the dark scheme
+       "pygments_style_light": "",  # Pygments style of code in the light scheme ("": pygments_style)
+       "pygments_style_dark": "none",  # Pygments style of code in the dark scheme ("none": no colors)
        "relation_buttons": "true",  # hide the previous/next page buttons if "false"
        "buttons_fade_delay": "10",  # fade out the buttons at the top right after so many seconds
        "show_footer": "true",     # hide the footer if "false"
