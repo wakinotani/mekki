@@ -129,10 +129,11 @@ The index and the previous/next page buttons replace the "index",
 
 ``buttons_fade_delay`` fades out the buttons at the top right so many
 seconds after a page is loaded, 10 by default (not the ones in the related
-bars). They come back while the mouse is over them (they can still be
-clicked where they are) or one of them has the keyboard focus, and fade out
-again 3 seconds after the mouse leaves them. They fade only where a mouse
-can hover; on
+bars). A faint trace of them stays, and clicks go through it to the page
+under them, so that a quick click on a link there does not hit a button.
+They come back when the mouse rests on them for a moment (0.3 seconds) or
+one of them has the keyboard focus, and fade out again 3 seconds after the
+mouse leaves them. They fade only where a mouse can hover; on
 touch screens they always stay. ``""`` or ``"0"``: they never fade. This
 needs scripts.
 

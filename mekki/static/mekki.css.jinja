@@ -121,10 +121,12 @@
 
 	/* the buttons at the top right (sidebar_toggle, color_scheme_toggle):
 	   faint until hovered */
-	--mkc-tb-fg: rgba(180, 180, 180, 0.3);
+	--mkc-tb-fg: rgba(180, 180, 180, 0.6);
 	--mkc-tb-bg: rgba(255, 255, 255, 0.1);
 	--mkc-tb-fg-hover: var(--mkc-glay45);
 	--mkc-tb-bg-hover: rgba(255, 255, 255, 0.8);
+	/* the opacity of the fixed buttons once faded (buttons_fade_delay) */
+	--mkc-tb-faded-opacity: 0.3;
 
 	/* basic.css colors, through variables so that the dark colors can
 	   replace them: search hits and targets, system messages, the index */
@@ -187,10 +189,11 @@
 	--mkc-ft-fg: #7f848e;
 
 	/* the buttons at the top right */
-	--mkc-tb-fg: rgba(171, 178, 191, 0.3);
+	--mkc-tb-fg: rgba(171, 178, 191, 0.6);
 	--mkc-tb-bg: rgba(0, 0, 0, 0.1);
 	--mkc-tb-fg-hover: var(--mkc-oh-fg-dim);
 	--mkc-tb-bg-hover: rgba(49, 54, 64, 0.9);
+	--mkc-tb-faded-opacity: 0.3;
 
 	/* basic.css colors */
 	--mkc-doc-highlight-bg: #5c5134;
@@ -908,16 +911,20 @@ div.mekki-buttons-relbar {
 }
 
 /* buttons_fade_delay: the script in layout.html puts mekki-buttons-faded on
-   <html> after the delay; the buttons fade out, and come back while the
-   mouse is over them or one has the keyboard focus. Only where a mouse can
-   hover: on touch screens they would not be found again */
+   <html> after the delay; the buttons fade to a faint trace, so that they
+   can still be found, and let clicks through to the body under them, so
+   that a quick click on a link there does not hit a button. They come back
+   when one has the keyboard focus, or when the script removes the class
+   (the mouse resting on them). Only where a mouse can hover: on touch
+   screens they would not be found again */
 @media (hover: hover) {
 	html.mekki-buttons-faded div.mekki-buttons-fixed {
-		opacity: 0;
+		opacity: var(--mkc-tb-faded-opacity);
+		pointer-events: none;
 	}
-	html.mekki-buttons-faded div.mekki-buttons-fixed:hover,
 	html.mekki-buttons-faded div.mekki-buttons-fixed:focus-within {
 		opacity: 1;
+		pointer-events: auto;
 		transition-duration: 0.1s;
 	}
 }

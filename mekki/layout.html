@@ -343,31 +343,51 @@ try {
       {%- endif %}
       {%- if show_sidebar_toggle or show_color_scheme_toggle or show_relation_buttons %}
       {#- buttons_fade_delay: after so many seconds, fade the fixed buttons out
-          (class mekki-buttons-faded on <html>); mekki.css shows them again
-          while the mouse is over them or one has the keyboard focus, and
-          fades them only where a mouse can hover. After the mouse leaves
-          them, they fade out again 3 seconds later. The buttons in the
-          related bars do not fade. "" or "0": never #}
+          (class mekki-buttons-faded on <html>); mekki.css leaves a faint
+          trace of them that lets clicks through, shows them again while one
+          has the keyboard focus, and fades them only where a mouse can
+          hover. The mouse resting on them for 0.3 seconds shows them again,
+          and they fade out again 3 seconds after it leaves them; both are
+          found with mousemove on the document, as they get no mouse events
+          while faded (and no mouseenter when shown under a still mouse).
+          The buttons in the related bars do not fade. "" or "0": never #}
       {%- set fade_ms = ((theme_buttons_fade_delay|float(0)) * 1000)|int %}
       {%- if fade_ms > 0 %}
       <script>
       setTimeout(function () {
         var root = document.documentElement;
         var buttons = document.querySelector("div.mekki-buttons-fixed");
-        var timer = null;
-        function fade() {
-          root.classList.add("mekki-buttons-faded");
-        }
-        fade();
-        /* shown while the mouse is over them (mekki.css); keep them shown
-           for 3 seconds after it leaves, then fade them out again */
-        buttons.addEventListener("mouseenter", function () {
-          clearTimeout(timer);
-          root.classList.remove("mekki-buttons-faded");
-        });
-        buttons.addEventListener("mouseleave", function () {
-          clearTimeout(timer);
-          timer = setTimeout(fade, 3000);
+        var showTimer = null;
+        var fadeTimer = null;
+        root.classList.add("mekki-buttons-faded");
+        document.addEventListener("mousemove", function (event) {
+          var rect = buttons.getBoundingClientRect();
+          var over = event.clientX >= rect.left && event.clientX < rect.right &&
+                     event.clientY >= rect.top && event.clientY < rect.bottom;
+          if (root.classList.contains("mekki-buttons-faded")) {
+            /* faded, clicks go through them (mekki.css): show them when the
+               mouse has been on them for 0.3 seconds, so that one passing
+               over them does not */
+            if (!over) {
+              clearTimeout(showTimer);
+              showTimer = null;
+            } else if (showTimer === null) {
+              showTimer = setTimeout(function () {
+                showTimer = null;
+                root.classList.remove("mekki-buttons-faded");
+              }, 300);
+            }
+          } else if (over) {
+            /* shown: keep them while the mouse is on them */
+            clearTimeout(fadeTimer);
+            fadeTimer = null;
+          } else if (fadeTimer === null) {
+            /* and fade them out again 3 seconds after it leaves */
+            fadeTimer = setTimeout(function () {
+              fadeTimer = null;
+              root.classList.add("mekki-buttons-faded");
+            }, 3000);
+          }
         });
       }, {{ fade_ms }});
       </script>
