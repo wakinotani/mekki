@@ -150,6 +150,8 @@ so no empty space is left under the body, and ``show_project``,
 "project version", "project" or "version". An empty ``version`` is not
 shown. The rest of the footer is controlled by Sphinx's
 ``html_show_copyright``, ``html_last_updated_fmt`` and ``html_show_sphinx``.
+Unlike ``basic``, which shows "© Copyright ." then, no copyright is shown
+when ``copyright`` is not set in ``conf.py``.
 
 ``logo_link`` says where the logo and the project title at the top of the
 sidebar link to: ``"root"`` (the root document), ``"top"`` (the top of the
@@ -277,7 +279,8 @@ options). It is split into these blocks, in this order:
 
 - ``footer_project``: the project name and version (``show_project`` /
   ``show_version``)
-- ``footer_copyright``: "© Copyright ..." (``html_show_copyright``)
+- ``footer_copyright``: "© Copyright ..." (``html_show_copyright``; nothing
+  without ``copyright``)
 - ``footer_last_updated``: "Last updated on ..." (``html_last_updated_fmt``)
 - ``footer_sphinx``: "Created using Sphinx ..." (``html_show_sphinx``)
 

@@ -203,9 +203,11 @@ try {
           {%- endif %}
           {%- endblock %}
           {%- block footer_copyright %}
-          {#- same as basic's copyright_block() macro, which is defined later in
-              basic/layout.html than this block and so cannot be called here #}
-          {%- if show_copyright %}
+          {#- as basic's copyright_block() macro, which is defined later in
+              basic/layout.html than this block and so cannot be called here,
+              except that an empty copyright (Sphinx's default) shows nothing
+              instead of "© Copyright ." #}
+          {%- if show_copyright and copyright %}
             {%- if hasdoc('copyright') %}
               {%- set copyright_prefix = '<a href="' + pathto('copyright') + '">' + _('Copyright') + '</a>' -%}
             {%- else %}
