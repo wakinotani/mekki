@@ -123,7 +123,8 @@ drawn is there.
 
 With the related bars (``relbar = "true"``), the same buttons are also at
 the right end of the top and the bottom bar; those of the top bar are right
-under the fixed ones while the page is at the top. They do not fade and
+under the fixed ones while the page is at the top. They are in the text
+color of the bars, a little lighter until hovered; they do not fade and
 scroll with the bars, and the links of the bars stay to the left of them.
 The index and the previous/next page buttons replace the "index",
 "previous" and "next" text links of the bars (with ``relation_buttons =

@@ -996,10 +996,13 @@ div.mekki-buttons a:focus-visible {
 	color: var(--mkc-tb-fg-hover);
 }
 
-/* the buttons in the related bars are always dark, in the color of the text
-   of the bars (the fixed ones are faint until hovered) */
+/* the buttons in the related bars are in the color of the text of the bars,
+   at 40% until hovered (the fixed ones are fainter) */
 div.mekki-buttons-relbar button,
-div.mekki-buttons-relbar a,
+div.mekki-buttons-relbar a {
+	color: color-mix(in srgb, var(--mkc-rb-fg) 40%, transparent);
+}
+
 div.mekki-buttons-relbar button:hover,
 div.mekki-buttons-relbar a:hover {
 	color: var(--mkc-rb-fg);
