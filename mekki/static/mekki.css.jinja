@@ -232,6 +232,42 @@ html:not([data-color-scheme])
 	}
 }
 
+{#- pygments_style_light / pygments_style_dark: the code colors of each
+    scheme, written by mekki_pygments_css (mekki/__init__.py), which resets
+    the colors of the other styles (pygments_style, i.e. pygments.css, and
+    for dark the light one) first. The light ones are scoped to html so that
+    they win over pygments.css, in every media (print too); the dark ones
+    like the dark colors above, only on screens #}
+{%- if mekki_pygments_css is defined %}
+{%- if theme_pygments_style_light %}
+{%- set mekki_light_code = mekki_pygments_css(theme_pygments_style_light, ['html']) %}
+{%- if mekki_light_code %}
+
+/* code colors of the light scheme (pygments_style_light "{{ theme_pygments_style_light }}") */
+{{ mekki_light_code }}
+{%- endif %}
+{%- endif %}
+{%- set mekki_dark_selectors = ['html[data-color-scheme="dark"]'] %}
+{%- set mekki_auto_selectors = ['html[data-color-scheme="auto"]'] %}
+{%- if theme_default_color_scheme == "dark" %}
+{%- set mekki_dark_selectors = mekki_dark_selectors + ['html:not([data-color-scheme])'] %}
+{%- elif theme_default_color_scheme != "light" %}
+{%- set mekki_auto_selectors = mekki_auto_selectors + ['html:not([data-color-scheme])'] %}
+{%- endif %}
+{%- set mekki_dark_code = mekki_pygments_css(theme_pygments_style_dark, mekki_dark_selectors, theme_pygments_style_light) %}
+{%- if mekki_dark_code %}
+
+/* code colors of the dark scheme (pygments_style_dark "{{ theme_pygments_style_dark }}") */
+@media screen {
+{{ mekki_dark_code }}
+}
+
+@media screen and (prefers-color-scheme: dark) {
+{{ mekki_pygments_css(theme_pygments_style_dark, mekki_auto_selectors, theme_pygments_style_light) }}
+}
+{%- endif %}
+{%- endif %}
+
 /* keep the room of the vertical scrollbar also on pages that do not scroll,
    so that the right edge of the page and the buttons fixed at the top right
    stay at the same place from page to page (where the scrollbar takes room;

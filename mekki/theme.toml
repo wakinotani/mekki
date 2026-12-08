@@ -33,6 +33,12 @@ color_scheme_toggle = "true"
 # the color scheme when the reader has not chosen one with the button:
 # "auto" (light or dark as the system prefers), "light" or "dark"
 default_color_scheme = "auto"
+# the Pygments styles of code in the light and in the dark color scheme,
+# e.g. "tango" and "one-dark"; "none": no colors. The light one is also used
+# in print; "" (light only): pygments_style in conf.py (Sphinx's pygments.css,
+# "none" by default, see above)
+pygments_style_light = ""
+pygments_style_dark = "none"
 # "true": previous and next page buttons right of the color scheme toggle (an
 # empty space where there is no such page); with relbar they replace the
 # "previous" and "next" text links of the related bars. "false": no buttons

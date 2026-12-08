@@ -72,6 +72,8 @@ defaults:
        "sidebar_toggle": "true",  # hide the sidebar toggle button if "false"
        "color_scheme_toggle": "true",  # hide the color scheme toggle button if "false"
        "default_color_scheme": "auto",  # "auto" (as the system), "light" or "dark"
+       "pygments_style_light": "",  # the Pygments style of code in the light scheme
+       "pygments_style_dark": "none",  # the Pygments style of code in the dark scheme
        "relation_buttons": "true",  # hide the previous/next page buttons if "false"
        "buttons_fade_delay": "10",  # fade out the buttons at the top right after so many seconds
        "show_footer": "true",     # hide the footer if "false"
@@ -190,9 +192,27 @@ The colors are CSS variables (``--mkc-...``); the dark ones are set on
 ``@media (prefers-color-scheme: dark)``), so a project CSS can change them
 there.
 
-Code blocks have no syntax coloring by default. A ``pygments_style`` set in
-``conf.py`` is used in both schemes, so choose one that is readable on the
-dark code background as well, or keep the default.
+Code blocks have no syntax coloring by default. The theme options
+``pygments_style_light`` and ``pygments_style_dark`` give a Pygments style
+to each scheme, for example:
+
+.. code-block:: python
+
+   html_theme_options = {
+       "pygments_style_light": "tango",
+       "pygments_style_dark": "one-dark",
+   }
+
+``"none"`` leaves the code plain. ``pygments_style_light`` is also used in
+print; with ``""`` (its default) the light scheme uses ``pygments_style``
+in ``conf.py`` instead (none by default). ``pygments_style_dark`` is
+``"none"`` by default, so the colors of the light scheme are never left on
+the dark background. The backgrounds of code blocks and of highlighted lines
+keep the colors of ``mekki`` in both schemes.
+
+Sphinx's own dark Pygments style (``pygments_style = { dark = ... }`` in a
+theme's ``theme.toml``) is not used: it follows only the system's
+preference, not the color scheme toggle.
 
 Fonts
 ========================================================================
