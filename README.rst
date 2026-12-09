@@ -80,6 +80,7 @@ defaults:
        "show_project": "false",   # show the project name in the footer if "true"
        "show_version": "false",   # show the version in the footer if "true"
        "logo_link": "root",       # where the logo and the title link to
+       "logo_dark": "",           # logo of the dark scheme in html_static_path ("": html_logo)
        "show_sidebar_title": "true",  # hide the project title in the sidebar if "false"
        "show_sidebar_version": "false",  # show the version under the project title if "true"
        "globaltoc_collapse": "true",  # keep every entry of the sidebar toc open if "false"
@@ -160,6 +161,20 @@ is set, and the project title unless ``show_sidebar_title`` is ``"false"``;
 with neither of them, the sidebar starts with the table of contents.
 ``show_sidebar_version = "true"`` adds the version (``version`` in
 ``conf.py``) under the project title; an empty ``version`` is not shown.
+
+``logo_dark`` gives another logo to the dark color scheme, in place of
+``html_logo``: the name of a file in ``html_static_path``, or a URL. It is
+ignored without ``html_logo``, and pages are printed with ``html_logo``.
+
+.. code-block:: python
+
+   html_logo = "_static/logo.png"
+   html_static_path = ["_static"]
+   html_theme_options = {"logo_dark": "logo-dark.png"}  # _static/logo-dark.png
+
+Both logos are in the page and the CSS shows the one of the current scheme,
+so the logo changes with the color scheme toggle too. ``sphinx-mekki``
+embeds both of them (it needs a version that supports ``logo_dark``).
 
 Color schemes
 ========================================================================

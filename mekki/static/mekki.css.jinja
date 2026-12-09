@@ -238,6 +238,16 @@ html:not([data-color-scheme])
     for dark the light one) first. The light ones are scoped to html so that
     they win over pygments.css, in every media (print too); the dark ones
     like the dark colors above, only on screens #}
+{#- the selectors of the dark scheme, as for the dark colors above: with
+    the toggle's choice, and without a choice as default_color_scheme says;
+    mekki_auto_selectors only when the system prefers dark #}
+{%- set mekki_dark_selectors = ['html[data-color-scheme="dark"]'] %}
+{%- set mekki_auto_selectors = ['html[data-color-scheme="auto"]'] %}
+{%- if theme_default_color_scheme == "dark" %}
+{%- set mekki_dark_selectors = mekki_dark_selectors + ['html:not([data-color-scheme])'] %}
+{%- elif theme_default_color_scheme != "light" %}
+{%- set mekki_auto_selectors = mekki_auto_selectors + ['html:not([data-color-scheme])'] %}
+{%- endif %}
 {%- if mekki_pygments_css is defined %}
 {%- if theme_pygments_style_light %}
 {%- set mekki_light_code = mekki_pygments_css(theme_pygments_style_light, ['html']) %}
@@ -246,13 +256,6 @@ html:not([data-color-scheme])
 /* code colors of the light scheme (pygments_style_light "{{ theme_pygments_style_light }}") */
 {{ mekki_light_code }}
 {%- endif %}
-{%- endif %}
-{%- set mekki_dark_selectors = ['html[data-color-scheme="dark"]'] %}
-{%- set mekki_auto_selectors = ['html[data-color-scheme="auto"]'] %}
-{%- if theme_default_color_scheme == "dark" %}
-{%- set mekki_dark_selectors = mekki_dark_selectors + ['html:not([data-color-scheme])'] %}
-{%- elif theme_default_color_scheme != "light" %}
-{%- set mekki_auto_selectors = mekki_auto_selectors + ['html:not([data-color-scheme])'] %}
 {%- endif %}
 {%- set mekki_dark_code = mekki_pygments_css(theme_pygments_style_dark, mekki_dark_selectors, theme_pygments_style_light) %}
 {%- if mekki_dark_code %}
@@ -266,6 +269,38 @@ html:not([data-color-scheme])
 {{ mekki_pygments_css(theme_pygments_style_dark, mekki_auto_selectors, theme_pygments_style_light) }}
 }
 {%- endif %}
+{%- endif %}
+
+{#- logo_dark: the sidebar has two logos, html_logo and the logo_dark one
+    (layout.html); show the one of the color scheme, like the dark colors
+    above, only on screens (print shows html_logo) #}
+{%- if theme_logo_dark %}
+
+/* the logo of the dark scheme (logo_dark "{{ theme_logo_dark }}"); img.logo
+   too, to win over "div.sitelogo img.logo { display: block }" below */
+div.sitelogo img.logo.mekki-logo-dark {
+	display: none;
+}
+
+@media screen {
+	{{ mekki_dark_selectors|join(" div.sitelogo img.mekki-logo-light,\n\t") }} div.sitelogo img.mekki-logo-light {
+		display: none;
+	}
+
+	{{ mekki_dark_selectors|join(" div.sitelogo img.mekki-logo-dark,\n\t") }} div.sitelogo img.mekki-logo-dark {
+		display: block;
+	}
+}
+
+@media screen and (prefers-color-scheme: dark) {
+	{{ mekki_auto_selectors|join(" div.sitelogo img.mekki-logo-light,\n\t") }} div.sitelogo img.mekki-logo-light {
+		display: none;
+	}
+
+	{{ mekki_auto_selectors|join(" div.sitelogo img.mekki-logo-dark,\n\t") }} div.sitelogo img.mekki-logo-dark {
+		display: block;
+	}
+}
 {%- endif %}
 
 /* keep the room of the vertical scrollbar also on pages that do not scroll,

@@ -56,6 +56,10 @@ show_version = "false"
 # where the logo and the project title in the sidebar link to: "root" (the root
 # document), "top" (the top of the current page) or "none" (no link)
 logo_link = "root"
+# the logo of the dark color scheme in place of html_logo (ignored without
+# html_logo): a file name in html_static_path, e.g. "logo-dark.png", or a
+# URL. "": html_logo in both schemes
+logo_dark = ""
 # "false": hide the project title at the top of the sidebar
 show_sidebar_title = "true"
 # "true": show the version (version in conf.py) under the project title in

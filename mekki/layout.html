@@ -401,12 +401,25 @@ try {
 {%- block footer %}{% endblock %}
 
 {#- logo, site title and version at the top of the sidebar; each is shown on
-    its own: the logo with html_logo, the title unless the show_sidebar_title
+    its own: the logo with html_logo (and in the dark scheme the logo_dark
+    one instead, if set), the title unless the show_sidebar_title
     option is "false", the version (conf.py's version, if not empty) when the
     show_sidebar_version option is "true". The logo_link option says where the
     logo and the title link to: "root" (the root document), "top" (the top of
     the current page) or "none" (no link) #}
 {%- block sidebarlogo %}
+{#- the logo_dark option: the logo of the dark scheme, a file in
+    html_static_path or a URL; mekki.css.jinja shows one of the two logos.
+    A context logo_dark_url (sphinx-mekki: a data URI) wins #}
+{%- if logo_dark_url is not defined %}
+  {%- if not theme_logo_dark %}
+    {%- set logo_dark_url = "" %}
+  {%- elif "://" in theme_logo_dark %}
+    {%- set logo_dark_url = theme_logo_dark %}
+  {%- else %}
+    {%- set logo_dark_url = pathto("_static/" + theme_logo_dark, 1) %}
+  {%- endif %}
+{%- endif %}
 {%- set show_title = theme_show_sidebar_title|tobool %}
 {%- set show_version = theme_show_sidebar_version|tobool and version %}
 {%- if logo_url or show_title or show_version %}
@@ -422,7 +435,12 @@ try {
   <div class="sitelogo">
     <p class="logo">
     {%- if logo_href %}<a href="{{ logo_href|e }}">{% endif -%}
+    {%- if logo_dark_url -%}
+    <img class="logo mekki-logo-light" src="{{ logo_url|e }}" alt="{{ logo_alt|e }}"/>
+    <img class="logo mekki-logo-dark" src="{{ logo_dark_url|e }}" alt="{{ logo_alt|e }}"/>
+    {%- else -%}
     <img class="logo" src="{{ logo_url|e }}" alt="{{ logo_alt|e }}"/>
+    {%- endif -%}
     {%- if logo_href %}</a>{% endif -%}
     </p>
   </div>
