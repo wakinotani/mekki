@@ -20,8 +20,9 @@ sidebarwidth = "240"
 # let div.body fill the whole body column (basic's default is 800px)
 body_max_width = "none"
 # "true": show the related (navigation) bars above and below the body and drop
-# relations.html (previous/next links) from the sidebar
-relbar = "false"
+# relations.html (previous/next links) from the sidebar. "false": no bars, and
+# the sidebar contents as they are
+relbar = "true"
 # "true": a button at the top right of the page shows and hides the sidebar;
 # on narrow screens, where the sidebar is hidden, it shows the sidebar over
 # the body. "false": no button and no script

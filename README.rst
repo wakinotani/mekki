@@ -49,9 +49,8 @@ pages get basic's search, index and accessibility markup.
   it closes it again.
 - The body takes the rest of the width, and the footer is placed at the
   bottom of the body column. The ``show_footer`` option hides it.
-- By default there are no related (navigation) bars at the top and bottom
-  of the page. With the ``relbar`` option they are shown above and below the
-  body, inside the body column.
+- The related (navigation) bars are shown above and below the body, inside
+  the body column. ``relbar = "false"`` hides them.
 - Code blocks have no syntax coloring by default (Sphinx's ``"none"``
   Pygments style, as in ``basic``). Set ``pygments_style`` in ``conf.py``
   to color them, for example ``pygments_style = "tango"``.
@@ -68,7 +67,7 @@ defaults:
        "nosidebar": "false",      # hide the sidebar if "true"
        "sidebarwidth": "240",     # sidebar width in pixels
        "body_max_width": "none",  # maximum body width ("none": no limit)
-       "relbar": "false",         # show the related bars if "true"
+       "relbar": "true",          # hide the related bars if "false"
        "sidebar_toggle": "true",  # hide the sidebar toggle button if "false"
        "color_scheme_toggle": "true",  # hide the color scheme toggle button if "false"
        "default_color_scheme": "auto",  # "auto" (as the system), "light" or "dark"
@@ -122,7 +121,7 @@ they work in the single HTML file as well. A project that overrides the
 ``{{ super() }}`` in it: the script that hides the sidebar before the page is
 drawn is there.
 
-With the related bars (``relbar = "true"``), the same buttons are also at
+With the related bars (``relbar = "true"``, the default), the same buttons are also at
 the right end of the top and the bottom bar; those of the top bar are right
 under the fixed ones while the page is at the top. They are in the text
 color of the bars, a little lighter until hovered; they do not fade and
