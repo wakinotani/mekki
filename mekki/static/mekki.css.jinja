@@ -507,7 +507,7 @@ div.sphinxsidebarwrapper {
 }
 
 div.sphinxsidebar p {
-	padding: 5px 10px;
+	padding: 5px var(--mks-sb-pad-x);
 }
 
 div.sphinxsidebar p.logo {
@@ -536,6 +536,13 @@ div.sphinxsidebar h4,
 div.sphinxsidebar h5,
 div.sphinxsidebar h6 {
 	font-size: 1em;
+}
+
+/* captions of the toctrees in the global toc (:caption:): like the headings */
+div.sphinxsidebar p.caption {
+	margin: 8px var(--mks-sb-pad-x);
+	padding: 0;
+	font-weight: bold;
 }
 
 /* previous/next links (relations.html): aligned with the heading above them,
