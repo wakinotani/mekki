@@ -37,7 +37,8 @@ pages get basic's search, index and accessibility markup.
 - Buttons at the top right of the window, from left to right: hide and show
   the sidebar (``sidebar_toggle`` option), switch between the light and the
   dark colors (``color_scheme_toggle`` option, see Color schemes), go to the
-  general index, to the previous and to the next page (``relation_buttons``
+  general index, to the Python module index (only in a project that documents
+  Python modules), to the previous and to the next page (``relation_buttons``
   option; an empty space where there is no previous or next page, so the
   others stay in place; no index button with ``html_use_index = False``;
   with Sphinx's accesskeys I, P and N, for example Alt+P / Alt+N in Chrome
@@ -73,7 +74,7 @@ defaults:
        "default_color_scheme": "auto",  # "auto" (as the system), "light" or "dark"
        "pygments_style_light": "",  # Pygments style of code in the light scheme ("": pygments_style)
        "pygments_style_dark": "none",  # Pygments style of code in the dark scheme ("none": no colors)
-       "relation_buttons": "true",  # hide the previous/next page buttons if "false"
+       "relation_buttons": "true",  # hide the index and previous/next page buttons if "false"
        "buttons_fade_delay": "10",  # fade out the buttons at the top right after so many seconds
        "show_footer": "true",     # hide the footer if "false"
        "show_project": "false",   # show the project name in the footer if "true"
@@ -126,9 +127,9 @@ the right end of the top and the bottom bar; those of the top bar are right
 under the fixed ones while the page is at the top. They are in the text
 color of the bars, a little lighter until hovered; they do not fade and
 scroll with the bars, and the links of the bars stay to the left of them.
-The index and the previous/next page buttons replace the "index",
-"previous" and "next" text links of the bars (with ``relation_buttons =
-"false"`` the text links stay).
+The index, the module index and the previous/next page buttons replace the
+"index", "modules", "previous" and "next" text links of the bars (with
+``relation_buttons = "false"`` the text links stay).
 
 ``buttons_fade_delay`` fades out the buttons at the top right so many
 seconds after a page is loaded, 10 by default (not the ones in the related
