@@ -9,7 +9,7 @@ authors = [
   { name="Yoshiyuki Wakinotani", email="wakinotani@gmail.com" },
 ]
 description = "A simple, lightweight Sphinx HTML theme."
-readme = "README.rst"
+readme = "README.md"
 requires-python = ">=3.11"
 classifiers = [
   "Framework :: Sphinx",
