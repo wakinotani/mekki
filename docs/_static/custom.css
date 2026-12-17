@@ -1,0 +1,16 @@
+/* the copy button of sphinx-copybutton has fixed light colors; use the ones
+   of mekki, which follow the color scheme */
+div.highlight button.copybtn {
+	color: var(--mkc-doc-code-fg);
+	background-color: var(--mkc-doc-cblk-bg);
+	border-color: var(--mkc-doc-th-border);
+}
+
+div.highlight button.copybtn:hover {
+	background-color: var(--mkc-doc-cblk-caption-bg);
+}
+
+div.highlight button.copybtn.success {
+	color: var(--mkc-doc-seealso-dir);
+	border-color: var(--mkc-doc-seealso-dir);
+}

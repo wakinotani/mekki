@@ -1,0 +1,619 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Yoshiyuki Wakinotani
+# This file is distributed under the same license as the mekki package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: mekki 0.5.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 23:42+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../changelog.md:1
+msgid "Changelog"
+msgstr "変更履歴"
+
+#: ../../changelog.md:3
+msgid ""
+"The same notes are in the [releases on "
+"GitHub](https://github.com/wakinotani/mekki/releases)."
+msgstr "同じ内容は、[GitHubのリリース](https://github.com/wakinotani/mekki/releases)にもあります。"
+
+#: ../../changelog.md:6
+msgid "0.5.0"
+msgstr "0.5.0"
+
+#: ../../../release-notes/0.5.0.md:1
+msgid "Changes since 0.4.1"
+msgstr "0.4.1からの変更点"
+
+#: ../../../release-notes/0.5.0.md:3
+msgid "Related bars by default"
+msgstr "ナビバーを既定で表示"
+
+#: ../../../release-notes/0.5.0.md:5
+msgid ""
+"**Changed:** the `relbar` option is now `\"true\"` by default, so the "
+"related (navigation) bars are shown above and below the body, with the "
+"index and previous/next page buttons at their right end. Set `\"relbar\":"
+" \"false\"` to hide them as before; this also keeps `relations.html` in "
+"the sidebar if `html_sidebars` has it."
+msgstr ""
+"**変更:** "
+"`relbar`オプションの既定値が`\"true\"`になり、本文の上下にナビバーが表示されます。バーの右端には、索引と前後のページへのボタンがあります。以前のように隠すには`\"relbar\":"
+" "
+"\"false\"`を指定します。このとき、`html_sidebars`に`relations.html`があれば、サイドバーにそのまま残ります。"
+
+#: ../../../release-notes/0.5.0.md:7
+msgid "A logo for the dark color scheme"
+msgstr "ダークモード用のロゴ"
+
+#: ../../../release-notes/0.5.0.md:9
+msgid ""
+"The new theme option `logo_dark` gives the dark scheme its own logo in "
+"place of `html_logo`: the name of a file in `html_static_path`, or a URL."
+msgstr "新しいテーマオプション`logo_dark`で、ダークモードのときに`html_logo`の代わりに表示するロゴを指定できます。値は`html_static_path`にあるファイルの名前かURLです。"
+
+#: ../../../release-notes/0.5.0.md:17
+msgid ""
+"The logo follows the color scheme toggle and `default_color_scheme`; "
+"pages are printed with `html_logo`. It is ignored without `html_logo`."
+msgstr "ロゴは、配色の切り替えボタンと`default_color_scheme`に従って変わります。印刷には`html_logo`を使います。`html_logo`がないときは無視されます。"
+
+#: ../../../release-notes/0.5.0.md:19
+msgid ""
+"**Full Changelog**: "
+"<https://github.com/wakinotani/mekki/compare/v0.4.1...v0.5.0>"
+msgstr "**すべての変更**: <https://github.com/wakinotani/mekki/compare/v0.4.1...v0.5.0>"
+
+#: ../../changelog.md:12
+msgid "0.4.1"
+msgstr "0.4.1"
+
+#: ../../../release-notes/0.4.1.md:1
+msgid "Changes since 0.4.0"
+msgstr "0.4.0からの変更点"
+
+#: ../../../release-notes/0.4.1.md:3
+msgid "Footer"
+msgstr "フッター"
+
+#: ../../../release-notes/0.4.1.md:5
+msgid ""
+"No copyright is shown when `copyright` is not set in `conf.py`. Sphinx's "
+"`copyright` is empty by default, and the footer showed \"© Copyright .\" "
+"then, as Sphinx's `basic` theme does. Set `copyright` to show it again, "
+"or `html_show_copyright = False` to hide it in any case."
+msgstr ""
+"`conf.py`で`copyright`を設定していないときは、著作権表示を表示しないようにしました。Sphinxの`copyright`は既定で空なので、これまではSphinxの`basic`テーマと同じように「©"
+" Copyright "
+".」と表示されていました。表示するには`copyright`を設定します。常に隠すには`html_show_copyright = "
+"False`を指定します。"
+
+#: ../../../release-notes/0.4.1.md:7
+msgid ""
+"**Full Changelog**: "
+"<https://github.com/wakinotani/mekki/compare/v0.4.0...v0.4.1>"
+msgstr "**すべての変更**: <https://github.com/wakinotani/mekki/compare/v0.4.0...v0.4.1>"
+
+#: ../../changelog.md:18
+msgid "0.4.0"
+msgstr "0.4.0"
+
+#: ../../../release-notes/0.4.0.md:1
+msgid "Changes since 0.3.0"
+msgstr "0.3.0からの変更点"
+
+#: ../../../release-notes/0.4.0.md:3
+msgid "Code colors for each color scheme"
+msgstr "配色ごとのコードの色"
+
+#: ../../../release-notes/0.4.0.md:5
+msgid ""
+"Two new theme options give the light and the dark color scheme their own "
+"Pygments style:"
+msgstr "ライトモードとダークモードに別々のPygmentsスタイルを指定できる、2つの新しいテーマオプションを追加しました。"
+
+#: ../../../release-notes/0.4.0.md:7
+msgid ""
+"`pygments_style_light` (`\"\"` by default): the style of the light "
+"scheme, also used in print. `\"\"` uses `pygments_style` in `conf.py`, as"
+" before."
+msgstr ""
+"`pygments_style_light`（既定値は`\"\"`）: "
+"ライトモードのスタイルです。印刷にも使われます。`\"\"`では、これまでどおり`conf.py`の`pygments_style`を使います。"
+
+#: ../../../release-notes/0.4.0.md:8
+msgid ""
+"`pygments_style_dark` (`\"none\"` by default): the style of the dark "
+"scheme. `\"none\"` leaves the code plain."
+msgstr ""
+"`pygments_style_dark`（既定値は`\"none\"`）: "
+"ダークモードのスタイルです。`\"none\"`では、コードに色を付けません。"
+
+#: ../../../release-notes/0.4.0.md:17
+msgid ""
+"The colors follow the color scheme toggle and `default_color_scheme`. The"
+" backgrounds of code blocks and highlighted lines keep mekki's colors. An"
+" unknown style name gives a warning and counts as `\"none\"`. Sphinx's "
+"own dark Pygments style (`pygments_dark.css`) is not used: it follows "
+"only the system's preference, not the toggle."
+msgstr "コードの色は、配色の切り替えボタンと`default_color_scheme`に従って変わります。コードブロックと強調した行の背景は、mekkiの色のままです。存在しないスタイル名を指定すると、警告を出して`\"none\"`として扱います。Sphinx自身のダークモード用のPygmentsスタイル（`pygments_dark.css`）は使いません。切り替えボタンではなく、システムの設定だけに従うためです。"
+
+#: ../../../release-notes/0.4.0.md:19
+msgid ""
+"**Changed:** a `pygments_style` set in `conf.py` now colors code only in "
+"the light scheme. In the dark scheme the code is plain unless "
+"`pygments_style_dark` is set, so the colors of a light style are no "
+"longer left on the dark background."
+msgstr ""
+"**変更:** "
+"`conf.py`の`pygments_style`は、ライトモードのコードだけに使われるようになりました。ダークモードのコードには、`pygments_style_dark`を指定しない限り色が付きません。そのため、ライトモード用の色が暗い背景に残ることはなくなりました。"
+
+#: ../../../release-notes/0.4.0.md:21
+msgid "Dark colors based on One Half Dark"
+msgstr "One Half Darkを基にしたダークモードの色"
+
+#: ../../../release-notes/0.4.0.md:23
+msgid ""
+"The dark colors now come from the One Half Dark palette (a few shades "
+"from Atom One Dark)."
+msgstr "ダークモードの色を、One Half Darkの配色に変えました（一部の色はAtom One Darkのものです）。"
+
+#: ../../../release-notes/0.4.0.md:24
+msgid "Inline code and code blocks are lighter than the body."
+msgstr "インラインコードとコードブロックの背景を、本文の背景より明るくしました。"
+
+#: ../../../release-notes/0.4.0.md:25
+msgid ""
+"Lines of `emphasize-lines` get a dark yellow instead of the light yellow "
+"of Pygments, which hid the text. The light scheme keeps `#ffffcc`."
+msgstr ""
+"`emphasize-"
+"lines`で強調した行の背景を、暗い黄色にしました。これまではPygmentsの明るい黄色で、文字が読めませんでした。ライトモードは`#ffffcc`のままです。"
+
+#: ../../../release-notes/0.4.0.md:26
+msgid ""
+"Selected text gets a dark blue. The light scheme keeps the system's "
+"colors."
+msgstr "選択した文字の背景を、暗い青にしました。ライトモードはシステムの色のままです。"
+
+#: ../../../release-notes/0.4.0.md:28
+msgid "Buttons"
+msgstr "ボタン"
+
+#: ../../../release-notes/0.4.0.md:30
+msgid ""
+"**Index button**: with `relation_buttons`, a button to the general index "
+"comes before the previous/next page buttons, with Sphinx's accesskey I. "
+"With `relbar` it replaces the \"index\" text link of the related bars. "
+"There is no index button without an index (`html_use_index = False`)."
+msgstr ""
+"**索引ボタン**: "
+"`relation_buttons`が有効なとき、前後のページのボタンの前に、総合索引へのボタンを表示します。Sphinxのアクセスキー（I）も使えます。`relbar`が有効なときは、ナビバーの「索引」の文字のリンクの代わりになります。索引がないとき（`html_use_index"
+" = False`）は表示しません。"
+
+#: ../../../release-notes/0.4.0.md:31
+msgid ""
+"**Faded buttons let clicks through**: after `buttons_fade_delay`, the "
+"buttons at the top right now fade to a faint trace instead of "
+"disappearing, and clicks go through them to the page, so a quick click on"
+" a link under them no longer hits a hidden button. They come back when "
+"the mouse rests on them for a moment (0.3 seconds) or one of them has the"
+" keyboard focus, and fade out again 3 seconds after the mouse leaves."
+msgstr ""
+"**薄くなったボタンはクリックを通す**: "
+"右上のボタンは、`buttons_fade_delay`の時間がたつと、消える代わりにうっすらと残るようになりました。このときのクリックは下のページに届くので、ボタンの下にあるリンクをすばやくクリックしても、見えないボタンを押してしまうことはありません。マウスを少しの間（0.3秒）重ねるか、キーボードでフォーカスを移すと元に戻り、マウスが離れて3秒たつとまた薄くなります。"
+
+#: ../../../release-notes/0.4.0.md:32
+msgid "The icons of the buttons at the top right are less faint."
+msgstr "右上のボタンのアイコンを、少し濃くしました。"
+
+#: ../../../release-notes/0.4.0.md:33
+msgid "The buttons in the related bars are lighter until hovered."
+msgstr "ナビバーのボタンを、マウスを重ねるまで薄く表示するようにしました。"
+
+#: ../../../release-notes/0.3.0.md:23 ../../../release-notes/0.4.0.md:35
+msgid "Other changes"
+msgstr "その他の変更"
+
+#: ../../../release-notes/0.4.0.md:37
+msgid ""
+"Scrolling inside the sidebar no longer moves on to the body when the "
+"sidebar reaches its end."
+msgstr "サイドバーを端までスクロールしても、続けて本文がスクロールしないようにしました。"
+
+#: ../../../release-notes/0.4.0.md:38
+msgid ""
+"The space around the sidebar logo is even: 16px above and at the sides, "
+"8px below, with no gap under the image."
+msgstr "サイドバーのロゴの余白を揃えました。上と左右は16px、下は8pxで、画像の下に隙間はありません。"
+
+#: ../../../release-notes/0.4.0.md:40
+msgid ""
+"**Full Changelog**: "
+"<https://github.com/wakinotani/mekki/compare/v0.3.0...v0.4.0>"
+msgstr "**すべての変更**: <https://github.com/wakinotani/mekki/compare/v0.3.0...v0.4.0>"
+
+#: ../../changelog.md:24
+msgid "0.3.0"
+msgstr "0.3.0"
+
+#: ../../../release-notes/0.3.0.md:1
+msgid "Changes since 0.2.1"
+msgstr "0.2.1からの変更点"
+
+#: ../../../release-notes/0.3.0.md:3
+msgid "Buttons at the top right"
+msgstr "右上のボタン"
+
+#: ../../../release-notes/0.3.0.md:5
+msgid "Four buttons at the top right of the window, from left to right:"
+msgstr "ウィンドウの右上に4つのボタンを追加しました。左から順に、次のとおりです。"
+
+#: ../../../release-notes/0.3.0.md:7
+msgid ""
+"**Sidebar toggle** (`sidebar_toggle`, `\"true\"` by default): hides and "
+"shows the sidebar. Its icon is a window with an arrow that shows what a "
+"click does. A hidden sidebar stays hidden on the next pages in the same "
+"browser tab (`sessionStorage`). On screens narrower than 900px the button"
+" shows the sidebar over the body."
+msgstr ""
+"**サイドバーの切り替え**（`sidebar_toggle`、既定値は`\"true\"`）: "
+"サイドバーを隠したり表示したりします。アイコンはウィンドウと矢印で、クリックしたときの動作を示します。隠したサイドバーは、同じブラウザーのタブでは、ほかのページでも隠れたままです（`sessionStorage`）。幅が900pxより狭い画面では、サイドバーを本文の上に重ねて表示します。"
+
+#: ../../../release-notes/0.3.0.md:8
+msgid ""
+"**Color scheme toggle** (`color_scheme_toggle`, `\"true\"` by default): "
+"goes through auto (as the system), light and dark. The choice is kept in "
+"the browser (`localStorage`)."
+msgstr ""
+"**配色の切り替え**（`color_scheme_toggle`、既定値は`\"true\"`）: "
+"自動（システムの設定に合わせる）、ライト、ダークを切り替えます。選んだ設定はブラウザーに保存されます（`localStorage`）。"
+
+#: ../../../release-notes/0.3.0.md:9
+msgid ""
+"**Previous and next page** (`relation_buttons`, `\"true\"` by default): "
+"links with the page title in the tooltip and Sphinx's accesskeys P and N."
+" Where there is no such page, an empty space keeps the other buttons in "
+"place."
+msgstr ""
+"**前後のページ**（`relation_buttons`、既定値は`\"true\"`）: "
+"前後のページへのリンクです。ツールチップにページのタイトルを表示し、Sphinxのアクセスキー（PとN）も使えます。前後のページがないときは、ほかのボタンの位置が変わらないように、同じ大きさの空白を置きます。"
+
+#: ../../../release-notes/0.3.0.md:11
+msgid ""
+"The buttons are faint, and fade out 10 seconds after a page is loaded "
+"(`buttons_fade_delay`, `\"\"` or `\"0\"` never). They come back while the"
+" mouse is over them and fade out again 3 seconds after it leaves. They "
+"fade only where a mouse can hover; on touch screens they always stay."
+msgstr "ボタンは薄く表示され、ページを読み込んで10秒たつと消えます（`buttons_fade_delay`。`\"\"`か`\"0\"`では消えません）。マウスを重ねている間は再び表示され、離れて3秒たつとまた消えます。消えるのは、マウスを使える環境だけです。タッチ画面では、常に表示されます。"
+
+#: ../../../release-notes/0.3.0.md:13
+msgid "Dark color scheme"
+msgstr "ダークモード"
+
+#: ../../../release-notes/0.3.0.md:15
+msgid ""
+"Light and dark colors. `default_color_scheme` (`\"auto\"`, `\"light\"` or"
+" `\"dark\"`) sets the colors used before the reader chooses with the "
+"button. It works without scripts."
+msgstr "ライトとダークの配色を用意しました。`default_color_scheme`（`\"auto\"`、`\"light\"`、`\"dark\"`）で、読者がボタンで選ぶまでの配色を指定できます。スクリプトが使えない環境でも働きます。"
+
+#: ../../../release-notes/0.3.0.md:16
+msgid "Pages are always printed in the light colors."
+msgstr "印刷は常にライトの色で行います。"
+
+#: ../../../release-notes/0.3.0.md:17
+msgid "A `pygments_style` set in `conf.py` is used in both schemes."
+msgstr "`conf.py`で設定した`pygments_style`は、どちらの配色でも使われます。"
+
+#: ../../../release-notes/0.3.0.md:19
+msgid "Related bars"
+msgstr "ナビバー"
+
+#: ../../../release-notes/0.3.0.md:21
+msgid ""
+"With `relbar = \"true\"`, the same buttons are also at the right end of "
+"the top and the bottom bar. They are always shown, in the color of the "
+"bar text. The previous/next page buttons replace the \"previous\" and "
+"\"next\" text links."
+msgstr ""
+"`relbar = "
+"\"true\"`のとき、上下のナビバーの右端にも同じボタンを表示します。このボタンはバーの文字と同じ色で、常に表示されます。前後のページのボタンは、「前へ」と「次へ」の文字のリンクの代わりになります。"
+
+#: ../../../release-notes/0.3.0.md:25
+msgid ""
+"`relations.html` (the previous/next links) is no longer in the default "
+"sidebar, since the page buttons do the same. Add it with `html_sidebars` "
+"to have it back."
+msgstr "`relations.html`（前後のページへのリンク）を、既定のサイドバーから外しました。前後のページのボタンで同じことができるためです。元に戻すには、`html_sidebars`に追加します。"
+
+#: ../../../release-notes/0.3.0.md:26
+msgid ""
+"The room of the vertical scrollbar is kept on every page (`scrollbar-"
+"gutter: stable`), so the page and the buttons do not move between pages "
+"with and without a scrollbar."
+msgstr ""
+"縦スクロールバーの場所を、すべてのページで空けておくようにしました（`scrollbar-gutter: "
+"stable`）。スクロールバーのあるページとないページの間で、ページやボタンの位置が動かなくなります。"
+
+#: ../../../release-notes/0.3.0.md:27
+msgid ""
+"Removed a table border declaration that used an undefined CSS variable. "
+"It had no effect, so tables look the same."
+msgstr "未定義のCSS変数を使っていた、表の枠線の指定を削除しました。もともと効いていなかったので、表の見た目は変わりません。"
+
+#: ../../../release-notes/0.3.0.md:29
+msgid ""
+"**Full Changelog**: "
+"<https://github.com/wakinotani/mekki/compare/v0.2.1...v0.3.0>"
+msgstr "**すべての変更**: <https://github.com/wakinotani/mekki/compare/v0.2.1...v0.3.0>"
+
+#: ../../changelog.md:30
+msgid "0.2.1"
+msgstr "0.2.1"
+
+#: ../../../release-notes/0.2.1.md:1
+msgid "Changes since 0.2.0"
+msgstr "0.2.0からの変更点"
+
+#: ../../../release-notes/0.2.0.md:19 ../../../release-notes/0.2.1.md:3
+msgid "Fixes"
+msgstr "修正"
+
+#: ../../../release-notes/0.2.1.md:5
+msgid ""
+"Inline code in a link is now shown in the color of the link (blue, red on"
+" hover). Before, it was dark grey like other inline code, so links with "
+"code in them did not look like links. This applies to cross-references "
+"such as `:py:func:`, to links to a page or a URL, and to entries of a "
+"toctree or of the `contents` directive. In the body it stays bold, as in "
+"Sphinx's `basic` theme."
+msgstr "リンクの中のインラインコードを、リンクの色（青、マウスを重ねると赤）で表示するようにしました。これまではほかのインラインコードと同じ濃いグレーだったので、コードを含むリンクがリンクに見えませんでした。`:py:func:`などの相互参照、ページやURLへのリンク、toctreeや`contents`ディレクティブの項目が対象です。本文では、Sphinxの`basic`テーマと同じく太字のままです。"
+
+#: ../../../release-notes/0.2.1.md:6
+msgid ""
+"Inline code in a link no longer has the padding of inline code. Its "
+"background is transparent, so the padding only left gaps around the code."
+msgstr "リンクの中のインラインコードから、余白をなくしました。背景が透明なので、余白はコードの前後の隙間にしか見えませんでした。"
+
+#: ../../../release-notes/0.2.1.md:7
+msgid ""
+"In the sidebar, code in a link is no longer bold, like the rest of the "
+"entry."
+msgstr "サイドバーでは、リンクの中のコードを太字にせず、項目のほかの文字と揃えました。"
+
+#: ../../../release-notes/0.2.1.md:9
+msgid "Download links (`:download:`) keep their own style."
+msgstr "ダウンロードのリンク（`:download:`）の見た目は変わりません。"
+
+#: ../../../release-notes/0.2.1.md:11
+msgid ""
+"**Full Changelog**: "
+"<https://github.com/wakinotani/mekki/compare/v0.2.0...v0.2.1>"
+msgstr "**すべての変更**: <https://github.com/wakinotani/mekki/compare/v0.2.0...v0.2.1>"
+
+#: ../../changelog.md:36
+msgid "0.2.0"
+msgstr "0.2.0"
+
+#: ../../../release-notes/0.2.0.md:1
+msgid "Changes since 0.1.0"
+msgstr "0.1.0からの変更点"
+
+#: ../../../release-notes/0.2.0.md:3
+msgid "Look"
+msgstr "見た目"
+
+#: ../../../release-notes/0.2.0.md:5
+msgid ""
+"**Sidebar**: the project title is shown even without `html_logo`. "
+"Everything in the sidebar is aligned at the left with a 16px inset, all "
+"sidebar headings have the same size, and the quick search box is one "
+"rounded box with a grey border."
+msgstr ""
+"**サイドバー**: "
+"`html_logo`がなくても、プロジェクトのタイトルを表示します。サイドバーの内容は、すべて左端から16pxの位置に揃えました。見出しの大きさも統一し、クイック検索の入力欄とボタンは、グレーの枠線で囲んだ1つの角丸の箱にしました。"
+
+#: ../../../release-notes/0.2.0.md:6
+msgid ""
+"**Code**: code blocks have no syntax coloring by default (Sphinx's "
+"`\"none\"` Pygments style, as in `basic`). Set `pygments_style` in "
+"`conf.py` to color them, for example `pygments_style = \"tango\"`."
+msgstr ""
+"**コード**: "
+"既定では、コードブロックに色を付けなくなりました（`basic`と同じ、Sphinxの`\"none\"`というPygmentsスタイルです）。色を付けるには、`pygments_style"
+" = \"tango\"`のように`conf.py`で`pygments_style`を設定します。"
+
+#: ../../../release-notes/0.2.0.md:7
+msgid ""
+"**Code font**: code uses the monospace font of each OS (SF Mono, Menlo, "
+"Consolas, Liberation Mono or DejaVu Sans Mono) instead of Consolas or "
+"Courier New. Code blocks are scaled with `font-size-adjust: 0.5`, so they"
+" no longer look larger than the text."
+msgstr ""
+"**コードのフォント**: ConsolasやCourier Newの代わりに、各OSの等幅フォント（SF "
+"Mono、Menlo、Consolas、Liberation Mono、DejaVu Sans Mono）を使います。コードブロックは`font-"
+"size-adjust: 0.5`で大きさを調整したので、本文より大きく見えなくなりました。"
+
+#: ../../../release-notes/0.2.0.md:8
+msgid ""
+"**Inline code** has a lighter background, a little padding and rounded "
+"corners."
+msgstr "**インラインコード**: 背景を薄くし、少しの余白と角丸を付けました。"
+
+#: ../../../release-notes/0.2.0.md:9
+msgid "**Headings** have lighter underlines: h1 to h3 only."
+msgstr "**見出し**: 下線を薄くし、h1からh3だけに付けるようにしました。"
+
+#: ../../../release-notes/0.2.0.md:10
+msgid ""
+"**Paragraph-level boxes** (note, warning, seealso, tip, ...) have calmer "
+"border colors and rounded corners. The generic `admonition` directive and"
+" `todo` now have a border, and the `sidebar` directive no longer has a "
+"yellow background."
+msgstr ""
+"**段落レベルの囲み**（note、warning、seealso、tipなど）: "
+"枠線を落ち着いた色にし、角丸にしました。汎用の`admonition`ディレクティブと`todo`にも枠線を付け、`sidebar`ディレクティブの黄色い背景をなくしました。"
+
+#: ../../../release-notes/0.2.0.md:11
+msgid ""
+"**Related bars** (`relbar = \"true\"`) are white, with no space between "
+"the top bar and the body."
+msgstr "**ナビバー**（`relbar = \"true\"`）: 背景を白にし、上のバーと本文の間の隙間をなくしました。"
+
+#: ../../../release-notes/0.2.0.md:13
+msgid "New theme options"
+msgstr "新しいテーマオプション"
+
+#: ../../../release-notes/0.2.0.md:15
+msgid ""
+"`show_sidebar_version` (default `\"false\"`): show the version under the "
+"project title in the sidebar."
+msgstr "`show_sidebar_version`（既定値は`\"false\"`）: サイドバーのプロジェクトのタイトルの下に、バージョンを表示します。"
+
+#: ../../../release-notes/0.2.0.md:16
+msgid ""
+"`show_footer` (default `\"true\"`): `\"false\"` leaves out the whole "
+"footer."
+msgstr "`show_footer`（既定値は`\"true\"`）: `\"false\"`では、フッター全体を表示しません。"
+
+#: ../../../release-notes/0.2.0.md:17
+msgid ""
+"`font_family` and `code_font_family` (default `\"\"`): replace the fonts "
+"of the text and of the code with a CSS `font-family` list. A project CSS "
+"can also override `--mkf-sans-serif` and `--mkf-monospace`."
+msgstr ""
+"`font_family`と`code_font_family`（既定値は`\"\"`）: 文章とコードのフォントを、CSSの`font-"
+"family`のリストで指定します。プロジェクトのCSSで、`--mkf-sans-serif`と`--mkf-"
+"monospace`を上書きすることもできます。"
+
+#: ../../../release-notes/0.2.0.md:21
+msgid ""
+"`globaltoc_collapse = \"false\"` and `globaltoc_includehidden = "
+"\"false\"` now work. Theme option values are strings, and basic's "
+"`globaltoc.html` took `\"false\"` as true. mekki ships its own "
+"`globaltoc.html`, which replaces basic's under the same name. "
+"`globaltoc_includehidden` defaults to `\"true\"` in mekki, so hidden "
+"toctrees are still listed as before."
+msgstr ""
+"`globaltoc_collapse = \"false\"`と`globaltoc_includehidden = "
+"\"false\"`が効くようになりました。テーマオプションの値は文字列なので、`basic`の`globaltoc.html`は`\"false\"`を真と判定していました。mekkiは、同じ名前の独自の`globaltoc.html`で置き換えます。mekkiでは`globaltoc_includehidden`の既定値が`\"true\"`なので、これまでどおり`:hidden:`を付けたtoctreeも表示されます。"
+
+#: ../../../release-notes/0.2.0.md:23
+msgid ""
+"**Full Changelog**: "
+"<https://github.com/wakinotani/mekki/compare/v0.1.0...v0.2.0>"
+msgstr "**すべての変更**: <https://github.com/wakinotani/mekki/compare/v0.1.0...v0.2.0>"
+
+#: ../../changelog.md:42
+msgid "0.1.0"
+msgstr "0.1.0"
+
+#: ../../../release-notes/0.1.0.md:1
+msgid ""
+"The first release of mekki, a simple, lightweight HTML theme for Sphinx. "
+"It needs Python 3.11 or later and Sphinx 8 or later."
+msgstr "Sphinx用のシンプルで軽量なHTMLテーマ、mekkiの最初のリリースです。Python 3.11以降とSphinx 8以降が必要です。"
+
+#: ../../../release-notes/0.1.0.md:3
+msgid "Getting started"
+msgstr "はじめに"
+
+#: ../../../release-notes/0.1.0.md:9
+msgid "Set the theme in `conf.py`; no entry in `extensions` is needed."
+msgstr "`conf.py`でテーマを設定します。`extensions`に追加する必要はありません。"
+
+#: ../../../release-notes/0.1.0.md:15
+msgid "Layout"
+msgstr "レイアウト"
+
+#: ../../../release-notes/0.1.0.md:17
+msgid ""
+"**Built on Sphinx's `basic` theme**, so its search, index and "
+"accessibility markup work as usual."
+msgstr "**Sphinxの`basic`テーマがベース**: 検索、索引、アクセシビリティ用のマークアップが、いつもどおり使えます。"
+
+#: ../../../release-notes/0.1.0.md:18
+msgid ""
+"**Sidebar**: on the left, as high as the window, and scrolls separately "
+"from the body. It has the global table of contents, the previous/next "
+"links, \"Show Source\" and the search box, with the logo and the project "
+"title at the top when `html_logo` is set. It is hidden on screens "
+"narrower than 900px and in print."
+msgstr ""
+"**サイドバー**: "
+"左側にウィンドウの高さいっぱいに表示され、本文とは別にスクロールします。全体の目次、前後のページへのリンク、「ソースコードを表示」、検索ボックスがあります。`html_logo`を設定すると、上部にロゴとプロジェクトのタイトルも表示します。幅が900pxより狭い画面では表示されません。印刷にも含まれません。"
+
+#: ../../../release-notes/0.1.0.md:19
+msgid ""
+"**Body**: takes the rest of the width. The footer stays at the bottom of "
+"the body column, also on short pages."
+msgstr "**本文**: 残りの幅いっぱいに表示されます。短いページでも、フッターは本文の列の一番下に表示されます。"
+
+#: ../../../release-notes/0.1.0.md:21
+msgid "Theme options"
+msgstr "テーマオプション"
+
+#: ../../../release-notes/0.1.0.md:23
+msgid ""
+"`sidebarwidth` (default `\"240\"`) and `body_max_width` (default "
+"`\"none\"`): the width of the sidebar and the maximum width of the body."
+msgstr ""
+"`sidebarwidth`（既定値は`\"240\"`）と`body_max_width`（既定値は`\"none\"`）: "
+"サイドバーの幅と、本文の最大の幅です。"
+
+#: ../../../release-notes/0.1.0.md:24
+msgid ""
+"`relbar` (default `\"false\"`): show the related (navigation) bars above "
+"and below the body. They replace the previous/next links in the sidebar."
+msgstr "`relbar`（既定値は`\"false\"`）: 本文の上下にナビバーを表示します。サイドバーの前後のページへのリンクの代わりになります。"
+
+#: ../../../release-notes/0.1.0.md:25
+msgid ""
+"`show_project` and `show_version` (default `\"false\"`): show the project"
+" name and the version in the footer."
+msgstr "`show_project`と`show_version`（既定値は`\"false\"`）: フッターにプロジェクト名とバージョンを表示します。"
+
+#: ../../../release-notes/0.1.0.md:26
+msgid ""
+"`logo_link` (default `\"root\"`): where the logo and the project title "
+"link to: `\"root\"`, `\"top\"` or `\"none\"`."
+msgstr ""
+"`logo_link`（既定値は`\"root\"`）: "
+"ロゴとプロジェクトのタイトルのリンク先です。`\"root\"`、`\"top\"`、`\"none\"`のどれかを指定します。"
+
+#: ../../../release-notes/0.1.0.md:27
+msgid ""
+"`show_sidebar_title` (default `\"true\"`): `\"false\"` shows only the "
+"logo, without the project title."
+msgstr ""
+"`show_sidebar_title`（既定値は`\"true\"`）: "
+"`\"false\"`では、プロジェクトのタイトルを表示せず、ロゴだけを表示します。"
+
+#: ../../../release-notes/0.1.0.md:29
+msgid "Customizing the footer"
+msgstr "フッターのカスタマイズ"
+
+#: ../../../release-notes/0.1.0.md:31
+msgid ""
+"The footer is split into the blocks `footer_project`, `footer_copyright`,"
+" `footer_last_updated` and `footer_sphinx`. A project can replace one of "
+"them with a short `_templates/layout.html`."
+msgstr "フッターは、`footer_project`、`footer_copyright`、`footer_last_updated`、`footer_sphinx`の4つのブロックに分かれています。プロジェクトに短い`_templates/layout.html`を置くと、その一部だけを置き換えられます。"
+
+#: ../../../release-notes/0.1.0.md:33
+msgid "**Full Changelog**: <https://github.com/wakinotani/mekki/commits/v0.1.0>"
+msgstr "**すべての変更**: <https://github.com/wakinotani/mekki/commits/v0.1.0>"
+

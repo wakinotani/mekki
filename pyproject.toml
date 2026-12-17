@@ -31,6 +31,14 @@ dependencies = [
 Homepage = "https://github.com/wakinotani/mekki"
 Issues = "https://github.com/wakinotani/mekki/issues"
 
+[dependency-groups]
+# to build docs/ (see docs/Makefile)
+docs = [
+  "myst-parser",
+  "sphinx-copybutton",
+  "sphinx-intl",
+]
+
 [project.entry-points]
 "sphinx.html_themes" = { mekki = "mekki" }
 
@@ -38,7 +46,7 @@ Issues = "https://github.com/wakinotani/mekki/issues"
 packages = ["mekki"]
 
 [tool.hatch.build.targets.sdist]
-exclude = [".github", "release-notes"]
+exclude = [".github", "docs", "release-notes"]
 
 [tool.ruff]
 # used for both linting and formatting; target-version is taken from requires-python

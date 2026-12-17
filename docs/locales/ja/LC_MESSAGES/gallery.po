@@ -1,0 +1,295 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Yoshiyuki Wakinotani
+# This file is distributed under the same license as the mekki package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: mekki 0.5.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 23:55+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../gallery.rst:2
+msgid "Gallery"
+msgstr "表示例"
+
+#: ../../gallery.rst:4
+msgid ""
+"This page shows how ``mekki`` displays the usual parts of a document. "
+"Switch the color scheme with the button at the top right to see both. "
+"\"Show Source\" in the sidebar has the markup."
+msgstr "このページでは、ドキュメントでよく使う要素を``mekki``がどう表示するかを示します。右上のボタンで配色を切り替えて、両方を確認できます。書き方は、サイドバーの「ソースコードを表示」で見られます。"
+
+#: ../../gallery.rst:9
+msgid "Text"
+msgstr "文章"
+
+#: ../../gallery.rst:11
+msgid ""
+"*Emphasis*, **strong**, ``inline code``, :kbd:`Ctrl` + :kbd:`C`, H\\ "
+":sub:`2`\\ O, x\\ :sup:`2`, a link to `Sphinx <https://www.sphinx-"
+"doc.org>`_, to :doc:`options` and to :confval:`relbar`, and a footnote "
+"[#note]_."
+msgstr ""
+"*強調*、**強い強調**、``インラインコード``、:kbd:`Ctrl` + :kbd:`C`、H\\ :sub:`2`\\ O、x\\ "
+":sup:`2`、`Sphinx <https://www.sphinx-"
+"doc.org>`_と:doc:`options`と:confval:`relbar`へのリンク、脚注[#note]_の例です。"
+
+#: ../../gallery.rst:15
+msgid "A block quote is indented from the text around it."
+msgstr "引用は、前後の文章より字下げされます。"
+
+#: ../../gallery.rst:17
+msgid "The text of the footnote."
+msgstr "脚注の文章です。"
+
+#: ../../gallery.rst:20
+msgid "Headings"
+msgstr "見出し"
+
+#: ../../gallery.rst:22
+msgid "This section has a heading of the second level."
+msgstr "この節の見出しは第2レベルです。"
+
+#: ../../gallery.rst:25
+msgid "Third level"
+msgstr "第3レベル"
+
+#: ../../gallery.rst:27
+msgid "A heading of the third level has a lighter line."
+msgstr "第3レベルの見出しの線は、少し薄くなります。"
+
+#: ../../gallery.rst:30
+msgid "Fourth level"
+msgstr "第4レベル"
+
+#: ../../gallery.rst:32
+msgid "From the fourth level on, there is no line."
+msgstr "第4レベルからは、線がありません。"
+
+#: ../../gallery.rst:35
+msgid "Lists"
+msgstr "リスト"
+
+#: ../../gallery.rst:37
+msgid "A bullet list"
+msgstr "箇条書きリスト"
+
+#: ../../gallery.rst:38
+msgid "with a nested one"
+msgstr "入れ子のリスト"
+
+#: ../../gallery.rst:40
+msgid "first"
+msgstr "1つ目"
+
+#: ../../gallery.rst:41
+msgid "second"
+msgstr "2つ目"
+
+#: ../../gallery.rst:43
+msgid "A numbered list"
+msgstr "番号付きリスト"
+
+#: ../../gallery.rst:44
+msgid "with two entries"
+msgstr "2つの項目"
+
+#: ../../gallery.rst:46
+msgid "Term"
+msgstr "用語"
+
+#: ../../gallery.rst:47
+msgid "The definition of the term."
+msgstr "用語の定義です。"
+
+#: ../../gallery.rst:49
+msgid "Another term"
+msgstr "別の用語"
+
+#: ../../gallery.rst:50
+msgid "Its definition."
+msgstr "その定義です。"
+
+#: ../../gallery.rst
+msgid "Field"
+msgstr "フィールド"
+
+#: ../../gallery.rst:52
+msgid "A field list"
+msgstr "フィールドリスト"
+
+#: ../../gallery.rst
+msgid "Other"
+msgstr "その他"
+
+#: ../../gallery.rst:53
+msgid "with two fields"
+msgstr "2つのフィールド"
+
+#: ../../gallery.rst:56
+msgid "Code blocks"
+msgstr "コードブロック"
+
+#: ../../gallery.rst:64
+msgid "With a caption, line numbers and a highlighted line:"
+msgstr "キャプション、行番号、強調行を付けた例:"
+
+#: ../../gallery.rst:66
+msgid "greet.py"
+msgstr "greet.py"
+
+#: ../../gallery.rst:75
+msgid "Tables"
+msgstr "表"
+
+#: ../../gallery.rst:77
+msgid "A table with a caption"
+msgstr "キャプション付きの表"
+
+#: ../../gallery.rst:80
+msgid "A"
+msgstr "A"
+
+#: ../../gallery.rst:80
+msgid "B"
+msgstr "B"
+
+#: ../../gallery.rst:80
+msgid "A and B"
+msgstr "AかつB"
+
+#: ../../gallery.rst:82 ../../gallery.rst:83 ../../gallery.rst:84
+msgid "False"
+msgstr "偽"
+
+#: ../../gallery.rst:83 ../../gallery.rst:84 ../../gallery.rst:85
+msgid "True"
+msgstr "真"
+
+#: ../../gallery.rst:89
+msgid "Figures"
+msgstr "図"
+
+#: ../../gallery.rst:91
+msgid "A page with a sidebar"
+msgstr "サイドバーのあるページ"
+
+#: ../../gallery.rst:94
+msgid "A figure with a caption."
+msgstr "キャプション付きの図です。"
+
+#: ../../gallery.rst:97
+msgid "Boxes"
+msgstr "囲み"
+
+#: ../../gallery.rst:99
+msgid "A note."
+msgstr "注釈です。"
+
+#: ../../gallery.rst:101
+msgid "A reference to something else."
+msgstr "ほかの情報への参照です。"
+
+#: ../../gallery.rst:103
+msgid "A tip."
+msgstr "こつです。"
+
+#: ../../gallery.rst:105
+msgid "A hint."
+msgstr "ヒントです。"
+
+#: ../../gallery.rst:107
+msgid "Something important."
+msgstr "重要なことです。"
+
+#: ../../gallery.rst:109
+msgid "Something to pay attention to."
+msgstr "注目してほしいことです。"
+
+#: ../../gallery.rst:111
+msgid "Something to be careful with."
+msgstr "気を付けてほしいことです。"
+
+#: ../../gallery.rst:113
+msgid "A warning."
+msgstr "警告です。"
+
+#: ../../gallery.rst:115
+msgid "A danger."
+msgstr "危険です。"
+
+#: ../../gallery.rst:117
+msgid "An error."
+msgstr "エラーです。"
+
+#: ../../gallery.rst:119
+msgid "A title of your own"
+msgstr "自由に付けたタイトル"
+
+#: ../../gallery.rst:121
+msgid "A box with any title."
+msgstr "好きなタイトルを付けられる囲みです。"
+
+#: ../../gallery.rst:123
+msgid "A topic"
+msgstr "トピック"
+
+#: ../../gallery.rst:125
+msgid "A topic is a block of its own with a title."
+msgstr "トピックは、タイトルの付いた独立したブロックです。"
+
+#: ../../gallery.rst:127
+msgid "A change of a version."
+msgstr "バージョンでの変更点です。"
+
+#: ../../gallery.rst:131
+msgid "API descriptions"
+msgstr "APIの説明"
+
+#: ../../gallery.rst:136
+msgid "Read a file and return its text."
+msgstr "ファイルを読み込み、その文章を返します。"
+
+#: ../../gallery.rst
+msgid "Parameters"
+msgstr "パラメータ"
+
+#: ../../gallery.rst:138
+msgid "The file to read."
+msgstr "読み込むファイル。"
+
+#: ../../gallery.rst:140
+msgid "The encoding of the file."
+msgstr "ファイルの文字コード。"
+
+#: ../../gallery.rst
+msgid "Returns"
+msgstr "戻り値"
+
+#: ../../gallery.rst:142
+msgid "The text of the file."
+msgstr "ファイルの文章。"
+
+#: ../../gallery.rst
+msgid "Return type"
+msgstr "戻り値の型"
+
+#: ../../gallery.rst
+msgid "Raises"
+msgstr "例外"
+
+#: ../../gallery.rst:144
+msgid "If there is no such file."
+msgstr "ファイルがないとき。"
+

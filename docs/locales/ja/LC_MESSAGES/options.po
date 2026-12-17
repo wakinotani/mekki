@@ -1,0 +1,272 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Yoshiyuki Wakinotani
+# This file is distributed under the same license as the mekki package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: mekki 0.5.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 23:23+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../options.rst:2
+msgid "Theme options"
+msgstr "テーマオプション"
+
+#: ../../options.rst:4
+msgid ""
+"Set these options in ``html_theme_options`` in ``conf.py``. Every value "
+"is a string, also the numbers and ``\"true\"`` / ``\"false\"``. An option"
+" that you do not set keeps its default."
+msgstr ""
+"これらのオプションは、``conf.py``の``html_theme_options``で指定します。値は、数値や``\"true\"`` / "
+"``\"false\"``も含めて、すべて文字列です。指定しないオプションは既定値になります。"
+
+#: ../../options.rst:8
+msgid ""
+"``mekki`` is built on Sphinx's ``basic`` theme, so the options of "
+"``basic`` work too. The main ones are on this page, marked as inherited "
+"from ``basic``; `Builtin themes <https://www.sphinx-"
+"doc.org/en/master/usage/theming.html#builtin-themes>`_ in the Sphinx "
+"documentation has the full list."
+msgstr ""
+"``mekki``はSphinxの``basic``テーマをベースにしているので、``basic``のオプションも使えます。主なものはこのページにも載せ、``basic``から継承したオプションであることを書き添えています。``basic``のすべてのオプションは、Sphinxのドキュメントの`Builtin"
+" themes <https://www.sphinx-doc.org/en/master/usage/theming.html#builtin-"
+"themes>`_を参照してください。"
+
+#: ../../options.rst:13
+msgid "This is an example of options changed from their defaults:"
+msgstr "以下は、既定値から変更したテーマオプションの例です。"
+
+#: ../../options.rst:15
+msgid "conf.py"
+msgstr "conf.py"
+
+#: ../../options.rst:24
+msgid "Page"
+msgstr "ページ"
+
+#: ../../options.rst
+msgid "Default"
+msgstr "デフォルト"
+
+#: ../../options.rst:29
+msgid ""
+"The maximum width of the body, in pixels or as a CSS length. "
+"``\"none\"``: no limit."
+msgstr "本文の最大の幅。ピクセル数かCSSの長さで指定します。``\"none\"``では制限しません。"
+
+#: ../../options.rst:32
+msgid "Inherited from ``basic``, where the default is ``\"800\"``."
+msgstr "``basic``から継承したオプションです。``basic``での既定値は``\"800\"``です。"
+
+#: ../../options.rst:37
+msgid ""
+"Show the related (navigation) bars above and below the body. They replace"
+" Sphinx's ``relations.html`` in the sidebar, which is removed even if "
+"``html_sidebars`` has it. With ``\"false\"`` there are no bars, and the "
+"sidebar contents are used as they are."
+msgstr "本文の上下にナビバー（ナビゲーションバー、関連バー）を表示します。サイドバーに表示するSphinxの``relations.html``の代わりになるので、``html_sidebars``に``relations.html``があっても取り除かれます。``\"false\"``ではバーを表示せず、サイドバーの内容は指定どおりになります。"
+
+#: ../../options.rst:42
+msgid "The default is ``\"true\"``; it was ``\"false\"`` before."
+msgstr "既定値が``\"false\"``から``\"true\"``に変わりました。"
+
+#: ../../options.rst:46
+msgid "Sidebar"
+msgstr "サイドバー"
+
+#: ../../options.rst:51
+msgid "``\"true\"``: show no sidebar, and no button for it."
+msgstr "``\"true\"``では、サイドバーとそのボタンを表示しません。"
+
+#: ../../options.rst:53 ../../options.rst:97 ../../options.rst:113
+#: ../../options.rst:166 ../../options.rst:174
+msgid "Inherited from ``basic``."
+msgstr "``basic``から継承したオプションです。"
+
+#: ../../options.rst:58
+msgid "The width of the sidebar in pixels."
+msgstr "サイドバーの幅（ピクセル数）。"
+
+#: ../../options.rst:60
+msgid "Inherited from ``basic``, where the default is ``\"230\"``."
+msgstr "``basic``から継承したオプションです。``basic``での既定値は``\"230\"``です。"
+
+#: ../../options.rst:65
+msgid ""
+"Where the logo and the project title link to: ``\"root\"`` (the first "
+"page of the document), ``\"top\"`` (the top of the current page) or "
+"``\"none\"`` (no link)."
+msgstr "ロゴとプロジェクトのタイトルのリンク先。``\"root\"``（ドキュメントの最初のページ）、``\"top\"``（現在のページの先頭）、``\"none\"``（リンクなし）のどれかです。"
+
+#: ../../options.rst:72
+msgid ""
+"The logo of the dark color scheme: the name of a file in "
+"``html_static_path``, or a URL. When it is empty, ``html_logo`` is used "
+"in both schemes. It is ignored without ``html_logo``. See :ref:`dark-"
+"logo`."
+msgstr ""
+"ダークモードのロゴ。``html_static_path``にあるファイルの名前かURLを指定します。空のときは、どちらの配色でも``html_logo``を使います。``html_logo``がないときは無視されます。配色の「:ref"
+":`dark-logo`」を参照してください。"
+
+#: ../../options.rst:81
+msgid "Show the project title at the top of the sidebar."
+msgstr "サイドバーの上部に、プロジェクトのタイトルを表示します。"
+
+#: ../../options.rst:86
+msgid ""
+"Show the version (``version`` in ``conf.py``) under the project title. An"
+" empty version is not shown."
+msgstr "プロジェクトのタイトルの下に、バージョン（``conf.py``の``version``）を表示します。空のバージョンは表示しません。"
+
+#: ../../options.rst:94
+msgid ""
+"Open only the section of the current page in the global table of "
+"contents. ``\"false\"``: keep every entry open on every page."
+msgstr "全体の目次で、現在のページを含む部分だけを開きます。``\"false\"``では、すべてのページですべての項目を開いておきます。"
+
+#: ../../options.rst:102
+msgid ""
+"List the toctrees with the ``:hidden:`` option in the global table of "
+"contents too."
+msgstr "``:hidden:``オプションの付いたtoctreeも、全体の目次に表示します。"
+
+#: ../../options.rst:105
+msgid "Inherited from ``basic``, where the default is ``\"false\"``."
+msgstr "``basic``から継承したオプションです。``basic``での既定値は``\"false\"``です。"
+
+#: ../../options.rst:110
+msgid ""
+"The number of levels in the global table of contents. When it is empty, "
+"the ``maxdepth`` of each toctree is used."
+msgstr "全体の目次に表示する階層の数。空のときは、各toctreeの``maxdepth``を使います。"
+
+#: ../../options.rst:116
+msgid "Buttons"
+msgstr "ボタン"
+
+#: ../../options.rst:118
+msgid "See :ref:`buttons` for what they do."
+msgstr "動作については、レイアウトの「:ref:`buttons`」を参照してください。"
+
+#: ../../options.rst:123
+msgid "Show the button that hides and shows the sidebar."
+msgstr "サイドバーを隠したり表示したりするボタンを表示します。"
+
+#: ../../options.rst:130
+msgid "Show the button that switches between the light and the dark colors."
+msgstr "ライトとダークの配色を切り替えるボタンを表示します。"
+
+#: ../../options.rst:137
+msgid ""
+"Show the buttons to the index, to the Python module index and to the "
+"previous and the next page. With ``\"false\"``, the related bars have "
+"text links instead."
+msgstr "索引、Pythonモジュール索引、前後のページに移動するボタンを表示します。``\"false\"``では、代わりにナビバーに文字のリンクが表示されます。"
+
+#: ../../options.rst:143
+msgid "Added the button to the Python module index."
+msgstr "Pythonモジュール索引に移動するボタンを追加しました。"
+
+#: ../../options.rst:149
+msgid ""
+"After how many seconds the buttons at the top right fade out. ``\"\"`` or"
+" ``\"0\"``: they never fade."
+msgstr "右上のボタンが薄くなるまでの秒数。``\"\"``か``\"0\"``では、薄くなりません。"
+
+#: ../../options.rst:155
+msgid "Keyboard"
+msgstr "キーボード"
+
+#: ../../options.rst:157
+msgid ""
+"These keys work while no text box has the focus. For the access keys of "
+"the buttons, see :ref:`access-keys`."
+msgstr "これらのキーは、入力欄にフォーカスがないときに使えます。ボタンのアクセスキーについては、「:ref:`access-keys`」を参照してください。"
+
+#: ../../options.rst:163
+msgid ""
+"Go to the previous page with the left arrow key, and to the next page "
+"with the right arrow key."
+msgstr "左矢印キーで前のページ、右矢印キーで次のページに移動します。"
+
+#: ../../options.rst:171
+msgid ""
+"Go to the search box in the sidebar with :kbd:`/`, and remove the "
+"highlighting of the words found by a search with :kbd:`Esc`."
+msgstr "サイドバーの検索ボックスに:kbd:`/`で移動し、検索で見つかった語の強調表示を:kbd:`Esc`で消します。"
+
+#: ../../options.rst:177
+msgid "Colors"
+msgstr "色"
+
+#: ../../options.rst:182
+msgid ""
+"The colors until the reader chooses with the button: ``\"auto\"`` (as the"
+" system prefers), ``\"light\"`` or ``\"dark\"``."
+msgstr "読者がボタンで選ぶまでの配色。``\"auto\"``（システムの設定に合わせる）、``\"light\"``、``\"dark\"``のどれかです。"
+
+#: ../../options.rst:190
+msgid ""
+"The Pygments style of code in the light scheme and in print, for example "
+"``\"tango\"``. When it is empty, ``pygments_style`` in ``conf.py`` is "
+"used. See :ref:`code-colors`."
+msgstr ""
+"ライトモードと印刷でのコードのPygmentsスタイル。たとえば``\"tango\"``です。空のときは、``conf.py``の``pygments_style``を使います。配色の「:ref"
+":`code-colors`」を参照してください。"
+
+#: ../../options.rst:199
+msgid ""
+"The Pygments style of code in the dark scheme, for example ``\"one-"
+"dark\"``. ``\"none\"``: no colors."
+msgstr "ダークモードでのコードのPygmentsスタイル。たとえば``\"one-dark\"``です。``\"none\"``では色を付けません。"
+
+#: ../../options.rst:205
+msgid "Footer"
+msgstr "フッター"
+
+#: ../../options.rst:210
+msgid ""
+"Show the footer. With ``\"false\"``, the other options of the footer and "
+"Sphinx's ``html_show_copyright``, ``html_last_updated_fmt`` and "
+"``html_show_sphinx`` have no effect."
+msgstr "フッターを表示します。``\"false\"``では、フッターのほかのオプションと、Sphinxの``html_show_copyright``、``html_last_updated_fmt``、``html_show_sphinx``は効果がありません。"
+
+#: ../../options.rst:219
+msgid ""
+"Show the project name (``project`` in ``conf.py``) at the start of the "
+"footer."
+msgstr "フッターの先頭に、プロジェクト名（``conf.py``の``project``）を表示します。"
+
+#: ../../options.rst:225
+msgid ""
+"Show the version (``version`` in ``conf.py``) at the start of the footer,"
+" after the project name. An empty version is not shown."
+msgstr "フッターの先頭のプロジェクト名の後に、バージョン（``conf.py``の``version``）を表示します。空のバージョンは表示しません。"
+
+#: ../../options.rst:229
+msgid "Fonts"
+msgstr "フォント"
+
+#: ../../options.rst:231
+msgid "See :ref:`fonts` for the fonts used by default."
+msgstr "既定のフォントについては、カスタマイズの「:ref:`fonts`」を参照してください。"
+
+#: ../../options.rst:236
+msgid "The fonts of the text, as a CSS ``font-family`` list."
+msgstr "文章のフォント。CSSの``font-family``のリストで指定します。"
+
+#: ../../options.rst:243
+msgid "The fonts of inline code and code blocks, as a CSS ``font-family`` list."
+msgstr "インラインコードとコードブロックのフォント。CSSの``font-family``のリストで指定します。"

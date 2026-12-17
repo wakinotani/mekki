@@ -1,0 +1,231 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Yoshiyuki Wakinotani
+# This file is distributed under the same license as the mekki package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: mekki 0.5.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 00:55+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../color-schemes.rst:2
+msgid "Color schemes"
+msgstr "配色"
+
+#: ../../color-schemes.rst:4
+msgid ""
+"``mekki`` has light and dark colors. The color scheme button at the top "
+"right of the window goes through three choices. It shows the icon of the "
+"current one and names it in its tooltip:"
+msgstr "``mekki``には、ライトとダークの配色があります。ウィンドウの右上にある配色ボタンで、次の3つを順に切り替えます。ボタンには現在の設定のアイコンが表示され、ツールチップにその名前が出ます。"
+
+#: ../../color-schemes.rst:8
+msgid "auto"
+msgstr "自動"
+
+#: ../../color-schemes.rst:9
+msgid "Light or dark, as the system (the OS or the browser) prefers."
+msgstr "システム（OSやブラウザー）の設定に合わせて、ライトかダークになります。"
+
+#: ../../color-schemes.rst:11
+msgid "light"
+msgstr "ライト"
+
+#: ../../color-schemes.rst:12
+msgid "Always light."
+msgstr "常にライトです。"
+
+#: ../../color-schemes.rst:14
+msgid "dark"
+msgstr "ダーク"
+
+#: ../../color-schemes.rst:15
+msgid "Always dark."
+msgstr "常にダークです。"
+
+#: ../../color-schemes.rst:17
+msgid ""
+"From auto it first goes to the scheme that is not the system's, so the "
+"first click always changes the colors. The choice is kept in the browser "
+"and applies to every page of the site. Pages are always printed in the "
+"light colors."
+msgstr "自動からは、まずシステムの設定とは逆の配色に切り替わるので、最初のクリックで必ず色が変わります。選んだ設定はブラウザーに保存され、サイトのすべてのページに適用されます。印刷は常にライトの色で行います。"
+
+#: ../../color-schemes.rst:22
+msgid "Default color scheme"
+msgstr "既定の配色"
+
+#: ../../color-schemes.rst:24
+msgid ""
+"Until the reader chooses, :confval:`default_color_scheme` decides. It "
+"also works without the button and without scripts. To keep the light "
+"colors only, hide the button and set the default:"
+msgstr "読者が選ぶまでは、:confval:`default_color_scheme`の配色になります。この設定は、ボタンがなくても、スクリプトが動かなくても有効です。ライトの色だけを使うには、ボタンを隠して既定の配色を指定します。"
+
+#: ../../color-schemes.rst:28 ../../color-schemes.rst:45
+#: ../../color-schemes.rst:63
+msgid "conf.py"
+msgstr "conf.py"
+
+#: ../../color-schemes.rst:39
+msgid "Logo"
+msgstr "ロゴ"
+
+#: ../../color-schemes.rst:41
+msgid ""
+"A logo made for a white background can be hard to see on the dark one. "
+":confval:`logo_dark` gives the dark scheme its own logo in place of "
+"``html_logo``:"
+msgstr "白い背景用のロゴは、暗い背景では見にくいことがあります。:confval:`logo_dark`で、ダークモードのときに``html_logo``の代わりに表示するロゴを指定できます。"
+
+#: ../../color-schemes.rst:52
+msgid ""
+"The logo changes with the button too. Pages are printed with "
+"``html_logo``."
+msgstr "ロゴもボタンで切り替わります。印刷には``html_logo``を使います。"
+
+#: ../../color-schemes.rst:57
+msgid "Code"
+msgstr "コード"
+
+#: ../../color-schemes.rst:59
+msgid ""
+"Code blocks have no syntax coloring by default. Two options give each "
+"scheme its own `Pygments style <https://pygments.org/styles/>`_; these "
+"pages use the following ones:"
+msgstr ""
+"コードブロックは、既定では色分けされません。2つのオプションで、それぞれの配色に`Pygmentsのスタイル "
+"<https://pygments.org/styles/>`_を指定できます。このドキュメントでは次のように指定しています。"
+
+#: ../../color-schemes.rst:71
+msgid ""
+":confval:`pygments_style_light` is also used in print. When it is empty, "
+"the light scheme uses ``pygments_style`` in ``conf.py``."
+msgstr ":confval:`pygments_style_light`は印刷にも使います。空のときは、ライトモードに``conf.py``の``pygments_style``を使います。"
+
+#: ../../color-schemes.rst:73
+msgid ""
+":confval:`pygments_style_dark` is ``\"none\"`` by default, so the colors "
+"of a light style are never left on the dark background."
+msgstr ":confval:`pygments_style_dark`の既定値は``\"none\"``です。そのため、ライト用のスタイルの色が暗い背景に残ることはありません。"
+
+#: ../../color-schemes.rst:76
+msgid ""
+"Only the colors of the text come from the styles. The backgrounds of code"
+" blocks and of highlighted lines keep the colors of ``mekki``."
+msgstr "スタイルから使うのは文字の色だけです。コードブロックと強調行の背景は、``mekki``の色のままです。"
+
+#: ../../color-schemes.rst:81
+#, python-brace-format
+msgid ""
+"Sphinx's own dark Pygments style (``pygments_style = { dark = ... }`` in "
+"the ``theme.toml`` of a theme) is not used. It follows only the "
+"preference of the system, not the button."
+msgstr ""
+"Sphinx自身のダーク用Pygmentsスタイル（テーマの``theme.toml``にある``pygments_style = { dark "
+"= ... }``）は使いません。システムの設定にだけ従い、ボタンでは切り替わらないためです。"
+
+#: ../../color-schemes.rst:86
+msgid "Change the colors"
+msgstr "色を変える"
+
+#: ../../color-schemes.rst:88
+msgid ""
+"The colors are CSS variables, so a CSS file of your project can change "
+"them (see :ref:`custom-css` for how to add one). Set a variable for each "
+"scheme:"
+msgstr ""
+"色はCSS変数なので、プロジェクトのCSSファイルで変えられます（CSSファイルの追加方法は:ref:`custom-"
+"css`を参照）。変数は配色ごとに指定します。"
+
+#: ../../color-schemes.rst:91
+msgid "_static/custom.css"
+msgstr "_static/custom.css"
+
+#: ../../color-schemes.rst:115
+msgid "Some of the variables:"
+msgstr "主な変数は次のとおりです。"
+
+#: ../../color-schemes.rst:121
+msgid "Variable"
+msgstr "変数"
+
+#: ../../color-schemes.rst:122
+msgid "Color of"
+msgstr "色の対象"
+
+#: ../../color-schemes.rst:123
+msgid "``--mkc-doc-bg``, ``--mkc-doc-fg``"
+msgstr "``--mkc-doc-bg``, ``--mkc-doc-fg``"
+
+#: ../../color-schemes.rst:124
+msgid "the background and the text of the body"
+msgstr "本文の背景と文字"
+
+#: ../../color-schemes.rst:125
+msgid ""
+"``--mkc-doc-anchor``, ``--mkc-doc-anchor-visited``, ``--mkc-doc-anchor-"
+"hover``"
+msgstr ""
+"``--mkc-doc-anchor``, ``--mkc-doc-anchor-visited``, ``--mkc-doc-anchor-"
+"hover``"
+
+#: ../../color-schemes.rst:126
+msgid "links in the body"
+msgstr "本文のリンク"
+
+#: ../../color-schemes.rst:127
+msgid "``--mkc-doc-code-bg``, ``--mkc-doc-code-fg``"
+msgstr "``--mkc-doc-code-bg``, ``--mkc-doc-code-fg``"
+
+#: ../../color-schemes.rst:128
+msgid "inline code"
+msgstr "インラインコード"
+
+#: ../../color-schemes.rst:129
+msgid "``--mkc-doc-cblk-bg``"
+msgstr "``--mkc-doc-cblk-bg``"
+
+#: ../../color-schemes.rst:130
+msgid "the background of code blocks"
+msgstr "コードブロックの背景"
+
+#: ../../color-schemes.rst:131
+msgid "``--mkc-doc-cblk-hll-bg``"
+msgstr "``--mkc-doc-cblk-hll-bg``"
+
+#: ../../color-schemes.rst:132
+msgid "the background of highlighted lines in code blocks"
+msgstr "コードブロックの強調行の背景"
+
+#: ../../color-schemes.rst:133
+msgid "``--mkc-sb-bg``, ``--mkc-sb-fg``, ``--mkc-sb-anchor``"
+msgstr "``--mkc-sb-bg``, ``--mkc-sb-fg``, ``--mkc-sb-anchor``"
+
+#: ../../color-schemes.rst:134
+msgid "the background, the text and the links of the sidebar"
+msgstr "サイドバーの背景、文字、リンク"
+
+#: ../../color-schemes.rst:135
+msgid "``--mkc-rb-bg``, ``--mkc-rb-fg``, ``--mkc-rb-border``"
+msgstr "``--mkc-rb-bg``, ``--mkc-rb-fg``, ``--mkc-rb-border``"
+
+#: ../../color-schemes.rst:136
+msgid "the related bars"
+msgstr "ナビバー"
+
+#: ../../color-schemes.rst:138
+msgid "All of them are at the start of ``mekki.css``."
+msgstr "すべての変数は``mekki.css``の先頭にあります。"
+

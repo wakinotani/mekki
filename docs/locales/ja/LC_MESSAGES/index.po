@@ -1,0 +1,115 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Yoshiyuki Wakinotani
+# This file is distributed under the same license as the mekki package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: mekki 0.5.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 02:05+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../index.rst:43
+msgid "Guide"
+msgstr "ガイド"
+
+#: ../../index.rst:52
+msgid "Reference"
+msgstr "リファレンス"
+
+#: ../../index.rst:2
+msgid "mekki"
+msgstr "mekki"
+
+#: ../../index.rst:4
+msgid ""
+"A simple, lightweight `Sphinx <https://www.sphinx-doc.org>`_ HTML theme. "
+"These pages are shown with it."
+msgstr ""
+"シンプルで軽量な`Sphinx <https://www.sphinx-"
+"doc.org>`_のHTMLテーマです。このドキュメントも``mekki``で表示しています。"
+
+#: ../../index.rst:7
+msgid ""
+"**Light and dark colors**, as the system prefers or as the reader chooses"
+" with a button."
+msgstr "**ライトとダークの配色**: システムの設定に合わせるか、読者がボタンで選べます。"
+
+#: ../../index.rst:9
+msgid ""
+"**A sidebar of the full height** that scrolls on its own and can be "
+"hidden."
+msgstr "**ウィンドウの高さいっぱいのサイドバー**: 本文とは別にスクロールし、隠すこともできます。"
+
+#: ../../index.rst:10
+msgid ""
+"**Buttons at the top right** to the indices and to the previous and the "
+"next page, always within reach."
+msgstr "**右上のボタン**: 索引と前後のページに、いつでも移動できます。"
+
+#: ../../index.rst:12
+msgid ""
+"**No web fonts and no files from other sites**: the fonts of the reader's"
+" system are used."
+msgstr "**Webフォントもほかのサイトのファイルも不要**: 読者のシステムにあるフォントを使います。"
+
+#: ../../index.rst:14
+msgid ""
+"**Built on Sphinx's** ``basic`` **theme**, so its search, index and "
+"accessibility markup are kept."
+msgstr "**Sphinxの**``basic``**テーマがベース**: 検索、索引、アクセシビリティ用のマークアップをそのまま使えます。"
+
+#: ../../index.rst:17
+msgid "To start, install the package:"
+msgstr "使い始めるには、まずパッケージをインストールします。"
+
+#: ../../index.rst:19 ../../index.rst:33
+msgid "Shell"
+msgstr "Shell"
+
+#: ../../index.rst:24
+msgid "Then set the theme in the ``conf.py`` of your existing Sphinx project:"
+msgstr "次に、既存のSphinxプロジェクトの``conf.py``にテーマをセットします。"
+
+#: ../../index.rst:26
+msgid "conf.py"
+msgstr "conf.py"
+
+#: ../../index.rst:31
+msgid "Finally, build your project as usual:"
+msgstr "最後に、いつもどおりにプロジェクトをビルドします。"
+
+#: ../../index.rst:38
+msgid "Enjoy writing docs!"
+msgstr "ドキュメント作りを楽しんでください！"
+
+#: ../../index.rst:41
+msgid "Table of Contents"
+msgstr "目次"
+
+#: ../../index.rst:61
+msgid "Links"
+msgstr "リンク"
+
+#: ../../index.rst:63
+msgid ""
+"`Source code <https://github.com/wakinotani/mekki>`_ and `issues "
+"<https://github.com/wakinotani/mekki/issues>`_ on GitHub"
+msgstr ""
+"GitHubの`ソースコード <https://github.com/wakinotani/mekki>`_と`Issue "
+"<https://github.com/wakinotani/mekki/issues>`_"
+
+#: ../../index.rst:65
+msgid "`mekki on PyPI <https://pypi.org/project/mekki/>`_"
+msgstr "`PyPIのmekki <https://pypi.org/project/mekki/>`_"
+

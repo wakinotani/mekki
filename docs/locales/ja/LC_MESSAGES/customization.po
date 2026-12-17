@@ -1,0 +1,278 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Yoshiyuki Wakinotani
+# This file is distributed under the same license as the mekki package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: mekki 0.5.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 00:55+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../customization.rst:2
+msgid "Customization"
+msgstr "カスタマイズ"
+
+#: ../../customization.rst:7
+msgid "Logo and title"
+msgstr "ロゴとタイトル"
+
+#: ../../customization.rst:9
+msgid "The top of the sidebar shows, from top to bottom:"
+msgstr "サイドバーの一番上には、上から順に次のものが表示されます。"
+
+#: ../../customization.rst:11
+msgid "the logo, when ``html_logo`` is set in ``conf.py``"
+msgstr "ロゴ（``conf.py``で``html_logo``を指定したとき）"
+
+#: ../../customization.rst:12
+msgid "the project title, unless :confval:`show_sidebar_title` is ``\"false\"``"
+msgstr "プロジェクトのタイトル（:confval:`show_sidebar_title`が``\"false\"``でないとき）"
+
+#: ../../customization.rst:13
+msgid "the version, when :confval:`show_sidebar_version` is ``\"true\"``"
+msgstr "バージョン（:confval:`show_sidebar_version`が``\"true\"``のとき）"
+
+#: ../../customization.rst:15
+msgid ""
+"The logo and the title link to the first page of the document. "
+":confval:`logo_link` changes that. For a different logo in the dark "
+"scheme, see :ref:`dark-logo`."
+msgstr ""
+"ロゴとタイトルは、ドキュメントの最初のページへのリンクです。リンク先は:confval:`logo_link`で変えられます。ダークモードで別のロゴを使う方法は、配色の「:ref"
+":`dark-logo`」を参照してください。"
+
+#: ../../customization.rst:22
+msgid "Sidebar contents"
+msgstr "サイドバーの内容"
+
+#: ../../customization.rst:24
+msgid ""
+"The rest of the sidebar is set with ``html_sidebars`` in ``conf.py``. The"
+" default is:"
+msgstr "サイドバーの残りの部分は、``conf.py``の``html_sidebars``で指定します。既定値は次のとおりです。"
+
+#: ../../customization.rst:27 ../../customization.rst:38
+#: ../../customization.rst:49 ../../customization.rst:97
+#: ../../customization.rst:125 ../../customization.rst:143
+#: ../../customization.rst:165
+msgid "conf.py"
+msgstr "conf.py"
+
+#: ../../customization.rst:34
+msgid ""
+"``globaltoc.html`` is ``mekki``'s own version of Sphinx's template of "
+"that name. By default it opens only the section of the current page. To "
+"keep every entry open on every page:"
+msgstr "``globaltoc.html``は、Sphinxの同じ名前のテンプレートを``mekki``用に変えたものです。既定では、現在のページを含む部分だけが開きます。すべてのページですべての項目を開いておくには、次のように指定します。"
+
+#: ../../customization.rst:43
+msgid ""
+"See also :confval:`globaltoc_includehidden` and "
+":confval:`globaltoc_maxdepth`."
+msgstr ":confval:`globaltoc_includehidden`と:confval:`globaltoc_maxdepth`も参照してください。"
+
+#: ../../customization.rst:45
+msgid ""
+"Sphinx's ``relations.html``, the links to the previous and the next page,"
+" is not in the default because the buttons and the related bars do that. "
+"To have it in the sidebar, hide the related bars and add it:"
+msgstr "前後のページへのリンクを表示するSphinxの``relations.html``は、ボタンとナビバーが同じ役割をするので、既定では入っていません。サイドバーに表示するには、ナビバーを隠して``relations.html``を追加します。"
+
+#: ../../customization.rst:60
+msgid "Footer"
+msgstr "フッター"
+
+#: ../../customization.rst:62
+msgid "The footer is split into these blocks, in this order:"
+msgstr "フッターは、次の順に並ぶブロックに分かれています。"
+
+#: ../../customization.rst:68
+msgid "Block"
+msgstr "ブロック"
+
+#: ../../customization.rst:69
+msgid "Contents"
+msgstr "内容"
+
+#: ../../customization.rst:70
+msgid "Set with"
+msgstr "設定"
+
+#: ../../customization.rst:71
+msgid "``footer_project``"
+msgstr "``footer_project``"
+
+#: ../../customization.rst:72
+msgid "The project name and the version"
+msgstr "プロジェクト名とバージョン"
+
+#: ../../customization.rst:73
+msgid ":confval:`show_project`, :confval:`show_version`"
+msgstr ":confval:`show_project`, :confval:`show_version`"
+
+#: ../../customization.rst:74
+msgid "``footer_copyright``"
+msgstr "``footer_copyright``"
+
+#: ../../customization.rst:75
+msgid "\"© Copyright ...\""
+msgstr "「© Copyright ...」"
+
+#: ../../customization.rst:76
+msgid "``copyright``, ``html_show_copyright``"
+msgstr "``copyright``, ``html_show_copyright``"
+
+#: ../../customization.rst:77
+msgid "``footer_last_updated``"
+msgstr "``footer_last_updated``"
+
+#: ../../customization.rst:78
+msgid "\"Last updated on ...\""
+msgstr "「Last updated on ...」"
+
+#: ../../customization.rst:79
+msgid "``html_last_updated_fmt``"
+msgstr "``html_last_updated_fmt``"
+
+#: ../../customization.rst:80
+msgid "``footer_sphinx``"
+msgstr "``footer_sphinx``"
+
+#: ../../customization.rst:81
+msgid "\"Created using Sphinx ...\""
+msgstr "「Created using Sphinx ...」"
+
+#: ../../customization.rst:82
+msgid "``html_show_sphinx``"
+msgstr "``html_show_sphinx``"
+
+#: ../../customization.rst:84
+msgid ""
+"No copyright is shown when ``copyright`` is not set in ``conf.py``. "
+"``show_footer = \"false\"`` hides the whole footer."
+msgstr ""
+"``conf.py``で``copyright``を指定していないときは、著作権表示は出ません。``show_footer = "
+"\"false\"``で、フッター全体を隠します。"
+
+#: ../../customization.rst:87
+msgid ""
+"To write a part yourself, add ``_templates/layout.html`` to your project "
+"and override only its block:"
+msgstr "一部を自分で書くには、プロジェクトに``_templates/layout.html``を追加し、そのブロックだけを上書きします。"
+
+#: ../../customization.rst:90
+msgid "_templates/layout.html"
+msgstr "_templates/layout.html"
+
+#: ../../customization.rst:102
+msgid ""
+"An overridden block is shown as it is: ``footer_project`` above is shown "
+"even when ``show_project`` and ``show_version`` are ``\"false\"``."
+msgstr "上書きしたブロックは、そのまま表示されます。たとえば上の``footer_project``は、``show_project``と``show_version``が``\"false\"``でも表示されます。"
+
+#: ../../customization.rst:107
+msgid ""
+"If you override the ``extrahead`` block, call ``{{ super() }}`` in it. "
+"The script that sets the color scheme and hides the sidebar before the "
+"page is drawn is there."
+msgstr ""
+"``extrahead``ブロックを上書きするときは、その中で``{{ super() "
+"}}``を呼んでください。ページを描画する前に配色を設定し、サイドバーを隠すスクリプトがそこにあります。"
+
+#: ../../customization.rst:114
+msgid "Fonts"
+msgstr "フォント"
+
+#: ../../customization.rst:116
+msgid "``mekki`` uses no web fonts. By default:"
+msgstr "``mekki``はWebフォントを使いません。既定のフォントは次のとおりです。"
+
+#: ../../customization.rst:118
+msgid "The text is in the ``sans-serif`` font of the browser."
+msgstr "文章は、ブラウザーの``sans-serif``フォントで表示します。"
+
+#: ../../customization.rst:119
+msgid ""
+"Code is in the monospace font of each system: SF Mono or Menlo (macOS and"
+" iOS), Consolas (Windows), Liberation Mono or DejaVu Sans Mono (Linux), "
+"or the default monospace font (Android)."
+msgstr ""
+"コードは、各システムの等幅フォントで表示します。SF "
+"MonoまたはMenlo（macOSとiOS）、Consolas（Windows）、Liberation MonoまたはDejaVu Sans "
+"Mono（Linux）、既定の等幅フォント（Android）です。"
+
+#: ../../customization.rst:123
+msgid ""
+"To use other fonts, set a CSS ``font-family`` list. It replaces the "
+"default:"
+msgstr "ほかのフォントを使うには、CSSの``font-family``のリストを指定します。既定のリストと置き換わります。"
+
+#: ../../customization.rst:133
+msgid ""
+"A font is used only where it is installed, so end the list with ``sans-"
+"serif`` or ``monospace`` for the others."
+msgstr ""
+"フォントは、インストールされている環境でだけ使われます。ほかの環境のために、リストの最後は``sans-"
+"serif``か``monospace``にしてください。"
+
+#: ../../customization.rst:137
+msgid "CJK fonts"
+msgstr "CJKフォント"
+
+#: ../../customization.rst:139
+msgid ""
+"The defaults name no Chinese, Japanese or Korean font. Such text is shown"
+" in the font that the browser picks for the language of the page, so set "
+"``language`` in ``conf.py`` to the language of your text:"
+msgstr "既定のリストには、中国語、日本語、韓国語のフォントは入っていません。これらの文字は、ページの言語に合わせてブラウザーが選ぶフォントで表示されるので、``conf.py``の``language``に文章の言語を指定してください。"
+
+#: ../../customization.rst:149
+msgid "Size of code"
+msgstr "コードの大きさ"
+
+#: ../../customization.rst:151
+msgid ""
+"A monospace font looks larger than the text at the same size. Code blocks"
+" are therefore scaled with the CSS ``font-size-adjust: 0.5``, which makes"
+" their lowercase letters half the font size high, whatever the font. "
+"Browsers without it (Chrome and Edge before 127, Safari before 17) show "
+"code blocks at the size of the text."
+msgstr ""
+"等幅フォントは、同じサイズでも文章より大きく見えます。そのため、コードブロックはCSSの``font-size-adjust: "
+"0.5``で大きさを調整しています。これにより、どのフォントでも小文字の高さがフォントサイズの半分になります。対応していないブラウザー（127より前のChromeとEdge、17より前のSafari）では、コードブロックは文章と同じサイズで表示されます。"
+
+#: ../../customization.rst:160
+msgid "Your own CSS"
+msgstr "独自のCSS"
+
+#: ../../customization.rst:162
+msgid ""
+"A CSS file of your project is loaded after ``mekki.css``, so it can "
+"override anything in it:"
+msgstr "プロジェクトのCSSファイルは``mekki.css``の後に読み込まれるので、その中のどの指定も上書きできます。"
+
+#: ../../customization.rst:171
+msgid ""
+"The fonts are CSS variables too, ``--mkf-sans-serif`` for the text and "
+"``--mkf-monospace`` for code:"
+msgstr "フォントもCSS変数です。文章は``--mkf-sans-serif``、コードは``--mkf-monospace``です。"
+
+#: ../../customization.rst:174
+msgid "_static/custom.css"
+msgstr "_static/custom.css"
+
+#: ../../customization.rst:182
+msgid "For the colors, see :doc:`color-schemes`."
+msgstr "色については:doc:`color-schemes`を参照してください。"
+

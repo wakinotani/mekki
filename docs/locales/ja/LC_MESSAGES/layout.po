@@ -1,0 +1,229 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Yoshiyuki Wakinotani
+# This file is distributed under the same license as the mekki package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: mekki 0.5.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 02:05+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../layout.rst:2
+msgid "Layout"
+msgstr "レイアウト"
+
+#: ../../layout.rst:4
+msgid ""
+"``mekki`` is built on Sphinx's ``basic`` theme and keeps its templates. A"
+" page has a sidebar on the left and the body on the right, with a related"
+" bar above and below the body, and the footer at the bottom."
+msgstr "``mekki``はSphinxの``basic``テーマをベースにし、そのテンプレートを使っています。ページの左にサイドバー、右に本文があり、本文の上下にナビバー、一番下にフッターがあります。"
+
+#: ../../layout.rst:9 ../../layout.rst:43
+msgid "Sidebar"
+msgstr "サイドバー"
+
+#: ../../layout.rst:11
+msgid ""
+"The sidebar takes the full height of the window and scrolls separately "
+"from the body. It holds the logo and the project title, the global table "
+"of contents, \"Show Source\" and the search box."
+msgstr "サイドバーはウィンドウの高さいっぱいに表示され、本文とは別にスクロールします。ロゴとプロジェクトのタイトル、全体の目次、「ソースコードを表示」、検索ボックスがあります。"
+
+#: ../../layout.rst:15
+msgid "It is hidden on screens narrower than 900px and in print."
+msgstr "幅が900pxより狭い画面では表示されません。また、印刷でも表示されません。"
+
+#: ../../layout.rst:17
+msgid "The width is set with :confval:`sidebarwidth`."
+msgstr "幅は:confval:`sidebarwidth`で指定します。"
+
+#: ../../layout.rst:18
+msgid "The logo and the title are described in :ref:`sidebar-header`."
+msgstr "ロゴとタイトルについては、「:ref:`sidebar-header`」を参照してください。"
+
+#: ../../layout.rst:19
+msgid "To change what is in it, see :ref:`sidebar-contents`."
+msgstr "内容を変えるには、「:ref:`sidebar-contents`」を参照してください。"
+
+#: ../../layout.rst:22
+msgid "Related bars"
+msgstr "ナビバー"
+
+#: ../../layout.rst:24
+msgid ""
+"The related (navigation) bars above and below the body show where the "
+"page is in the document. ``relbar = \"false\"`` hides them (see "
+":confval:`relbar`)."
+msgstr ""
+"本文の上下にあるナビバー（ナビゲーションバー、関連バー）は、そのページがドキュメントのどこにあるかを示します。``relbar = "
+"\"false\"``で隠せます（:confval:`relbar`を参照）。"
+
+#: ../../layout.rst:27
+msgid "At their right end they have copies of the buttons described below."
+msgstr "バーの右端には、次に説明するボタンと同じものがあります。"
+
+#: ../../layout.rst:32
+msgid "Buttons"
+msgstr "ボタン"
+
+#: ../../layout.rst:34
+msgid "These buttons are at the top right of the window, from left to right:"
+msgstr "ウィンドウの右上に、左から順に次のボタンがあります。"
+
+#: ../../layout.rst:40
+msgid "Button"
+msgstr "ボタン"
+
+#: ../../layout.rst:41
+msgid "What it does"
+msgstr "動作"
+
+#: ../../layout.rst:42
+msgid "Option"
+msgstr "オプション"
+
+#: ../../layout.rst:44
+msgid "Hides and shows the sidebar"
+msgstr "サイドバーを隠す、表示する"
+
+#: ../../layout.rst:45
+msgid ":confval:`sidebar_toggle`"
+msgstr ":confval:`sidebar_toggle`"
+
+#: ../../layout.rst:46
+msgid "Color scheme"
+msgstr "配色"
+
+#: ../../layout.rst:47
+msgid "Goes through auto, light and dark (see :doc:`color-schemes`)"
+msgstr "自動、ライト、ダークを順に切り替える（:doc:`color-schemes`を参照）"
+
+#: ../../layout.rst:48
+msgid ":confval:`color_scheme_toggle`"
+msgstr ":confval:`color_scheme_toggle`"
+
+#: ../../layout.rst:49
+msgid "Index"
+msgstr "索引"
+
+#: ../../layout.rst:50
+msgid "Goes to the general index"
+msgstr "総合索引に移動する"
+
+#: ../../layout.rst:51 ../../layout.rst:54 ../../layout.rst:57
+msgid ":confval:`relation_buttons`"
+msgstr ":confval:`relation_buttons`"
+
+#: ../../layout.rst:52
+msgid "Module index"
+msgstr "モジュール索引"
+
+#: ../../layout.rst:53
+msgid "Goes to the Python module index"
+msgstr "Pythonモジュール索引に移動する"
+
+#: ../../layout.rst:55
+msgid "Previous page, next page"
+msgstr "前のページ、次のページ"
+
+#: ../../layout.rst:56
+msgid "Go to the previous and to the next page"
+msgstr "前のページ、次のページに移動する"
+
+#: ../../layout.rst:59
+msgid ""
+"The tooltip of each button says what it does. Where there is no previous "
+"or next page, an empty space keeps the other buttons in place. There is "
+"no index button with ``html_use_index = False``."
+msgstr ""
+"各ボタンの動作は、ツールチップに表示されます。前や次のページがないときは、その場所を空けておくので、ほかのボタンの位置は変わりません。``html_use_index"
+" = False``のときは、索引ボタンはありません。"
+
+#: ../../layout.rst:63
+msgid ""
+"The module index button is shown only when the project documents Python "
+"modules, for example with ``sphinx.ext.autodoc``: Sphinx then writes an "
+"index of them. There is no such index, and no button, with "
+"``html_domain_indices = False``."
+msgstr ""
+"モジュール索引のボタンは、``sphinx.ext.autodoc``などでPythonのモジュールを説明しているプロジェクトにだけ表示されます。このとき、Sphinxがモジュールの索引を作るためです。``html_domain_indices"
+" = False``のときは索引が作られないので、ボタンもありません。"
+
+#: ../../layout.rst:69
+msgid "Hidden sidebar"
+msgstr "隠したサイドバー"
+
+#: ../../layout.rst:71
+msgid ""
+"A hidden sidebar stays hidden on the next pages, until the browser tab is"
+" closed. On screens narrower than 900px, the button shows the sidebar "
+"over the body; a click on a link in it or anywhere outside it closes it "
+"again."
+msgstr "隠したサイドバーは、ブラウザーのタブを閉じるまで、ほかのページでも隠れたままです。幅が900pxより狭い画面では、ボタンを押すとサイドバーが本文の上に重なって表示されます。中のリンクか外側をクリックすると閉じます。"
+
+#: ../../layout.rst:76
+msgid "Access keys"
+msgstr "アクセスキー"
+
+#: ../../layout.rst:78
+msgid ""
+"The page buttons have Sphinx's access keys: :kbd:`I` for the index, "
+":kbd:`P` for the previous and :kbd:`N` for the next page. The module "
+"index has none. The keys to hold with them depend on the browser and the "
+"system, for example :kbd:`Alt` in Chrome on Windows, and :kbd:`Control` "
+"and :kbd:`Option` on macOS."
+msgstr "ページを移動するボタンには、Sphinxのアクセスキーがあります。:kbd:`I`は索引、:kbd:`P`は前のページ、:kbd:`N`は次のページです。モジュール索引にはありません。一緒に押すキーは、ブラウザーとシステムによって異なります。たとえばWindowsのChromeでは:kbd:`Alt`、macOSでは:kbd:`Control`と:kbd:`Option`です。"
+
+#: ../../layout.rst:84
+msgid "Fading"
+msgstr "ボタンが薄くなる動作"
+
+#: ../../layout.rst:86
+msgid ""
+"The buttons fade out 10 seconds after a page is loaded. A faint trace of "
+"them stays, and clicks go through it to the page under them. They come "
+"back when the mouse rests on them for a moment or when one of them has "
+"the keyboard focus, and fade out again 3 seconds after the mouse leaves "
+"them."
+msgstr "ボタンは、ページを読み込んで10秒たつと薄くなります。うっすらと見えたままですが、クリックはボタンの下にあるページに届きます。マウスを少しの間ボタンに重ねるか、キーボードでボタンにフォーカスを移すと元に戻り、マウスが離れて3秒たつとまた薄くなります。"
+
+#: ../../layout.rst:91
+msgid ""
+"They fade only where a mouse can hover; on touch screens they always "
+"stay. :confval:`buttons_fade_delay` sets the time or turns the fading "
+"off. The buttons in the related bars do not fade."
+msgstr "薄くなるのは、マウスを使える環境だけです。タッチ画面では、常にそのまま表示されます。:confval:`buttons_fade_delay`で、時間を変えたり、薄くならないようにしたりできます。ナビバーのボタンは薄くなりません。"
+
+#: ../../layout.rst:96
+msgid "Body and footer"
+msgstr "本文とフッター"
+
+#: ../../layout.rst:98
+msgid ""
+"The body takes the rest of the width; :confval:`body_max_width` limits "
+"it. The footer is at the bottom of the body column, also on a short page."
+" See :ref:`footer` to change it."
+msgstr "本文は、残りの幅いっぱいに表示されます。:confval:`body_max_width`で最大の幅を指定できます。短いページでも、フッターは本文の列の一番下に表示されます。フッターを変えるには、「:ref:`footer`」を参照してください。"
+
+#: ../../layout.rst:103
+msgid "Print"
+msgstr "印刷"
+
+#: ../../layout.rst:105
+msgid ""
+"Pages are printed in the light colors, without the sidebar and the "
+"buttons."
+msgstr "ページはライトの色で印刷され、サイドバーとボタンは印刷されません。"
+

@@ -1,0 +1,15 @@
+# Words of Sphinx itself that its Japanese catalog does not translate yet.
+# Not made by sphinx-intl ("make update" leaves it alone); remove an entry
+# once Sphinx has its translation.
+msgid ""
+msgstr ""
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Added in version %s"
+msgstr "バージョン %s で追加"
+
+msgid "Removed in version %s"
+msgstr "バージョン %s で削除"

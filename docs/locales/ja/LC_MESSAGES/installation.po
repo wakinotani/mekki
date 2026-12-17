@@ -1,0 +1,87 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Yoshiyuki Wakinotani
+# This file is distributed under the same license as the mekki package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: mekki 0.5.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 00:55+0900\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ja\n"
+"Language-Team: ja <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: ../../installation.rst:2
+msgid "Installation"
+msgstr "インストール"
+
+#: ../../installation.rst:4
+msgid "``mekki`` needs Python 3.11 or later and Sphinx 8 or later."
+msgstr "``mekki``には、Python 3.11以降とSphinx 8以降が必要です。"
+
+#: ../../installation.rst:7
+msgid "Install the package"
+msgstr "パッケージのインストール"
+
+#: ../../installation.rst:9 ../../installation.rst:16 ../../installation.rst:33
+#: ../../installation.rst:58
+msgid "Shell"
+msgstr "Shell"
+
+#: ../../installation.rst:14
+msgid "With `uv <https://docs.astral.sh/uv/>`_, add it to your project instead:"
+msgstr "`uv <https://docs.astral.sh/uv/>`_を使う場合は、代わりに次のようにプロジェクトに追加します。"
+
+#: ../../installation.rst:22
+msgid "Use the theme"
+msgstr "テーマを使う"
+
+#: ../../installation.rst:24
+msgid ""
+"Set ``html_theme`` in your ``conf.py``. No entry in ``extensions`` is "
+"needed."
+msgstr "``conf.py``で``html_theme``を指定します。``extensions``に追加する必要はありません。"
+
+#: ../../installation.rst:26 ../../installation.rst:45
+msgid "conf.py"
+msgstr "conf.py"
+
+#: ../../installation.rst:31
+msgid "Then build your project as usual:"
+msgstr "あとは、いつもどおりにプロジェクトをビルドします。"
+
+#: ../../installation.rst:39
+msgid "Set options"
+msgstr "オプションを指定する"
+
+#: ../../installation.rst:41
+msgid ""
+"The theme works without any options. To change something, add "
+"``html_theme_options`` to ``conf.py``. The values are strings, also the "
+"numbers and ``\"true\"`` / ``\"false\"``:"
+msgstr ""
+"オプションを指定しなくても使えます。何かを変えるときは、``conf.py``に``html_theme_options``を追加します。値は、数値や``\"true\"``"
+" / ``\"false\"``も含めて、すべて文字列で書きます。"
+
+#: ../../installation.rst:53
+msgid "See :doc:`options` for all of them."
+msgstr "すべてのオプションは:doc:`options`を参照してください。"
+
+#: ../../installation.rst:56
+msgid "Upgrade"
+msgstr "アップグレード"
+
+#: ../../installation.rst:63
+msgid ""
+"A new version can change the look of your pages. The :doc:`changelog` "
+"says what is different."
+msgstr "新しいバージョンでは、ページの見た目が変わることがあります。変更点は:doc:`changelog`にあります。"
+
