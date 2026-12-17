@@ -16,6 +16,7 @@ sidebars = [
 pygments_style = { default = "none" }
 
 [options]
+# the width of the sidebar in pixels (basic's default is 230)
 sidebarwidth = "240"
 # let div.body fill the whole body column (basic's default is 800px)
 body_max_width = "none"
