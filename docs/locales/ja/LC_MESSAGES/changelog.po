@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mekki 0.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 00:11+0900\n"
+"POT-Creation-Date: 2026-12-18 00:31+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -30,6 +30,36 @@ msgid ""
 msgstr "同じ内容は、[GitHubのリリース](https://github.com/wakinotani/mekki/releases)にもあります。"
 
 #: ../../changelog.md:6
+msgid "0.6.1"
+msgstr "0.6.1"
+
+#: ../../../release-notes/0.6.1.md:1
+msgid "Changes since 0.6.0"
+msgstr "0.6.0からの変更点"
+
+#: ../../../release-notes/0.2.0.md:19 ../../../release-notes/0.2.1.md:3
+#: ../../../release-notes/0.6.1.md:3
+msgid "Fixes"
+msgstr "修正"
+
+#: ../../../release-notes/0.6.1.md:5
+msgid ""
+"The description on PyPI is shown formatted again. The README is now "
+"Markdown, because PyPI no longer renders reStructuredText for now "
+"([pypi/warehouse#21102](https://github.com/pypi/warehouse/issues/21102))."
+msgstr "PyPIの説明文が、再び整形されて表示されるようにしました。PyPIが現在reStructuredTextを表示できないため、READMEをMarkdownに変えました（[pypi/warehouse#21102](https://github.com/pypi/warehouse/issues/21102)）。"
+
+#: ../../../release-notes/0.6.1.md:7
+msgid "The theme itself is the same as in 0.6.0."
+msgstr "テーマ自体は0.6.0と同じです。"
+
+#: ../../../release-notes/0.6.1.md:9
+msgid ""
+"**Full Changelog**: "
+"<https://github.com/wakinotani/mekki/compare/v0.6.0...v0.6.1>"
+msgstr "**すべての変更**: <https://github.com/wakinotani/mekki/compare/v0.6.0...v0.6.1>"
+
+#: ../../changelog.md:12
 msgid "0.6.0"
 msgstr "0.6.0"
 
@@ -97,7 +127,7 @@ msgid ""
 "<https://github.com/wakinotani/mekki/compare/v0.5.0...v0.6.0>"
 msgstr "**すべての変更**: <https://github.com/wakinotani/mekki/compare/v0.5.0...v0.6.0>"
 
-#: ../../changelog.md:12
+#: ../../changelog.md:18
 msgid "0.5.0"
 msgstr "0.5.0"
 
@@ -144,7 +174,7 @@ msgid ""
 "<https://github.com/wakinotani/mekki/compare/v0.4.1...v0.5.0>"
 msgstr "**すべての変更**: <https://github.com/wakinotani/mekki/compare/v0.4.1...v0.5.0>"
 
-#: ../../changelog.md:18
+#: ../../changelog.md:24
 msgid "0.4.1"
 msgstr "0.4.1"
 
@@ -174,7 +204,7 @@ msgid ""
 "<https://github.com/wakinotani/mekki/compare/v0.4.0...v0.4.1>"
 msgstr "**すべての変更**: <https://github.com/wakinotani/mekki/compare/v0.4.0...v0.4.1>"
 
-#: ../../changelog.md:24
+#: ../../changelog.md:30
 msgid "0.4.0"
 msgstr "0.4.0"
 
@@ -313,7 +343,7 @@ msgid ""
 "<https://github.com/wakinotani/mekki/compare/v0.3.0...v0.4.0>"
 msgstr "**すべての変更**: <https://github.com/wakinotani/mekki/compare/v0.3.0...v0.4.0>"
 
-#: ../../changelog.md:30
+#: ../../changelog.md:36
 msgid "0.3.0"
 msgstr "0.3.0"
 
@@ -428,17 +458,13 @@ msgid ""
 "<https://github.com/wakinotani/mekki/compare/v0.2.1...v0.3.0>"
 msgstr "**すべての変更**: <https://github.com/wakinotani/mekki/compare/v0.2.1...v0.3.0>"
 
-#: ../../changelog.md:36
+#: ../../changelog.md:42
 msgid "0.2.1"
 msgstr "0.2.1"
 
 #: ../../../release-notes/0.2.1.md:1
 msgid "Changes since 0.2.0"
 msgstr "0.2.0からの変更点"
-
-#: ../../../release-notes/0.2.0.md:19 ../../../release-notes/0.2.1.md:3
-msgid "Fixes"
-msgstr "修正"
 
 #: ../../../release-notes/0.2.1.md:5
 msgid ""
@@ -472,7 +498,7 @@ msgid ""
 "<https://github.com/wakinotani/mekki/compare/v0.2.0...v0.2.1>"
 msgstr "**すべての変更**: <https://github.com/wakinotani/mekki/compare/v0.2.0...v0.2.1>"
 
-#: ../../changelog.md:42
+#: ../../changelog.md:48
 msgid "0.2.0"
 msgstr "0.2.0"
 
@@ -581,7 +607,7 @@ msgid ""
 "<https://github.com/wakinotani/mekki/compare/v0.1.0...v0.2.0>"
 msgstr "**すべての変更**: <https://github.com/wakinotani/mekki/compare/v0.1.0...v0.2.0>"
 
-#: ../../changelog.md:48
+#: ../../changelog.md:54
 msgid "0.1.0"
 msgstr "0.1.0"
 
