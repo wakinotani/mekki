@@ -29,6 +29,7 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://github.com/wakinotani/mekki"
+Documentation = "https://wakinotani.github.io/mekki/"
 Issues = "https://github.com/wakinotani/mekki/issues"
 
 [dependency-groups]

@@ -4,6 +4,9 @@ mekki
 
 A simple, lightweight `Sphinx <https://www.sphinx-doc.org>`_ HTML theme.
 
+Documentation: https://wakinotani.github.io/mekki/
+(`Japanese <https://wakinotani.github.io/mekki/ja/>`_)
+
 Installation
 ========================================================================
 
