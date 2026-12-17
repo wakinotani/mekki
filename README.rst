@@ -4,8 +4,6 @@ mekki
 
 A simple, lightweight `Sphinx <https://www.sphinx-doc.org>`_ HTML theme.
 
-It works well together with `sphinx-mekki <https://github.com/wakinotani/sphinx-mekki>`_, a Sphinx extension to embed images, download files, CSSs, and JSs into a single HTML file.
-
 Installation
 ========================================================================
 
@@ -115,12 +113,10 @@ contents, including one given in ``html_sidebars``. When it is ``"false"``,
 the sidebar contents are used as they are.
 
 ``sidebar_toggle = "false"`` leaves out the sidebar toggle button and its
-script. There is no button when there is no sidebar (``nosidebar``). The
-button and its script are part of the page itself, so with ``sphinx-mekki``
-they work in the single HTML file as well. A project that overrides the
-``extrahead`` block in its ``_templates/layout.html`` should call
-``{{ super() }}`` in it: the script that hides the sidebar before the page is
-drawn is there.
+script. There is no button when there is no sidebar (``nosidebar``). A
+project that overrides the ``extrahead`` block in its
+``_templates/layout.html`` should call ``{{ super() }}`` in it: the script
+that hides the sidebar before the page is drawn is there.
 
 With the related bars (``relbar = "true"``, the default), the same buttons are also at
 the right end of the top and the bottom bar; those of the top bar are right
@@ -173,8 +169,7 @@ ignored without ``html_logo``, and pages are printed with ``html_logo``.
    html_theme_options = {"logo_dark": "logo-dark.png"}  # _static/logo-dark.png
 
 Both logos are in the page and the CSS shows the one of the current scheme,
-so the logo changes with the color scheme toggle too. ``sphinx-mekki``
-embeds both of them (it needs a version that supports ``logo_dark``).
+so the logo changes with the color scheme toggle too.
 
 Color schemes
 ========================================================================
@@ -189,9 +184,8 @@ the icon of the current one and telling it in its tooltip:
 
 From auto it first goes to the scheme that is not the system's, so the first
 click always changes the colors. The choice is kept in the browser
-(``localStorage``) and applies to every page of the site; with a single HTML
-file of ``sphinx-mekki`` opened from the disk, browsers may share it between
-all such files. Pages are always printed in the light colors.
+(``localStorage``) and applies to every page of the site. Pages are always
+printed in the light colors.
 
 Until the reader chooses, ``default_color_scheme`` decides: ``"auto"`` (the
 default), ``"light"`` or ``"dark"``. It also works without the button
@@ -282,8 +276,7 @@ The same can be done with a CSS file of your project, which is loaded after
        --mkf-monospace: "Source Code Pro", "Noto Sans Mono CJK JP", monospace;
    }
 
-With ``sphinx-mekki``, this CSS is embedded in the page as well. A font named
-in either way is only used where it is installed; end the list with
+A font named in either way is only used where it is installed; end the list with
 ``sans-serif`` or ``monospace`` for the others.
 
 Footer
