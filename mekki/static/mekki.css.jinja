@@ -79,6 +79,7 @@
 	--mkc-doc-hdr-anchor-hover-fg: var(--mkc-red);
 	--mkc-doc-code-bg: var(--mkc-glay05);
 	--mkc-doc-code-fg: var(--mkc-glay80);
+	--mkc-doc-kbd-border: var(--mkc-glay30);
 	--mkc-doc-anchor: var(--mkc-blue);
 	--mkc-doc-anchor-visited: var(--mkc-blue);
 	--mkc-doc-anchor-hover: var(--mkc-red);
@@ -152,6 +153,7 @@
 	--mkc-doc-hdr-anchor-hover-fg: var(--mkc-oh-red);
 	--mkc-doc-code-bg: var(--mkc-oh-line);
 	--mkc-doc-code-fg: var(--mkc-oh-fg);
+	--mkc-doc-kbd-border: var(--mkc-oh-gray);
 	--mkc-doc-anchor: var(--mkc-oh-blue);
 	--mkc-doc-anchor-visited: var(--mkc-oh-blue);
 	--mkc-doc-anchor-hover: var(--mkc-oh-red);
@@ -798,6 +800,20 @@ code {
 code.literal {
 	padding: 0.1em 0.3em;
 	border-radius: 3px;
+}
+
+/* keys (the kbd role): like inline code, with a thin border so that they
+   look like keys, and a little smaller, as the border makes them look
+   larger. Sphinx writes one kbd element per key ("Ctrl+C" has two) */
+kbd {
+	font-family: var(--mkf-monospace);
+	font-size: 0.9em;
+	background-color: var(--mkc-doc-code-bg);
+	color: var(--mkc-doc-code-fg);
+	border: 1px solid var(--mkc-doc-kbd-border);
+	border-radius: 3px;
+	padding: 0.1em 0.3em;
+	white-space: nowrap;
 }
 
 /* inline code in a link (a cross-reference, a link to a page or a URL, an
