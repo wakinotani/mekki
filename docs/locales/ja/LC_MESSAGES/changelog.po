@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mekki 0.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 23:42+0900\n"
+"POT-Creation-Date: 2026-12-18 00:11+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -30,6 +30,74 @@ msgid ""
 msgstr "同じ内容は、[GitHubのリリース](https://github.com/wakinotani/mekki/releases)にもあります。"
 
 #: ../../changelog.md:6
+msgid "0.6.0"
+msgstr "0.6.0"
+
+#: ../../../release-notes/0.6.0.md:1
+msgid "Changes since 0.5.0"
+msgstr "0.5.0からの変更点"
+
+#: ../../../release-notes/0.6.0.md:3
+msgid "Documentation"
+msgstr "ドキュメント"
+
+#: ../../../release-notes/0.6.0.md:5
+msgid ""
+"mekki now has its own documentation, in English and Japanese: "
+"<https://wakinotani.github.io/mekki/>. It describes the layout, the color"
+" schemes, the customization and every theme option, and is shown with "
+"mekki itself. The README is now a short introduction."
+msgstr ""
+"mekkiのドキュメントを、英語と日本語で公開しました: "
+"<https://wakinotani.github.io/mekki/>。レイアウト、配色、カスタマイズの方法と、すべてのテーマオプションを説明しています。ドキュメント自体もmekkiで表示しています。READMEは、短い紹介だけにしました。"
+
+#: ../../../release-notes/0.6.0.md:7
+msgid "A button to the Python module index"
+msgstr "Pythonモジュール索引へのボタン"
+
+#: ../../../release-notes/0.6.0.md:9
+msgid ""
+"In a project that documents Python modules, for example with "
+"`sphinx.ext.autodoc`, a button to the Python module index comes after the"
+" index button, at the top right and in the related bars. In the related "
+"bars it replaces the \"modules\" text link."
+msgstr "`sphinx.ext.autodoc`などでPythonのモジュールを説明しているプロジェクトでは、右上とナビバーの索引ボタンの次に、Pythonモジュール索引へのボタンを表示します。ナビバーでは、「モジュール」の文字のリンクの代わりになります。"
+
+#: ../../../release-notes/0.6.0.md:11
+msgid ""
+"It is one of the `relation_buttons`. There is no such button without a "
+"module index, for example with `html_domain_indices = False`."
+msgstr ""
+"このボタンは、`relation_buttons`で表示するボタンの1つです。`html_domain_indices = "
+"False`のときなど、モジュール索引がなければ表示しません。"
+
+#: ../../../release-notes/0.2.0.md:3 ../../../release-notes/0.6.0.md:13
+msgid "Look"
+msgstr "見た目"
+
+#: ../../../release-notes/0.6.0.md:15
+msgid ""
+"**Keys** of the `:kbd:` role look like keys: they have the font and the "
+"colors of inline code and a thin border, and are a little smaller than "
+"the text. Before, they were only shown in the default monospace font of "
+"the browser."
+msgstr ""
+"**キー**: "
+"`:kbd:`ロールのキーを、キーらしい見た目にしました。フォントと色はインラインコードと同じで、細い枠線を付け、本文より少し小さくしています。これまでは、ブラウザー既定の等幅フォントで表示するだけでした。"
+
+#: ../../../release-notes/0.6.0.md:16
+msgid ""
+"**Captions** of toctrees in the sidebar (`:caption:`) are aligned at the "
+"left with the rest of the sidebar."
+msgstr "**キャプション**: サイドバーのtoctreeのキャプション（`:caption:`）の左端を、サイドバーのほかの内容に揃えました。"
+
+#: ../../../release-notes/0.6.0.md:18
+msgid ""
+"**Full Changelog**: "
+"<https://github.com/wakinotani/mekki/compare/v0.5.0...v0.6.0>"
+msgstr "**すべての変更**: <https://github.com/wakinotani/mekki/compare/v0.5.0...v0.6.0>"
+
+#: ../../changelog.md:12
 msgid "0.5.0"
 msgstr "0.5.0"
 
@@ -76,7 +144,7 @@ msgid ""
 "<https://github.com/wakinotani/mekki/compare/v0.4.1...v0.5.0>"
 msgstr "**すべての変更**: <https://github.com/wakinotani/mekki/compare/v0.4.1...v0.5.0>"
 
-#: ../../changelog.md:12
+#: ../../changelog.md:18
 msgid "0.4.1"
 msgstr "0.4.1"
 
@@ -106,7 +174,7 @@ msgid ""
 "<https://github.com/wakinotani/mekki/compare/v0.4.0...v0.4.1>"
 msgstr "**すべての変更**: <https://github.com/wakinotani/mekki/compare/v0.4.0...v0.4.1>"
 
-#: ../../changelog.md:18
+#: ../../changelog.md:24
 msgid "0.4.0"
 msgstr "0.4.0"
 
@@ -245,7 +313,7 @@ msgid ""
 "<https://github.com/wakinotani/mekki/compare/v0.3.0...v0.4.0>"
 msgstr "**すべての変更**: <https://github.com/wakinotani/mekki/compare/v0.3.0...v0.4.0>"
 
-#: ../../changelog.md:24
+#: ../../changelog.md:30
 msgid "0.3.0"
 msgstr "0.3.0"
 
@@ -360,7 +428,7 @@ msgid ""
 "<https://github.com/wakinotani/mekki/compare/v0.2.1...v0.3.0>"
 msgstr "**すべての変更**: <https://github.com/wakinotani/mekki/compare/v0.2.1...v0.3.0>"
 
-#: ../../changelog.md:30
+#: ../../changelog.md:36
 msgid "0.2.1"
 msgstr "0.2.1"
 
@@ -404,17 +472,13 @@ msgid ""
 "<https://github.com/wakinotani/mekki/compare/v0.2.0...v0.2.1>"
 msgstr "**すべての変更**: <https://github.com/wakinotani/mekki/compare/v0.2.0...v0.2.1>"
 
-#: ../../changelog.md:36
+#: ../../changelog.md:42
 msgid "0.2.0"
 msgstr "0.2.0"
 
 #: ../../../release-notes/0.2.0.md:1
 msgid "Changes since 0.1.0"
 msgstr "0.1.0からの変更点"
-
-#: ../../../release-notes/0.2.0.md:3
-msgid "Look"
-msgstr "見た目"
 
 #: ../../../release-notes/0.2.0.md:5
 msgid ""
@@ -517,7 +581,7 @@ msgid ""
 "<https://github.com/wakinotani/mekki/compare/v0.1.0...v0.2.0>"
 msgstr "**すべての変更**: <https://github.com/wakinotani/mekki/compare/v0.1.0...v0.2.0>"
 
-#: ../../changelog.md:42
+#: ../../changelog.md:48
 msgid "0.1.0"
 msgstr "0.1.0"
 
