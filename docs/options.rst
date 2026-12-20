@@ -23,6 +23,17 @@ This is an example of options changed from their defaults:
 Page
 ----
 
+.. confval:: body_min_width
+   :default: ``"0"``
+
+   The minimum width of the body, in pixels or as a CSS length. On a narrower
+   screen the page scrolls sideways. ``"0"``: the body always fits the screen.
+
+   Inherited from ``basic``, where the default is ``"360"``.
+
+   .. versionchanged:: 0.6.2
+      The default is ``"0"``; it was ``"360"`` before.
+
 .. confval:: body_max_width
    :default: ``"none"``
 

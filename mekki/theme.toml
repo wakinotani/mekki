@@ -18,6 +18,10 @@ pygments_style = { default = "none" }
 [options]
 # the width of the sidebar in pixels (basic's default is 230)
 sidebarwidth = "240"
+# let div.body shrink to the width of a phone (basic's default is 360px, and
+# with the padding the page got wider than the screen, so the fixed buttons
+# did not line up with the ones of the related bar)
+body_min_width = "0"
 # let div.body fill the whole body column (basic's default is 800px)
 body_max_width = "none"
 # "true": show the related (navigation) bars above and below the body and drop
