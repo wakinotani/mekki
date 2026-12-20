@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mekki 0.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 00:31+0900\n"
+"POT-Creation-Date: 2026-12-20 17:22+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -30,17 +30,49 @@ msgid ""
 msgstr "同じ内容は、[GitHubのリリース](https://github.com/wakinotani/mekki/releases)にもあります。"
 
 #: ../../changelog.md:6
+msgid "0.6.2"
+msgstr "0.6.2"
+
+#: ../../../release-notes/0.6.2.md:1
+msgid "Changes since 0.6.1"
+msgstr "0.6.1からの変更点"
+
+#: ../../../release-notes/0.2.0.md:19 ../../../release-notes/0.2.1.md:3
+#: ../../../release-notes/0.6.1.md:3 ../../../release-notes/0.6.2.md:3
+msgid "Fixes"
+msgstr "修正"
+
+#: ../../../release-notes/0.6.2.md:5
+msgid ""
+"On screens narrower than about 400px, such as many phones, the page is no"
+" longer wider than the screen. Before, it scrolled sideways, and the "
+"buttons at the top right looked doubled, because the fixed ones did not "
+"line up with the ones of the related bar."
+msgstr "幅がおよそ400pxより狭い画面（多くのスマートフォン）で、ページが画面からはみ出さないようにしました。これまでは横にスクロールしてしまい、右上の固定ボタンとナビバーのボタンの位置がずれて、二重に見えていました。"
+
+#: ../../../release-notes/0.6.2.md:7
+msgid ""
+"**Changed:** the default of the `body_min_width` option is now `\"0\"`; "
+"it was `\"360\"`, inherited from Sphinx's `basic` theme. Set "
+"`\"body_min_width\": \"360\"` in `html_theme_options` to have it back."
+msgstr ""
+"**変更:** "
+"`body_min_width`オプションの既定値が`\"0\"`になりました。これまでは、Sphinxの`basic`テーマから継承した`\"360\"`でした。元に戻すには、`html_theme_options`で`\"body_min_width\":"
+" \"360\"`を指定します。"
+
+#: ../../../release-notes/0.6.2.md:9
+msgid ""
+"**Full Changelog**: "
+"<https://github.com/wakinotani/mekki/compare/v0.6.1...v0.6.2>"
+msgstr "**すべての変更**: <https://github.com/wakinotani/mekki/compare/v0.6.1...v0.6.2>"
+
+#: ../../changelog.md:12
 msgid "0.6.1"
 msgstr "0.6.1"
 
 #: ../../../release-notes/0.6.1.md:1
 msgid "Changes since 0.6.0"
 msgstr "0.6.0からの変更点"
-
-#: ../../../release-notes/0.2.0.md:19 ../../../release-notes/0.2.1.md:3
-#: ../../../release-notes/0.6.1.md:3
-msgid "Fixes"
-msgstr "修正"
 
 #: ../../../release-notes/0.6.1.md:5
 msgid ""
@@ -59,7 +91,7 @@ msgid ""
 "<https://github.com/wakinotani/mekki/compare/v0.6.0...v0.6.1>"
 msgstr "**すべての変更**: <https://github.com/wakinotani/mekki/compare/v0.6.0...v0.6.1>"
 
-#: ../../changelog.md:12
+#: ../../changelog.md:18
 msgid "0.6.0"
 msgstr "0.6.0"
 
@@ -127,7 +159,7 @@ msgid ""
 "<https://github.com/wakinotani/mekki/compare/v0.5.0...v0.6.0>"
 msgstr "**すべての変更**: <https://github.com/wakinotani/mekki/compare/v0.5.0...v0.6.0>"
 
-#: ../../changelog.md:18
+#: ../../changelog.md:24
 msgid "0.5.0"
 msgstr "0.5.0"
 
@@ -174,7 +206,7 @@ msgid ""
 "<https://github.com/wakinotani/mekki/compare/v0.4.1...v0.5.0>"
 msgstr "**すべての変更**: <https://github.com/wakinotani/mekki/compare/v0.4.1...v0.5.0>"
 
-#: ../../changelog.md:24
+#: ../../changelog.md:30
 msgid "0.4.1"
 msgstr "0.4.1"
 
@@ -204,7 +236,7 @@ msgid ""
 "<https://github.com/wakinotani/mekki/compare/v0.4.0...v0.4.1>"
 msgstr "**すべての変更**: <https://github.com/wakinotani/mekki/compare/v0.4.0...v0.4.1>"
 
-#: ../../changelog.md:30
+#: ../../changelog.md:36
 msgid "0.4.0"
 msgstr "0.4.0"
 
@@ -343,7 +375,7 @@ msgid ""
 "<https://github.com/wakinotani/mekki/compare/v0.3.0...v0.4.0>"
 msgstr "**すべての変更**: <https://github.com/wakinotani/mekki/compare/v0.3.0...v0.4.0>"
 
-#: ../../changelog.md:36
+#: ../../changelog.md:42
 msgid "0.3.0"
 msgstr "0.3.0"
 
@@ -458,7 +490,7 @@ msgid ""
 "<https://github.com/wakinotani/mekki/compare/v0.2.1...v0.3.0>"
 msgstr "**すべての変更**: <https://github.com/wakinotani/mekki/compare/v0.2.1...v0.3.0>"
 
-#: ../../changelog.md:42
+#: ../../changelog.md:48
 msgid "0.2.1"
 msgstr "0.2.1"
 
@@ -498,7 +530,7 @@ msgid ""
 "<https://github.com/wakinotani/mekki/compare/v0.2.0...v0.2.1>"
 msgstr "**すべての変更**: <https://github.com/wakinotani/mekki/compare/v0.2.0...v0.2.1>"
 
-#: ../../changelog.md:48
+#: ../../changelog.md:54
 msgid "0.2.0"
 msgstr "0.2.0"
 
@@ -607,7 +639,7 @@ msgid ""
 "<https://github.com/wakinotani/mekki/compare/v0.1.0...v0.2.0>"
 msgstr "**すべての変更**: <https://github.com/wakinotani/mekki/compare/v0.1.0...v0.2.0>"
 
-#: ../../changelog.md:54
+#: ../../changelog.md:60
 msgid "0.1.0"
 msgstr "0.1.0"
 
@@ -706,4 +738,3 @@ msgstr "フッターは、`footer_project`、`footer_copyright`、`footer_last_u
 #: ../../../release-notes/0.1.0.md:33
 msgid "**Full Changelog**: <https://github.com/wakinotani/mekki/commits/v0.1.0>"
 msgstr "**すべての変更**: <https://github.com/wakinotani/mekki/commits/v0.1.0>"
-

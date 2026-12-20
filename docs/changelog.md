@@ -3,6 +3,12 @@
 The same notes are in the
 [releases on GitHub](https://github.com/wakinotani/mekki/releases).
 
+## 0.6.2
+
+```{include} ../release-notes/0.6.2.md
+:heading-offset: 1
+```
+
 ## 0.6.1
 
 ```{include} ../release-notes/0.6.1.md
