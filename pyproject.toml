@@ -35,6 +35,7 @@ Issues = "https://github.com/wakinotani/mekki/issues"
 [dependency-groups]
 # to build docs/ (see docs/Makefile)
 docs = [
+  "mekki-search-ja>=0.1.1",
   "myst-parser",
   "sphinx-copybutton",
   "sphinx-intl",

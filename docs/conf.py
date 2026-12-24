@@ -16,6 +16,7 @@ gettext_compact = False  # one .po file per page
 extensions = [
     "myst_parser",  # changelog.md, which includes ../release-notes/*.md
     "sphinx_copybutton",
+    "mekki_search_ja",  # the search of the Japanese pages; does nothing for the English ones
 ]
 # copy the commands without the prompt
 copybutton_prompt_text = "$ "
